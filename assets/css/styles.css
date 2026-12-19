@@ -1,5 +1,5 @@
-/* généré par scripts/build.py 2026-09-06.1856 : modifier src/css/ */
-:root { --build: "2026-09-06.1856"; }
+/* généré par scripts/build.py 2026-12-19.0921 : modifier src/css/ */
+:root { --build: "2026-12-19.0921"; }
 /* Polices auto-hébergées : Literata et Public Sans (SIL OFL 1.1). Généré par scripts/fetch_fonts.py */
 @font-face {
   font-family: 'Literata';
@@ -331,6 +331,7 @@ li > ul, li > ol { margin-top: var(--sp-1); margin-bottom: var(--sp-2); }
 strong, b { font-weight: 700; }
 em { font-style: italic; }
 small, .small { font-size: var(--fs-sm); color: var(--ink-2); }
+.small.note-lecture { margin: 6px 0 0; }
 hr { border: 0; border-top: 1px solid var(--line); margin: var(--sp-7) 0; }
 blockquote { margin: var(--sp-4) 0; padding: var(--sp-2) var(--sp-4); border-left: 3px solid var(--line); color: var(--ink-2); font-style: italic; }
 sup { line-height: 0; font-size: 0.75em; }
