@@ -2480,7 +2480,7 @@
      "« Avec qui tu as mangé ? »",
      "« Qu'est-ce qui s'est passé ensuite ? »",
      "« Tu as l'air fatigué, j'aimerais comprendre »",
-     "« Prends ton temps » — le silence est toléré"
+     "« Prends ton temps » : le silence est toléré"
     ]
    },
    {
@@ -2784,7 +2784,7 @@
     ]
    }
   ],
-  "note": "Aucun de ces signes n'est spécifique : c'est le changement par rapport à l'enfant habituel qui alerte. Signaux d'urgence à tout âge : blessures que l'enfant s'inflige, propos de mort, refus scolaire durable, perte de poids — demander de l'aide sans attendre.",
+  "note": "Aucun de ces signes n'est spécifique : c'est le changement par rapport à l'enfant habituel qui alerte. Signaux d'urgence à tout âge : blessures que l'enfant s'inflige, propos de mort, refus scolaire durable, perte de poids ; demander de l'aide sans attendre.",
   "source": "NASEM, 2016 ; Catheline, 2023 ; HBSC, 2024 ; Défenseur des droits, 2023"
  },
  "triangle-sources": {
@@ -2808,7 +2808,7 @@
    }
   ],
   "center": "Faisceau d'indices : harcèlement probable",
-  "note": "Les autres adultes qui le côtoient — enseignant, voisin, entraîneur, personne qui l'accueille après l'école — voient chacun un morceau. Une source seule ne suffit pas ; les auteurs, en particulier, se déclarent peu.",
+  "note": "Les autres adultes qui le côtoient (enseignant, voisin, entraîneur, personne qui l'accueille après l'école) voient chacun un morceau. Une source seule ne suffit pas ; les auteurs, en particulier, se déclarent peu.",
   "source": "IBCR et UNICEF, 2018"
  },
  "trois-enfants-trois-reponses": {
@@ -2854,7 +2854,7 @@
  "adapter-pas-copier": {
   "type": "fork",
   "title": "Adapter un programme, plutôt que le copier",
-  "desc": "Fourche partant d'un programme évalué ailleurs — environ 18 à 19 % de faits de harcèlement en moins et 15 à 16 % de victimes en moins, sur 100 évaluations presque toutes menées en Europe et en Amérique du Nord (Gaffney et al., 2021a). Bandeau commun : on adapte la forme, la langue, les exemples, le format des séances et le calendrier, jamais le mécanisme qui produit l'effet (Moore et al., 2021). Première branche, copier tel quel : au pays de Galles, 22 écoles et 3 214 élèves de 7 à 11 ans, aucun effet significatif sur la victimation (Axford et al., 2020) ; au Chili, 39 écoles socialement vulnérables, effet pour une seule version du programme, taille d'effet -0,13 (Valenzuela et al., 2022). Deuxième branche, adapter puis mesurer : analyser le contexte, décider des adaptations, tester à petite échelle, mesurer (Moore et al., 2021) ; en Ouganda, 42 écoles primaires, violence physique du personnel dans la semaine écoulée 48,7 % dans les écoles témoins contre 31,0 % dans les écoles d'intervention à 18 mois (Devries et al., 2015) ; en Tanzanie, 12 écoles primaires, 173 enseignants et 914 élèves, baisse de la discipline physique violente avec effet de débordement sur la violence entre élèves (Masath et al., 2023) ; aboutit à une décision fondée sur une mesure locale. Troisième branche, signaux d'alerte : travail par les pairs et médiation entre élèves associés à une hausse de la victimation dans des analyses corrélationnelles (Ttofi et Farrington, 2011) ; tolérance zéro et confrontation directe déconseillées (National Academies of Sciences, 2016) ; sensibilisation par la peur ayant aggravé les conduites visées dans un champ voisin (Petrosino et al., 2013).",
+  "desc": "Fourche partant d'un programme évalué ailleurs : environ 18 à 19 % de faits de harcèlement en moins et 15 à 16 % de victimes en moins, sur 100 évaluations presque toutes menées en Europe et en Amérique du Nord (Gaffney et al., 2021a). Bandeau commun : on adapte la forme, la langue, les exemples, le format des séances et le calendrier, jamais le mécanisme qui produit l'effet (Moore et al., 2021). Première branche, copier tel quel : au pays de Galles, 22 écoles et 3 214 élèves de 7 à 11 ans, aucun effet significatif sur la victimation (Axford et al., 2020) ; au Chili, 39 écoles socialement vulnérables, effet pour une seule version du programme, taille d'effet -0,13 (Valenzuela et al., 2022). Deuxième branche, adapter puis mesurer : analyser le contexte, décider des adaptations, tester à petite échelle, mesurer (Moore et al., 2021) ; en Ouganda, 42 écoles primaires, violence physique du personnel dans la semaine écoulée 48,7 % dans les écoles témoins contre 31,0 % dans les écoles d'intervention à 18 mois (Devries et al., 2015) ; en Tanzanie, 12 écoles primaires, 173 enseignants et 914 élèves, baisse de la discipline physique violente avec effet de débordement sur la violence entre élèves (Masath et al., 2023) ; aboutit à une décision fondée sur une mesure locale. Troisième branche, signaux d'alerte : travail par les pairs et médiation entre élèves associés à une hausse de la victimation dans des analyses corrélationnelles (Ttofi et Farrington, 2011) ; tolérance zéro et confrontation directe déconseillées (National Academies of Sciences, 2016) ; sensibilisation par la peur ayant aggravé les conduites visées dans un champ voisin (Petrosino et al., 2013).",
   "common": {
    "title": "On adapte la forme, jamais le mécanisme qui produit l'effet",
    "lines": [
@@ -2904,7 +2904,7 @@
  "arbre-decision-adulte": {
   "type": "fork",
   "title": "Je m'inquiète pour un enfant : par où commencer",
-  "desc": "Arbre de décision à une entrée et trois branches. Bandeau commun, valable avant tout le reste : devant des idées suicidaires, ne pas laisser l'enfant seul, écarter les moyens de se faire du mal, l'accompagner le jour même vers un service d'urgence ou de psychiatrie. Entrée : je m'inquiète pour un enfant. Première branche, danger immédiat — coups, menaces graves, enfant seul et en danger : appeler le 147, et la police au 17 ou la gendarmerie au 119 ; saisir la brigade spécialisée si l'enfant est victime d'une infraction. Deuxième branche, suspicion de violence sexuelle : 147, puis le Centre Vonjy le plus proche, gratuit, où médecin, travailleur social et policier travaillent au même endroit. Troisième branche, souffrance sans danger immédiat : écouter en privé sans promettre le secret, écrire les faits, saisir l'école par écrit, prévenir le Réseau de Protection de l'Enfant, proposer une consultation. Schéma de conduite à tenir ; appuis : le 147 signale et oriente (Moov.mg, 2026), le Centre Vonjy est un guichet unique gratuit (Nations Unies à Madagascar, 2020), le Réseau de Protection de l'Enfant coordonne à l'échelle régionale (Madagascar Tribune, 2016), police 117 et gendarmerie 119 (Consulat général de France à Antananarivo). Les questionnaires SDQ, SCARED et ADRS sont des outils de repérage et non de diagnostic (Goodman, 1997 ; Birmaher et al., 1997).",
+  "desc": "Arbre de décision à une entrée et trois branches. Bandeau commun, valable avant tout le reste : devant des idées suicidaires, ne pas laisser l'enfant seul, écarter les moyens de se faire du mal, l'accompagner le jour même vers un service d'urgence ou de psychiatrie. Entrée : je m'inquiète pour un enfant. Première branche, danger immédiat (coups, menaces graves, enfant seul et en danger) : appeler le 147, et la police au 17 ou la gendarmerie au 119 ; saisir la brigade spécialisée si l'enfant est victime d'une infraction. Deuxième branche, suspicion de violence sexuelle : 147, puis le Centre Vonjy le plus proche, gratuit, où médecin, travailleur social et policier travaillent au même endroit. Troisième branche, souffrance sans danger immédiat : écouter en privé sans promettre le secret, écrire les faits, saisir l'école par écrit, prévenir le Réseau de Protection de l'Enfant, proposer une consultation. Schéma de conduite à tenir ; appuis : le 147 signale et oriente (Moov.mg, 2026), le Centre Vonjy est un guichet unique gratuit (Nations Unies à Madagascar, 2020), le Réseau de Protection de l'Enfant coordonne à l'échelle régionale (Madagascar Tribune, 2016), police 117 et gendarmerie 119 (Consulat général de France à Antananarivo). Les questionnaires SDQ, SCARED et ADRS sont des outils de repérage et non de diagnostic (Goodman, 1997 ; Birmaher et al., 1997).",
   "common": {
    "title": "Idées suicidaires : avant tout le reste",
    "lines": [
@@ -3031,7 +3031,7 @@
   "type": "columns",
   "arrows": false,
   "title": "Les ingrédients qui marchent, ceux qui peuvent nuire",
-  "desc": "Deux colonnes contrastées. À gauche, associé à de meilleurs résultats : approche mobilisant tout l'établissement ; politique anti-harcèlement écrite ; règles de classe ; information des parents ; implication informelle des camarades ; travail direct avec les victimes (Gaffney et al., 2021b) ; réunions de parents ; formation des enseignants ; durée et intensité plus élevées (Ttofi et Farrington, 2011). À droite, déconseillé ou potentiellement nuisible : médiation entre victime et auteur ; tolérance zéro et exclusions automatiques (National Academies of Sciences, 2016) ; travail confié aux pairs sans encadrement, associé à une augmentation de la victimisation (Ttofi et Farrington, 2011) ; regroupement des élèves dits difficiles (Dishion et McCord, 1999) ; séance choc unique fondée sur la peur (Petrosino et al., 2013). Résultat central : le nombre de composants ne prédit pas l'efficacité (Gaffney et al., 2021b) — empiler les activités ne sert à rien, mieux vaut trois éléments tenus toute l'année.",
+  "desc": "Deux colonnes contrastées. À gauche, associé à de meilleurs résultats : approche mobilisant tout l'établissement ; politique anti-harcèlement écrite ; règles de classe ; information des parents ; implication informelle des camarades ; travail direct avec les victimes (Gaffney et al., 2021b) ; réunions de parents ; formation des enseignants ; durée et intensité plus élevées (Ttofi et Farrington, 2011). À droite, déconseillé ou potentiellement nuisible : médiation entre victime et auteur ; tolérance zéro et exclusions automatiques (National Academies of Sciences, 2016) ; travail confié aux pairs sans encadrement, associé à une augmentation de la victimisation (Ttofi et Farrington, 2011) ; regroupement des élèves dits difficiles (Dishion et McCord, 1999) ; séance choc unique fondée sur la peur (Petrosino et al., 2013). Résultat central : le nombre de composants ne prédit pas l'efficacité (Gaffney et al., 2021b) : empiler les activités ne sert à rien, mieux vaut trois éléments tenus toute l'année.",
   "columns": [
    {
     "title": "Associé à de meilleurs résultats",
@@ -3447,7 +3447,7 @@
  "pyramide-preuve": {
   "type": "grid",
   "title": "Ce qui rend une affirmation solide",
-  "desc": "Six niveaux de preuve, du plus solide au plus fragile, avec pour chacun le type d'étude correspondant et un exemple tiré de ce site. Preuve établie : méta-analyses, essais randomisés, enquêtes nationales — environ 18 à 19 % de faits de harcèlement en moins et 15 à 16 % de victimes en moins, sur 100 évaluations (Gaffney et al., 2021a). Consensus : accord large des institutions — la définition en trois critères, intention de nuire, répétition, déséquilibre de pouvoir (Olweus, 1993 ; Centers for Disease Control and Prevention, 2024 ; UNESCO, 2019). Hypothèse : plausible mais non testé ici — transférer un programme finlandais à une école malagasy (Moore et al., 2021). Opinion d'expert : bonne pratique non évaluée — la conduite à tenir lors d'un dévoilement (Organisation mondiale de la Santé, 2019 ; Haute Autorité de Santé, 2017). Preuve faible : presse, ONG, méthode non vérifiable — les 58 % relayés par la presse malagasy (L'Express de Madagascar, 2025). Lacune : absence de donnée — aucune publication à comité de lecture sur le harcèlement entre élèves à Madagascar. Échelle de lecture propre à ce site, inspirée de la démarche GRADE (Guyatt et al., 2008) ; ce n'est pas une gradation officielle.",
+  "desc": "Six niveaux de preuve, du plus solide au plus fragile, avec pour chacun le type d'étude correspondant et un exemple tiré de ce site. Preuve établie : méta-analyses, essais randomisés, enquêtes nationales ; environ 18 à 19 % de faits de harcèlement en moins et 15 à 16 % de victimes en moins, sur 100 évaluations (Gaffney et al., 2021a). Consensus : accord large des institutions ; la définition en trois critères, intention de nuire, répétition, déséquilibre de pouvoir (Olweus, 1993 ; Centers for Disease Control and Prevention, 2024 ; UNESCO, 2019). Hypothèse : plausible mais non testé ici ; transférer un programme finlandais à une école malagasy (Moore et al., 2021). Opinion d'expert : bonne pratique non évaluée ; la conduite à tenir lors d'un dévoilement (Organisation mondiale de la Santé, 2019 ; Haute Autorité de Santé, 2017). Preuve faible : presse, ONG, méthode non vérifiable ; les 58 % relayés par la presse malagasy (L'Express de Madagascar, 2025). Lacune : absence de donnée ; aucune publication à comité de lecture sur le harcèlement entre élèves à Madagascar. Échelle de lecture propre à ce site, inspirée de la démarche GRADE (Guyatt et al., 2008) ; ce n'est pas une gradation officielle.",
   "cols": [
    "Type d'étude",
    "Exemple tiré de ce site"
@@ -3763,7 +3763,7 @@
  "cercles-qui-sait-quoi": {
   "type": "rings",
   "title": "Qui peut savoir quoi, et pourquoi",
-  "desc": "Quatre cercles emboîtés, du centre vers l'extérieur. L'enfant détient tout ce qui le concerne et est informé de chaque transmission. L'adulte référent, un seul, reçoit le récit complet : faits, dates, mots exacts. Le responsable de la structure et l'école reçoivent les faits, les dates et la mesure demandée, mais pas les confidences qui ne leur sont pas nécessaires. Les services — Ligne Verte 147, Réseau de Protection de l'Enfant, santé, police ou gendarmerie — reçoivent ce qui est nécessaire au signalement et à la protection. Hors des cercles, les autres parents, les voisins, les groupes de messagerie et les réseaux sociaux ne reçoivent rien. Principes tirés de la Convention relative aux droits de l'enfant (Nations Unies, 1989) et de la loi malagasy n° 2014-038 sur la protection des données à caractère personnel.",
+  "desc": "Quatre cercles emboîtés, du centre vers l'extérieur. L'enfant détient tout ce qui le concerne et est informé de chaque transmission. L'adulte référent, un seul, reçoit le récit complet : faits, dates, mots exacts. Le responsable de la structure et l'école reçoivent les faits, les dates et la mesure demandée, mais pas les confidences qui ne leur sont pas nécessaires. Les services (Ligne Verte 147, Réseau de Protection de l'Enfant, santé, police ou gendarmerie) reçoivent ce qui est nécessaire au signalement et à la protection. Hors des cercles, les autres parents, les voisins, les groupes de messagerie et les réseaux sociaux ne reçoivent rien. Principes tirés de la Convention relative aux droits de l'enfant (Nations Unies, 1989) et de la loi malagasy n° 2014-038 sur la protection des données à caractère personnel.",
   "rings": [
    {
     "title": "L'enfant",
@@ -3797,7 +3797,7 @@
     ]
    }
   ],
-  "note": "Hors de ces cercles — autres parents, voisins, groupes de messagerie, réseaux sociaux — personne ne reçoit rien.",
+  "note": "Hors de ces cercles (autres parents, voisins, groupes de messagerie, réseaux sociaux), personne ne reçoit rien.",
   "source": "Nations Unies, 1989"
  },
  "jalons-vie-d-une-note": {

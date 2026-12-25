@@ -13,11 +13,11 @@
    "a": 1,
    "why": [
     "Non : la gravité objective de l'événement prédit mal la suite ; ce qui compte est le vécu de peur intense, et il diffère d'un enfant à l'autre pour la même scène.",
-    "Oui : le vécu subjectif et surtout ce qui vient après — soutien perçu, retrait social, fonctionnement familial — sont les éléments les plus fortement associés à la survenue d'un trouble.",
+    "Oui : le vécu subjectif et surtout ce qui vient après (soutien perçu, retrait social, fonctionnement familial) sont les éléments les plus fortement associés à la survenue d'un trouble.",
     "Non : faire de la différence un trait de caractère stable est précisément l'erreur que la recherche ne soutient pas, et cela dispense les adultes d'agir sur ce qui suit.",
     "Non : les caractéristiques présentes avant l'événement, dont l'âge et le milieu social, ne pèsent que faiblement dans les études qui ont cherché les facteurs de risque."
    ],
-   "x": "Ce qui prédit le mieux l'apparition d'un trouble de stress post-traumatique chez l'enfant n'est pas la gravité objective de l'événement, mais son vécu subjectif et ce qui se passe ensuite <a class=\"cite\" data-ref=\"trickey2012\"></a>. Les facteurs les plus fortement associés — faible soutien social perçu, retrait, mauvais fonctionnement familial — sont exactement ceux sur lesquels une famille, une école ou une association peuvent agir <a class=\"cite\" data-ref=\"trickey2012,harvardtoxicstress\"></a>. C'est une bonne nouvelle pratique : personne ne peut défaire la scène, tout le monde peut peser sur la suite (<a href=\"#mot-traumatisme-h\">Traumatisme : ce que le mot recouvre</a>).",
+   "x": "Ce qui prédit le mieux l'apparition d'un trouble de stress post-traumatique chez l'enfant n'est pas la gravité objective de l'événement, mais son vécu subjectif et ce qui se passe ensuite <a class=\"cite\" data-ref=\"trickey2012\"></a>. Les facteurs les plus fortement associés (faible soutien social perçu, retrait, mauvais fonctionnement familial) sont exactement ceux sur lesquels une famille, une école ou une association peuvent agir <a class=\"cite\" data-ref=\"trickey2012,harvardtoxicstress\"></a>. C'est une bonne nouvelle pratique : personne ne peut défaire la scène, tout le monde peut peser sur la suite (<a href=\"#mot-traumatisme-h\">Traumatisme : ce que le mot recouvre</a>).",
    "kind": "comprendre",
    "section": "mot-traumatisme-h"
   },
@@ -131,7 +131,7 @@
     "Oui : la résilience est une propriété de l'environnement autant que de l'enfant et elle varie dans le temps ; la première ressource à lui rendre disponible est l'arrêt de ce qu'il subit.",
     "Non : exiger l'absence de séquelles fait de la résilience une performance à réussir, et renvoie l'enfant qui va mal à sa propre insuffisance."
    ],
-   "x": "La résilience n'est pas un trait de caractère mais la capacité d'un système — enfant, famille, école, communauté — à s'adapter, et elle varie dans le temps <a class=\"cite\" data-ref=\"masten2018,ungar2011\"></a>. L'idée que le harcèlement endurcirait est démentie par les cohortes : dans une cohorte britannique suivie sur cinq décennies, les personnes harcelées à 7 et 11 ans présentaient encore, vers 45-50 ans, davantage de dépression et d'anxiété <a class=\"cite\" data-ref=\"takizawa2014\"></a>, et une cohorte américaine retrouve un risque anxieux augmenté à l'âge adulte <a class=\"cite\" data-ref=\"copeland2013\"></a>. Un enfant harcelé n'a pas besoin d'endurance supplémentaire : il a besoin que cela s'arrête (<a href=\"#resilience-h\">La résilience : ni un don, ni une obligation</a>).",
+   "x": "La résilience n'est pas un trait de caractère mais la capacité d'un système (enfant, famille, école, communauté) à s'adapter, et elle varie dans le temps <a class=\"cite\" data-ref=\"masten2018,ungar2011\"></a>. L'idée que le harcèlement endurcirait est démentie par les cohortes : dans une cohorte britannique suivie sur cinq décennies, les personnes harcelées à 7 et 11 ans présentaient encore, vers 45-50 ans, davantage de dépression et d'anxiété <a class=\"cite\" data-ref=\"takizawa2014\"></a>, et une cohorte américaine retrouve un risque anxieux augmenté à l'âge adulte <a class=\"cite\" data-ref=\"copeland2013\"></a>. Un enfant harcelé n'a pas besoin d'endurance supplémentaire : il a besoin que cela s'arrête (<a href=\"#resilience-h\">La résilience : ni un don, ni une obligation</a>).",
    "kind": "trancher",
    "section": "resilience-h"
   },

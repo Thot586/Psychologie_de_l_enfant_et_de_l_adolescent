@@ -115,7 +115,7 @@
  },
  {
   "key": "piaget2012",
-  "apa7": "Piaget, J., et Inhelder, B. (2012). La psychologie de l'enfant (3e ed.). Presses universitaires de France. (Ouvrage original publie en 1966)",
+  "apa7": "Piaget, J., et Inhelder, B. (2012). La psychologie de l'enfant (3e éd.). Presses universitaires de France. (Ouvrage original publié en 1966)",
   "doi_or_url": "https://www.puf.com/la-psychologie-de-lenfant",
   "year": "2012",
   "type": "livre",
@@ -505,7 +505,7 @@
  },
  {
   "key": "whounicef2018nurturingcare",
-  "apa7": "Organisation mondiale de la Sante, Fonds des Nations unies pour l'enfance et Groupe de la Banque mondiale. (2018). Nurturing care for early childhood development: A framework for helping children survive and thrive to transform health and human potential. Organisation mondiale de la Sante. https://www.who.int/publications/i/item/9789241514064",
+  "apa7": "Organisation mondiale de la Santé, Fonds des Nations unies pour l'enfance et Groupe de la Banque mondiale. (2018). Nurturing care for early childhood development: A framework for helping children survive and thrive to transform health and human potential. Organisation mondiale de la Santé. https://www.who.int/publications/i/item/9789241514064",
   "doi_or_url": "https://www.who.int/publications/i/item/9789241514064",
   "year": "2018",
   "type": "recommandation officielle",
@@ -524,7 +524,7 @@
  },
  {
   "key": "who2020ecd",
-  "apa7": "Organisation mondiale de la Sante. (2020). Improving early childhood development: WHO guideline. Organisation mondiale de la Sante. https://www.who.int/publications/i/item/97892400020986",
+  "apa7": "Organisation mondiale de la Santé. (2020). Improving early childhood development: WHO guideline. Organisation mondiale de la Santé. https://www.who.int/publications/i/item/97892400020986",
   "doi_or_url": "https://www.who.int/publications/i/item/97892400020986",
   "year": "2020",
   "type": "recommandation officielle",
@@ -543,7 +543,7 @@
  },
  {
   "key": "has2020tnd",
-  "apa7": "Haute Autorite de sante. (2020). Troubles du neurodeveloppement : reperage et orientation des enfants a risque [Recommandation de bonne pratique]. Haute Autorite de sante. https://www.has-sante.fr/jcms/p_3161334/fr/troubles-du-neurodeveloppement-reperage-et-orientation-des-enfants-a-risque",
+  "apa7": "Haute Autorité de santé. (2020). Troubles du neurodéveloppement : repérage et orientation des enfants à risque [Recommandation de bonne pratique]. Haute Autorité de santé. https://www.has-sante.fr/jcms/p_3161334/fr/troubles-du-neurodeveloppement-reperage-et-orientation-des-enfants-a-risque",
   "doi_or_url": "https://www.has-sante.fr/jcms/p_3161334/fr/troubles-du-neurodeveloppement-reperage-et-orientation-des-enfants-a-risque",
   "year": "2020",
   "type": "recommandation officielle",
@@ -562,7 +562,7 @@
  },
  {
   "key": "spf2022cps",
-  "apa7": "Sante publique France. (2022). Les competences psychosociales : un referentiel pour un deploiement aupres des enfants et des jeunes. Synthese de l'etat des connaissances scientifiques et theoriques realise en 2021. Sante publique France. https://www.santepubliquefrance.fr/docs/referentiel/les-competences-psychosociales-un-referentiel-pour-un-deploiement-aupres-des-enfants-et-des-jeunes",
+  "apa7": "Santé publique France. (2022). Les compétences psychosociales : un référentiel pour un déploiement auprès des enfants et des jeunes. Synthèse de l'état des connaissances scientifiques et théoriques réalisé en 2021. Santé publique France. https://www.santepubliquefrance.fr/docs/referentiel/les-competences-psychosociales-un-referentiel-pour-un-deploiement-aupres-des-enfants-et-des-jeunes",
   "doi_or_url": "https://www.santepubliquefrance.fr/docs/referentiel/les-competences-psychosociales-un-referentiel-pour-un-deploiement-aupres-des-enfants-et-des-jeunes",
   "year": "2022",
   "type": "rapport institutionnel",
@@ -582,7 +582,7 @@
  },
  {
   "key": "oms2025adosantementale",
-  "apa7": "Organisation mondiale de la Sante. (2025, 1er septembre). Sante mentale des adolescentes et des adolescents [Principaux reperes]. https://www.who.int/fr/news-room/fact-sheets/detail/adolescent-mental-health",
+  "apa7": "Organisation mondiale de la Santé. (2025, 1er septembre). Santé mentale des adolescentes et des adolescents [Principaux repères]. https://www.who.int/fr/news-room/fact-sheets/detail/adolescent-mental-health",
   "doi_or_url": "https://www.who.int/fr/news-room/fact-sheets/detail/adolescent-mental-health",
   "year": "2025",
   "type": "page web",
@@ -601,7 +601,7 @@
  },
  {
   "key": "oms2026violence",
-  "apa7": "Organisation mondiale de la Sante. (2026, 7 mai). Violence contre les enfants [Principaux reperes]. https://www.who.int/fr/news-room/fact-sheets/detail/violence-against-children",
+  "apa7": "Organisation mondiale de la Santé. (2026, 7 mai). Violence contre les enfants [Principaux repères]. https://www.who.int/fr/news-room/fact-sheets/detail/violence-against-children",
   "doi_or_url": "https://www.who.int/fr/news-room/fact-sheets/detail/violence-against-children",
   "year": "2026",
   "type": "page web",
@@ -620,7 +620,7 @@
  },
  {
   "key": "instat2018mics",
-  "apa7": "Institut national de la statistique (INSTAT) et Fonds des Nations unies pour l'enfance. (2019). Madagascar - Enquete par grappes a indicateurs multiples 2018, sixieme cycle (MICS6) [Ensemble de donnees, ref. MDG_2018_MICS_v01_M]. https://microdata.worldbank.org/index.php/catalog/4163",
+  "apa7": "Institut national de la statistique (INSTAT) et Fonds des Nations unies pour l'enfance. (2019). Madagascar - Enquête par grappes à indicateurs multiples 2018, sixième cycle (MICS6) [Ensemble de données, réf. MDG_2018_MICS_v01_M]. https://microdata.worldbank.org/index.php/catalog/4163",
   "doi_or_url": "https://microdata.worldbank.org/index.php/catalog/4163",
   "year": "2019",
   "type": "rapport institutionnel",
@@ -639,7 +639,7 @@
  },
  {
   "key": "instat2012micssud",
-  "apa7": "Institut national de la statistique (INSTAT) et Fonds des Nations unies pour l'enfance. (2013). Madagascar - Enquete par grappes a indicateurs multiples 2012, Sud (MICS-S) [Ensemble de donnees, ref. MDG_2012_MICS-S_v01_M]. https://microdata.worldbank.org/index.php/catalog/3484",
+  "apa7": "Institut national de la statistique (INSTAT) et Fonds des Nations unies pour l'enfance. (2013). Madagascar - Enquête par grappes à indicateurs multiples 2012, Sud (MICS-S) [Ensemble de données, réf. MDG_2012_MICS-S_v01_M]. https://microdata.worldbank.org/index.php/catalog/3484",
   "doi_or_url": "https://microdata.worldbank.org/index.php/catalog/3484",
   "year": "2013",
   "type": "rapport institutionnel",
@@ -734,7 +734,7 @@
  },
  {
   "key": "harvardtoxicstress",
-  "apa7": "Center on the Developing Child at Harvard University. (s. d.). A guide to toxic stress and early childhood development. Universite Harvard. Consulte le 3 septembre 2026, a l'adresse https://developingchild.harvard.edu/resource-guides/guide-toxic-stress/",
+  "apa7": "Center on the Developing Child at Harvard University. (s. d.). A guide to toxic stress and early childhood development. Université Harvard. Consulté le 3 septembre 2026, à l'adresse https://developingchild.harvard.edu/resource-guides/guide-toxic-stress/",
   "doi_or_url": "https://developingchild.harvard.edu/resource-guides/guide-toxic-stress/",
   "year": "s. d.",
   "type": "page web",
@@ -867,7 +867,7 @@
  },
  {
   "key": "mhgap2023",
-  "apa7": "Organisation mondiale de la Sante. (2023). Mental Health Gap Action Programme (mhGAP) guideline for mental, neurological and substance use disorders (3e ed.). OMS. https://www.who.int/publications/i/item/9789240084278",
+  "apa7": "Organisation mondiale de la Santé. (2023). Mental Health Gap Action Programme (mhGAP) guideline for mental, neurological and substance use disorders (3e éd.). OMS. https://www.who.int/publications/i/item/9789240084278",
   "doi_or_url": "https://www.who.int/publications/i/item/9789240084278",
   "year": "2023",
   "type": "recommandation officielle",
@@ -886,7 +886,7 @@
  },
  {
   "key": "oms2011psp",
-  "apa7": "Organisation mondiale de la Sante, War Trauma Foundation et World Vision International. (2011). Les premiers secours psychologiques : guide pour les acteurs de terrain. OMS. https://www.who.int/fr/publications/i/item/9789241548205",
+  "apa7": "Organisation mondiale de la Santé, War Trauma Foundation et World Vision International. (2011). Les premiers secours psychologiques : guide pour les acteurs de terrain. OMS. https://www.who.int/fr/publications/i/item/9789241548205",
   "doi_or_url": "https://www.who.int/fr/publications/i/item/9789241548205",
   "year": "2011",
   "type": "recommandation officielle",
@@ -905,7 +905,7 @@
  },
  {
   "key": "inserm2020",
-  "apa7": "Inserm. (2020, 23 novembre). Troubles du stress post-traumatique. Inserm, la science pour la sante. https://www.inserm.fr/dossier/troubles-stress-post-traumatique/",
+  "apa7": "Inserm. (2020, 23 novembre). Troubles du stress post-traumatique. Inserm, la science pour la santé. https://www.inserm.fr/dossier/troubles-stress-post-traumatique/",
   "doi_or_url": "https://www.inserm.fr/dossier/troubles-stress-post-traumatique/",
   "year": "2020",
   "type": "page web",
@@ -924,7 +924,7 @@
  },
  {
   "key": "cn2r2022",
-  "apa7": "Centre national de ressources et de resilience. (2022). Traumatisme de l'enfance : dossier thematique. Cn2r. https://cn2r.fr/ressources/enfants-et-adolescents/",
+  "apa7": "Centre national de ressources et de résilience. (2022). Traumatisme de l'enfance : dossier thématique. Cn2r. https://cn2r.fr/ressources/enfants-et-adolescents/",
   "doi_or_url": "https://cn2r.fr/ressources/enfants-et-adolescents/",
   "year": "s. d.",
   "type": "page web",
@@ -1059,7 +1059,7 @@
  },
  {
   "key": "onu2020vonjy",
-  "apa7": "Nations Unies a Madagascar. (2020, 5 octobre). Un sixieme Centre Vonjy ouvert a Tolagnaro pour accueillir les enfants victimes de violence sexuelle dans la region Anosy. Nations Unies a Madagascar. https://madagascar.un.org/fr/94763-un-sixieme-centre-vonjy-ouvert-tolagnaro-pour-accueillir-les-enfants-victimes-de-violence",
+  "apa7": "Nations Unies à Madagascar. (2020, 5 octobre). Un sixième Centre Vonjy ouvert à Tolagnaro pour accueillir les enfants victimes de violence sexuelle dans la région Anosy. Nations Unies à Madagascar. https://madagascar.un.org/fr/94763-un-sixieme-centre-vonjy-ouvert-tolagnaro-pour-accueillir-les-enfants-victimes-de-violence",
   "doi_or_url": "https://madagascar.un.org/fr/94763-un-sixi%C3%A8me-%C2%AB-centre-vonjy-%C2%BB-ouvert-tolagnaro-pour-accueillir-les-enfants-victimes-de-violence",
   "year": "2020",
   "type": "rapport institutionnel",
@@ -1803,7 +1803,7 @@
  },
  {
   "key": "oms2019manuel",
-  "apa7": "Organisation mondiale de la Sante, UNESCO, & UNICEF. (2019). School-based violence prevention: A practical handbook. Organisation mondiale de la Sante. https://www.who.int/publications/i/item/school-based-violence-prevention-a-practical-handbook",
+  "apa7": "Organisation mondiale de la Santé, UNESCO, & UNICEF. (2019). School-based violence prevention: A practical handbook. Organisation mondiale de la Santé. https://www.who.int/publications/i/item/school-based-violence-prevention-a-practical-handbook",
   "doi_or_url": "https://www.who.int/publications/i/item/school-based-violence-prevention-a-practical-handbook",
   "year": "2019",
   "type": "recommandation officielle",
@@ -1822,7 +1822,7 @@
  },
  {
   "key": "oms2016inspire",
-  "apa7": "Organisation mondiale de la Sante. (2016). INSPIRE : Sept strategies pour mettre fin a la violence a l'encontre des enfants. Organisation mondiale de la Sante. https://www.who.int/publications/i/item/9789241565356",
+  "apa7": "Organisation mondiale de la Santé. (2016). INSPIRE : Sept stratégies pour mettre fin à la violence à l'encontre des enfants. Organisation mondiale de la Santé. https://www.who.int/publications/i/item/9789241565356",
   "doi_or_url": "https://www.who.int/publications/i/item/9789241565356",
   "year": "2016",
   "type": "recommandation officielle",
@@ -1841,7 +1841,7 @@
  },
  {
   "key": "servicepublic2025",
-  "apa7": "Direction de l'information legale et administrative. (2025, 4 novembre). Harcelement scolaire au college et au lycee. Service-Public.fr. https://www.service-public.gouv.fr/particuliers/vosdroits/F31985",
+  "apa7": "Direction de l'information légale et administrative. (2025, 4 novembre). Harcèlement scolaire au collège et au lycée. Service-Public.fr. https://www.service-public.gouv.fr/particuliers/vosdroits/F31985",
   "doi_or_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F31985",
   "year": "2025",
   "type": "page web",
@@ -2458,7 +2458,7 @@
  },
  {
   "key": "commissionecrans2024",
-  "apa7": "Bousquet-Berard, C., & Pascal, A. (dir.). (2024). Enfants et ecrans : a la recherche du temps perdu. Rapport de la commission d'experts au president de la Republique. Presidence de la Republique ; Direction de l'information legale et administrative. https://www.vie-publique.fr/rapport/293978-exposition-des-enfants-aux-ecrans-rapport-au-president-de-la-republique",
+  "apa7": "Bousquet-Berard, C., & Pascal, A. (dir.). (2024). Enfants et écrans : à la recherche du temps perdu. Rapport de la commission d'experts au président de la République. Présidence de la République ; Direction de l'information légale et administrative. https://www.vie-publique.fr/rapport/293978-exposition-des-enfants-aux-ecrans-rapport-au-president-de-la-republique",
   "doi_or_url": "https://www.vie-publique.fr/files/rapport/pdf/293978.pdf",
   "year": "2024",
   "type": "rapport institutionnel",
@@ -2477,7 +2477,7 @@
  },
  {
   "key": "hcsp2021",
-  "apa7": "Haut Conseil de la sante publique. (2021). Effets de l'exposition des enfants et des jeunes aux ecrans (seconde partie) : de l'usage excessif a la dependance [Avis du 8 mars 2021]. HCSP. https://www.hcsp.fr/explore.cgi/avisrapportsdomaine?clefr=1074",
+  "apa7": "Haut Conseil de la santé publique. (2021). Effets de l'exposition des enfants et des jeunes aux écrans (seconde partie) : de l'usage excessif à la dépendance [Avis du 8 mars 2021]. HCSP. https://www.hcsp.fr/explore.cgi/avisrapportsdomaine?clefr=1074",
   "doi_or_url": "https://www.hcsp.fr/explore.cgi/avisrapportsdomaine?clefr=1074",
   "year": "2021",
   "type": "recommandation officielle",
@@ -2496,7 +2496,7 @@
  },
  {
   "key": "hbsc2024-adolesce",
-  "apa7": "Boniel-Nissim, M., Marino, C., Galeotti, T., Blinka, L., Ozolina, K., Craig, W., Lahti, H., Wong, S. L., Brown, J., Wilson, M., Inchley, J., & van den Eijnden, R. (dir.). (2024). A focus on adolescent social media use and gaming in Europe, central Asia and Canada: Health Behaviour in School-aged Children international report from the 2021/2022 survey (Vol. 6). Bureau regional de l'OMS pour l'Europe. https://iris.who.int/handle/10665/378982",
+  "apa7": "Boniel-Nissim, M., Marino, C., Galeotti, T., Blinka, L., Ozolina, K., Craig, W., Lahti, H., Wong, S. L., Brown, J., Wilson, M., Inchley, J., & van den Eijnden, R. (dir.). (2024). A focus on adolescent social media use and gaming in Europe, central Asia and Canada: Health Behaviour in School-aged Children international report from the 2021/2022 survey (Vol. 6). Bureau régional de l'OMS pour l'Europe. https://iris.who.int/handle/10665/378982",
   "doi_or_url": "https://iris.who.int/handle/10665/378982",
   "year": "2024",
   "type": "rapport institutionnel",
@@ -2515,7 +2515,7 @@
  },
  {
   "key": "who2024teens",
-  "apa7": "Organisation mondiale de la sante, Bureau regional de l'Europe. (2024, 25 septembre). Teens, screens and mental health [Communique]. OMS Europe. https://www.who.int/europe/news/item/25-09-2024-teens--screens-and-mental-health",
+  "apa7": "Organisation mondiale de la santé, Bureau régional de l'Europe. (2024, 25 septembre). Teens, screens and mental health [Communiqué]. OMS Europe. https://www.who.int/europe/news/item/25-09-2024-teens--screens-and-mental-health",
   "doi_or_url": "https://www.who.int/europe/news/item/25-09-2024-teens--screens-and-mental-health",
   "year": "2024",
   "type": "page web",
@@ -2534,7 +2534,7 @@
  },
  {
   "key": "interpol2021kenya",
-  "apa7": "INTERPOL. (2021, 27 octobre). Ground-breaking insights into the risk of online child sexual exploitation and abuse in Kenya [Communique]. INTERPOL. https://www.interpol.int/en/News-and-Events/News/2021/Ground-breaking-insights-into-the-risk-of-online-child-sexual-exploitation-and-abuse-in-Kenya",
+  "apa7": "INTERPOL. (2021, 27 octobre). Ground-breaking insights into the risk of online child sexual exploitation and abuse in Kenya [Communiqué]. INTERPOL. https://www.interpol.int/en/News-and-Events/News/2021/Ground-breaking-insights-into-the-risk-of-online-child-sexual-exploitation-and-abuse-in-Kenya",
   "doi_or_url": "https://www.interpol.int/en/News-and-Events/News/2021/Ground-breaking-insights-into-the-risk-of-online-child-sexual-exploitation-and-abuse-in-Kenya",
   "year": "2021",
   "type": "rapport institutionnel",
@@ -2610,7 +2610,7 @@
  },
  {
   "key": "itu2025",
-  "apa7": "Union internationale des telecommunications. (2025, 17 novembre). Global number of Internet users increases, but disparities deepen key digital divides [Communique de presse accompagnant Measuring digital development : Facts and figures 2025]. UIT. https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-Facts-and-Figures.aspx",
+  "apa7": "Union internationale des télécommunications. (2025, 17 novembre). Global number of Internet users increases, but disparities deepen key digital divides [Communiqué de presse accompagnant Measuring digital development : Facts and figures 2025]. UIT. https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-Facts-and-Figures.aspx",
   "doi_or_url": "https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-Facts-and-Figures.aspx",
   "year": "2025",
   "type": "rapport institutionnel",
@@ -2629,7 +2629,7 @@
  },
  {
   "key": "itu2024youth",
-  "apa7": "Union internationale des telecommunications. (2024). Facts and figures 2024 : Youth Internet use. UIT. https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-youth-internet-use/",
+  "apa7": "Union internationale des télécommunications. (2024). Facts and figures 2024 : Youth Internet use. UIT. https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-youth-internet-use/",
   "doi_or_url": "https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-youth-internet-use/",
   "year": "2024",
   "type": "rapport institutionnel",
@@ -2648,7 +2648,7 @@
  },
  {
   "key": "iwf2020",
-  "apa7": "Internet Watch Foundation. (2020, 13 aout). Madagascar steps up to tackle 'intolerable' online child sexual abuse material. IWF. https://www.iwf.org.uk/news-media/news/madagascar-steps-up-to-tackle-intolerable-online-child-sexual-abuse-material/",
+  "apa7": "Internet Watch Foundation. (2020, 13 août). Madagascar steps up to tackle 'intolerable' online child sexual abuse material. IWF. https://www.iwf.org.uk/news-media/news/madagascar-steps-up-to-tackle-intolerable-online-child-sexual-abuse-material/",
   "doi_or_url": "https://www.iwf.org.uk/news-media/news/madagascar-steps-up-to-tackle-intolerable-online-child-sexual-abuse-material/",
   "year": "2020",
   "type": "page web",
@@ -2667,7 +2667,7 @@
  },
  {
   "key": "lexpressmg2020",
-  "apa7": "Randriatsoa, D. (2020, 1er juillet). Maltraitance des enfants : le dispositif de signalement en ligne renforce. L'Express de Madagascar. https://lexpress.mg/01/07/2020/maltraitance-des-enfants-le-dispositif-de-signalement-en-ligne-renforce/",
+  "apa7": "Randriatsoa, D. (2020, 1er juillet). Maltraitance des enfants : le dispositif de signalement en ligne renforcé. L'Express de Madagascar. https://lexpress.mg/01/07/2020/maltraitance-des-enfants-le-dispositif-de-signalement-en-ligne-renforce/",
   "doi_or_url": "https://lexpress.mg/01/07/2020/maltraitance-des-enfants-le-dispositif-de-signalement-en-ligne-renforce/",
   "year": "2020",
   "type": "page web",
@@ -2705,7 +2705,7 @@
  },
  {
   "key": "eenfance",
-  "apa7": "e-Enfance. (s. d.). 3018, le numero national contre le cyberharcelement et les violences numeriques. Consulte le 3 septembre 2026, a l'adresse https://e-enfance.org/en/3018/",
+  "apa7": "e-Enfance. (s. d.). 3018, le numéro national contre le cyberharcèlement et les violences numériques. Consulté le 3 septembre 2026, à l'adresse https://e-enfance.org/en/3018/",
   "doi_or_url": "https://e-enfance.org/en/3018/",
   "year": "s. d.",
   "type": "page web",
@@ -2724,7 +2724,7 @@
  },
  {
   "key": "yapakaecrans",
-  "apa7": "Yapaka. (s. d.). Ecrans [Dossier thematique]. Ministere de la Federation Wallonie-Bruxelles. Consulte le 3 septembre 2026, a l'adresse https://www.yapaka.be/thematique/ecrans",
+  "apa7": "Yapaka. (s. d.). Écrans [Dossier thématique]. Ministère de la Fédération Wallonie-Bruxelles. Consulté le 3 septembre 2026, à l'adresse https://www.yapaka.be/thematique/ecrans",
   "doi_or_url": "https://www.yapaka.be/thematique/ecrans",
   "year": "s. d.",
   "type": "page web",
@@ -3347,7 +3347,7 @@
  },
  {
   "key": "raobelle2012rmm",
-  "apa7": "Raobelle, E. N., Ratobimanankasina, H. H., Rafehivola, I. H., Rakotorahalahy, M., Sambany, Rajaonarison, B. H., & Raharivelo, A. (2012). Epidemiologie des patients suicidants dans le service de reanimation medicale du Centre Hospitalier Universitaire d Antananarivo. La Revue Medicale de Madagascar, 2(1), 90-94. https://www.rmm.mg/publication/29",
+  "apa7": "Raobelle, E. N., Ratobimanankasina, H. H., Rafehivola, I. H., Rakotorahalahy, M., Sambany, Rajaonarison, B. H., & Raharivelo, A. (2012). Épidémiologie des patients suicidants dans le service de réanimation médicale du Centre Hospitalier Universitaire d'Antananarivo. La Revue Médicale de Madagascar, 2(1), 90-94. https://www.rmm.mg/publication/29",
   "doi_or_url": "https://www.rmm.mg/publication/29",
   "year": "2012",
   "type": "article",
@@ -3372,7 +3372,7 @@
  },
  {
   "key": "rafamatanantsoa2023",
-  "apa7": "Rafamatanantsoa, J. F., Andriamanalina, H. P., Rakotomavo, F. A., Ramontalambo, T. J., Rakoto, F. A., Rakotoarisoa, A. J. C., Rakotoarison, R. C. N., & Rakotonirina, J. (2023). Mortalite liee au suicide vue au Centre Hospitalier Universitaire Joseph Ravoahangy Andrianavalona, Antananarivo : tendance et facteurs associes. Revue d Anesthesie-Reanimation, Medecine d Urgence et Toxicologie, 15(3), 210-215. https://www.rarmu.org/publications/15(3)/full_text/15(3)210-215.pdf",
+  "apa7": "Rafamatanantsoa, J. F., Andriamanalina, H. P., Rakotomavo, F. A., Ramontalambo, T. J., Rakoto, F. A., Rakotoarisoa, A. J. C., Rakotoarison, R. C. N., & Rakotonirina, J. (2023). Mortalité liée au suicide vue au Centre Hospitalier Universitaire Joseph Ravoahangy Andrianavalona, Antananarivo : tendance et facteurs associés. Revue d'Anesthésie-Réanimation, Médecine d'Urgence et Toxicologie, 15(3), 210-215. https://www.rarmu.org/publications/15(3)/full_text/15(3)210-215.pdf",
   "doi_or_url": "https://www.rarmu.org/publications/15(3)/full_text/15(3)210-215.pdf",
   "year": "2023",
   "type": "article",
@@ -3397,7 +3397,7 @@
  },
  {
   "key": "raobelle2017rmm",
-  "apa7": "Raobelle, E. N. A., Razakandrainy, H. A., Rafehivola, H. I., Bakohariliva, H. A., Raharivelo, A., & Rajaonarison, B. H. (2017). Plaidoyer pour ameliorer la prise en charge des malades psychiatriques a Madagascar. La Revue Medicale de Madagascar, 7(1), 764-765. https://rmm.mg/publication/182",
+  "apa7": "Raobelle, E. N. A., Razakandrainy, H. A., Rafehivola, H. I., Bakohariliva, H. A., Raharivelo, A., & Rajaonarison, B. H. (2017). Plaidoyer pour améliorer la prise en charge des malades psychiatriques à Madagascar. La Revue Médicale de Madagascar, 7(1), 764-765. https://rmm.mg/publication/182",
   "doi_or_url": "https://rmm.mg/publication/182",
   "year": "2017",
   "type": "article",
@@ -3466,7 +3466,7 @@
  },
  {
   "key": "razafilisy2021",
-  "apa7": "Razafilisy, J. L., Raobelle, E. N., Alson, R. E., Randrianarisoa, H., Rajaonarison, B. H., & Raharivelo, A. (2021). Impacts medicopsychologiques du confinement vus chez les etudiants universitaires d'Ankatso a Antananarivo. International Journal of Progressive Sciences and Technologies, 24(2), 169. https://doi.org/10.52155/ijpsat.v24.2.2542",
+  "apa7": "Razafilisy, J. L., Raobelle, E. N., Alson, R. E., Randrianarisoa, H., Rajaonarison, B. H., & Raharivelo, A. (2021). Impacts médicopsychologiques du confinement vus chez les étudiants universitaires d'Ankatso à Antananarivo. International Journal of Progressive Sciences and Technologies, 24(2), 169. https://doi.org/10.52155/ijpsat.v24.2.2542",
   "doi_or_url": "https://doi.org/10.52155/ijpsat.v24.2.2542",
   "year": "2021",
   "type": "article",
@@ -3490,7 +3490,7 @@
  },
  {
   "key": "rakotojoelimaria2026",
-  "apa7": "Rakotojoelimaria, A. Z. N., Edwin, H. C. C., Ravelomanatsoa, J. J., Randrianarivony, J., & Rakotoarivony, E. (2026). Consommation des produits psychoactifs des adolescents dans la region Atsimo-Andrefana et Anosy (Madagascar). African Scientific Journal, 3(37). https://doi.org/10.5281/zenodo.21809543",
+  "apa7": "Rakotojoelimaria, A. Z. N., Edwin, H. C. C., Ravelomanatsoa, J. J., Randrianarivony, J., & Rakotoarivony, E. (2026). Consommation des produits psychoactifs des adolescents dans la région Atsimo-Andrefana et Anosy (Madagascar). African Scientific Journal, 3(37). https://doi.org/10.5281/zenodo.21809543",
   "doi_or_url": "https://doi.org/10.5281/zenodo.21809543",
   "year": "2026",
   "type": "enquete",
@@ -3537,7 +3537,7 @@
  },
  {
   "key": "oms2017atlas",
-  "apa7": "Organisation mondiale de la Sante. (2017). Mental health atlas 2017 country profile : Madagascar. OMS. https://www.who.int/publications/m/item/mental-health-atlas-2017-country-profile-madagascar",
+  "apa7": "Organisation mondiale de la Santé. (2017). Mental health atlas 2017 country profile : Madagascar. OMS. https://www.who.int/publications/m/item/mental-health-atlas-2017-country-profile-madagascar",
   "doi_or_url": "https://www.who.int/publications/m/item/mental-health-atlas-2017-country-profile-madagascar",
   "year": "2018",
   "type": "rapport",
@@ -3584,7 +3584,7 @@
  },
  {
   "key": "legrip2020",
-  "apa7": "Legrip-Randriambelo, O. (2020). Des demons et des fous a Madagascar : cacher, exorciser, montrer. Politique africaine, 157(1), 111-141. https://doi.org/10.3917/polaf.157.0111",
+  "apa7": "Legrip-Randriambelo, O. (2020). Des démons et des fous à Madagascar : cacher, exorciser, montrer. Politique africaine, 157(1), 111-141. https://doi.org/10.3917/polaf.157.0111",
   "doi_or_url": "https://doi.org/10.3917/polaf.157.0111",
   "year": "2020",
   "type": "article",
@@ -3608,7 +3608,7 @@
  },
  {
   "key": "rosse2021",
-  "apa7": "Rosse, E. (2021). Possession par esprit tromba et reconfiguration de rituels ancestraux en contexte de mobilite a Madagascar. Cahiers d etudes africaines, 241, 115-140. https://doi.org/10.4000/etudesafricaines.33231",
+  "apa7": "Rosse, E. (2021). Possession par esprit tromba et reconfiguration de rituels ancestraux en contexte de mobilité à Madagascar. Cahiers d'études africaines, 241, 115-140. https://doi.org/10.4000/etudesafricaines.33231",
   "doi_or_url": "https://doi.org/10.4000/etudesafricaines.33231",
   "year": "2021",
   "type": "article",
@@ -3631,7 +3631,7 @@
  },
  {
   "key": "rosse2024",
-  "apa7": "Rosse, E. (2024). Produire des \"enfants\" dans le cadre de rituels de possession tandroy (Madagascar) : relation therapeutique et enjeux identitaires collectifs dans un contexte de mobilite. L'Autre, 24(3), 325-335. https://doi.org/10.3917/lautr.072.0325",
+  "apa7": "Rosse, E. (2024). Produire des \"enfants\" dans le cadre de rituels de possession tandroy (Madagascar) : relation thérapeutique et enjeux identitaires collectifs dans un contexte de mobilité. L'Autre, 24(3), 325-335. https://doi.org/10.3917/lautr.072.0325",
   "doi_or_url": "https://doi.org/10.3917/lautr.072.0325",
   "year": "2024",
   "type": "article",
@@ -3654,7 +3654,7 @@
  },
  {
   "key": "gourevitch2017",
-  "apa7": "Gourevitch, D., & Ratsifandrihamanana, L. (2017). Retour de Madagascar pour une histoire de la psychiatrie malgache. Histoire des sciences medicales, 51(2), 293-300. https://numerabilis.u-paris.fr/ressources/pdf/sfhm/hsm/HSMx2017x051x002/HSMx2017x051x002x0293.pdf",
+  "apa7": "Gourevitch, D., & Ratsifandrihamanana, L. (2017). Retour de Madagascar pour une histoire de la psychiatrie malgache. Histoire des sciences médicales, 51(2), 293-300. https://numerabilis.u-paris.fr/ressources/pdf/sfhm/hsm/HSMx2017x051x002/HSMx2017x051x002x0293.pdf",
   "doi_or_url": "https://numerabilis.u-paris.fr/ressources/pdf/sfhm/hsm/HSMx2017x051x002/HSMx2017x051x002x0293.pdf",
   "year": "2017",
   "type": "article",
@@ -3677,7 +3677,7 @@
  },
  {
   "key": "minsante2019pnsaj",
-  "apa7": "Ministere de la Sante publique de Madagascar. (2019). Politique nationale de sante des adolescents et des jeunes a Madagascar. Ministere de la Sante publique. https://platform.who.int/docs/default-source/mca-documents/policy-documents/by-country/mdg/mdg-politique-nationale-sante-ado-et-jeunes-adx14-fu-dpreasbpce26mvj.pdf",
+  "apa7": "Ministère de la Santé publique de Madagascar. (2019). Politique nationale de santé des adolescents et des jeunes à Madagascar. Ministère de la Santé publique. https://platform.who.int/docs/default-source/mca-documents/policy-documents/by-country/mdg/mdg-politique-nationale-sante-ado-et-jeunes-adx14-fu-dpreasbpce26mvj.pdf",
   "doi_or_url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/by-country/mdg/mdg-politique-nationale-sante-ado-et-jeunes-adx14-fu-dpreasbpce26mvj.pdf",
   "year": "2019",
   "type": "rapport",
@@ -3701,7 +3701,7 @@
  },
  {
   "key": "freedman2020heard",
-  "apa7": "Freedman, J., Rakotoarindrasata, M., & Randrianasolorivo, J. de D. (2020). Sante sexuelle et reproductive chez les jeunes \"populations cles\" a Madagascar. HEARD, University of KwaZulu-Natal. https://www.heard.org.za/wp-content/uploads/2018/03/HEARD-Madagascar-Research-report-SRHR-French-2020-1.pdf",
+  "apa7": "Freedman, J., Rakotoarindrasata, M., & Randrianasolorivo, J. de D. (2020). Santé sexuelle et reproductive chez les jeunes \"populations clés\" à Madagascar. HEARD, University of KwaZulu-Natal. https://www.heard.org.za/wp-content/uploads/2018/03/HEARD-Madagascar-Research-report-SRHR-French-2020-1.pdf",
   "doi_or_url": "https://www.heard.org.za/wp-content/uploads/2018/03/HEARD-Madagascar-Research-report-SRHR-French-2020-1.pdf",
   "year": "2020",
   "type": "rapport",
@@ -3724,7 +3724,7 @@
  },
  {
   "key": "onu2020vonjy-psysante",
-  "apa7": "Nations Unies Madagascar. (2020, 5 octobre). Un sixieme \"Centre Vonjy\" ouvert a Tolagnaro pour accueillir les enfants victimes de violence sexuelle dans la region Anosy [Communique de presse]. https://madagascar.un.org/fr/94763-un-sixieme-centre-vonjy-ouvert-tolagnaro-pour-accueillir-les-enfants-victimes-de-violence",
+  "apa7": "Nations Unies Madagascar. (2020, 5 octobre). Un sixième \"Centre Vonjy\" ouvert à Tolagnaro pour accueillir les enfants victimes de violence sexuelle dans la région Anosy [Communiqué de presse]. https://madagascar.un.org/fr/94763-un-sixieme-centre-vonjy-ouvert-tolagnaro-pour-accueillir-les-enfants-victimes-de-violence",
   "doi_or_url": "https://madagascar.un.org/fr/94763-un-sixieme-centre-vonjy-ouvert-tolagnaro-pour-accueillir-les-enfants-victimes-de-violence",
   "year": "2020",
   "type": "autre",
@@ -3747,7 +3747,7 @@
  },
  {
   "key": "chusma_anjanamasina",
-  "apa7": "Centre Hospitalier Universitaire de Sante Mentale d Anjanamasina. (s. d.). Offre de soins. Consulte le 4 septembre 2026. https://chusma.mg/dossir%20prompte/offre%20de%20soin.html",
+  "apa7": "Centre Hospitalier Universitaire de Santé Mentale d'Anjanamasina. (s. d.). Offre de soins. Consulté le 4 septembre 2026. https://chusma.mg/dossir%20prompte/offre%20de%20soin.html",
   "doi_or_url": "https://chusma.mg/dossir%20prompte/offre%20de%20soin.html",
   "year": "s.d.",
   "type": "autre",
@@ -3770,7 +3770,7 @@
  },
  {
   "key": "oms_afro2024",
-  "apa7": "Organisation mondiale de la Sante, Bureau regional pour l Afrique. (2024). L OMS et l USAID mettent la sante mentale a l honneur a Madagascar. OMS AFRO. https://www.afro.who.int/fr/countries/madagascar/news/loms-et-lusaid-mettent-la-sante-mentale-lhonneur-madagascar",
+  "apa7": "Organisation mondiale de la Santé, Bureau régional pour l'Afrique. (2024). L'OMS et l'USAID mettent la santé mentale à l'honneur à Madagascar. OMS AFRO. https://www.afro.who.int/fr/countries/madagascar/news/loms-et-lusaid-mettent-la-sante-mentale-lhonneur-madagascar",
   "doi_or_url": "https://www.afro.who.int/fr/countries/madagascar/news/loms-et-lusaid-mettent-la-sante-mentale-lhonneur-madagascar",
   "year": "2024",
   "type": "autre",
@@ -3793,7 +3793,7 @@
  },
  {
   "key": "fauroux2010",
-  "apa7": "Fauroux, E. (2010). Anthropologie. Dans Parcours de recherche a Madagascar (p. 111-138). IRD Editions. https://books.openedition.org/irdeditions/5337",
+  "apa7": "Fauroux, E. (2010). Anthropologie. Dans Parcours de recherche à Madagascar (p. 111-138). IRD Éditions. https://books.openedition.org/irdeditions/5337",
   "doi_or_url": "https://books.openedition.org/irdeditions/5337",
   "year": "2010",
   "type": "chapitre",
@@ -3816,7 +3816,7 @@
  },
  {
   "key": "rakotozafindrasambo2022",
-  "apa7": "Rakotozafindrasambo, P. J.-S. (2022). Madagascar : histoire et defis d'avenir du systeme educatif malgache. Revue internationale d'education de Sevres, (89), 24-30. https://doi.org/10.4000/ries.11994",
+  "apa7": "Rakotozafindrasambo, P. J.-S. (2022). Madagascar : histoire et défis d'avenir du système éducatif malgache. Revue internationale d'éducation de Sèvres, (89), 24-30. https://doi.org/10.4000/ries.11994",
   "doi_or_url": "https://doi.org/10.4000/ries.11994",
   "year": "2022",
   "type": "article",
@@ -3862,7 +3862,7 @@
  },
  {
   "key": "koerner1999",
-  "apa7": "Koerner, F. (1999). Histoire de l'enseignement prive et officiel a Madagascar (1820-1995) : les implications religieuses et politiques dans la formation d'un peuple. L'Harmattan.",
+  "apa7": "Koerner, F. (1999). Histoire de l'enseignement privé et officiel à Madagascar (1820-1995) : les implications religieuses et politiques dans la formation d'un peuple. L'Harmattan.",
   "doi_or_url": "https://catalogue.bnf.fr/",
   "year": "1999",
   "type": "livre",
@@ -3885,7 +3885,7 @@
  },
  {
   "key": "randriamasinony2007",
-  "apa7": "Randriamasinony, S. (2007). La politique de malgachisation de la deuxieme republique : un bilan contraste. Dans C. Burban & C. Lagarde (dir.), L'ecole, instrument de sauvegarde des langues menacees ? (p. 59-66). Presses universitaires de Perpignan. https://doi.org/10.4000/books.pupvd.31227",
+  "apa7": "Randriamasinony, S. (2007). La politique de malgachisation de la deuxième république : un bilan contrasté. Dans C. Burban & C. Lagarde (dir.), L'école, instrument de sauvegarde des langues menacées ? (p. 59-66). Presses universitaires de Perpignan. https://doi.org/10.4000/books.pupvd.31227",
   "doi_or_url": "https://doi.org/10.4000/books.pupvd.31227",
   "year": "2007",
   "type": "chapitre",
@@ -3908,7 +3908,7 @@
  },
  {
   "key": "duteil2011",
-  "apa7": "Duteil, S. (2011). Institutrices francaises a Madagascar (1896-1939). Outre-Mers. Revue d'histoire, 98(370-371), 161-172. https://doi.org/10.3406/outre.2011.4543",
+  "apa7": "Duteil, S. (2011). Institutrices françaises à Madagascar (1896-1939). Outre-Mers. Revue d'histoire, 98(370-371), 161-172. https://doi.org/10.3406/outre.2011.4543",
   "doi_or_url": "https://doi.org/10.3406/outre.2011.4543",
   "year": "2011",
   "type": "article",
@@ -3930,7 +3930,7 @@
  },
  {
   "key": "crc2022",
-  "apa7": "Comite des droits de l'enfant. (2022). Observations finales concernant le rapport de Madagascar valant cinquieme et sixieme rapports periodiques (CRC/C/MDG/CO/5-6). Nations Unies. https://www.child-identity.org/wp-content/uploads/2021/10/madagascar-crc-fr.pdf",
+  "apa7": "Comité des droits de l'enfant. (2022). Observations finales concernant le rapport de Madagascar valant cinquième et sixième rapports périodiques (CRC/C/MDG/CO/5-6). Nations Unies. https://www.child-identity.org/wp-content/uploads/2021/10/madagascar-crc-fr.pdf",
   "doi_or_url": "https://www.child-identity.org/wp-content/uploads/2021/10/madagascar-crc-fr.pdf",
   "year": "2022",
   "type": "rapport",
@@ -3956,7 +3956,7 @@
  },
  {
   "key": "hcc2020vbg",
-  "apa7": "Haute Cour Constitutionnelle de Madagascar. (2020). Decision n. 02-HCC/D3 du 13 janvier 2020 concernant la loi n. 2019-008 relative a la lutte contre les violences basees sur le genre. http://www.hcc.gov.mg/?p=5724",
+  "apa7": "Haute Cour Constitutionnelle de Madagascar. (2020). Décision n. 02-HCC/D3 du 13 janvier 2020 concernant la loi n. 2019-008 relative à la lutte contre les violences basées sur le genre. http://www.hcc.gov.mg/?p=5724",
   "doi_or_url": "http://www.hcc.gov.mg/?p=5724",
   "year": "2020",
   "type": "autre",
@@ -4002,7 +4002,7 @@
  },
  {
   "key": "cide_ratif_mdg",
-  "apa7": "Nations Unies. (s. d.). Convention relative aux droits de l'enfant, chapitre IV.11 : etat des ratifications. Collection des traites des Nations Unies. Consulte le 4 septembre 2026. https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-11&chapter=4&clang=_fr",
+  "apa7": "Nations Unies. (s. d.). Convention relative aux droits de l'enfant, chapitre IV.11 : état des ratifications. Collection des traités des Nations Unies. Consulté le 4 septembre 2026. https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-11&chapter=4&clang=_fr",
   "doi_or_url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-11&chapter=4&clang=_fr",
   "year": "2026",
   "type": "autre",
@@ -4092,7 +4092,7 @@
  },
  {
   "key": "ndrasanirina2011",
-  "apa7": "Ndrasanirina, H. J. A. (2011). Etude du cas des enfants maudits antambahoaka a Mananjary [Memoire de maitrise en sociologie, Universite d'Antananarivo]. Bibliotheque et Archives universitaires. https://doi.org/10.63917/mem.2011.639",
+  "apa7": "Ndrasanirina, H. J. A. (2011). Étude du cas des enfants maudits antambahoaka à Mananjary [Mémoire de maîtrise en sociologie, Université d'Antananarivo]. Bibliothèque et Archives universitaires. https://doi.org/10.63917/mem.2011.639",
   "doi_or_url": "https://doi.org/10.63917/mem.2011.639",
   "year": "2011",
   "type": "these",
@@ -4114,7 +4114,7 @@
  },
  {
   "key": "andrianirinarisoa2005",
-  "apa7": "Andrianirinarisoa, Z. M. H. (2005). Frapper un enfant au quotidien : maltraitance ou forme d'education chez les Malgaches [Memoire, Faculte de medecine, Universite d'Antananarivo]. Bibliotheque et Archives universitaires. https://doi.org/10.63917/mem.2005.312",
+  "apa7": "Andrianirinarisoa, Z. M. H. (2005). Frapper un enfant au quotidien : maltraitance ou forme d'éducation chez les Malgaches [Mémoire, Faculté de médecine, Université d'Antananarivo]. Bibliothèque et Archives universitaires. https://doi.org/10.63917/mem.2005.312",
   "doi_or_url": "https://doi.org/10.63917/mem.2005.312",
   "year": "2005",
   "type": "these",
@@ -5150,7 +5150,7 @@
  },
  {
   "key": "cimpric2010",
-  "apa7": "Cimpric, A. (2010). Children accused of witchcraft: An anthropological study of contemporary practices in Africa. Dakar : UNICEF Bureau regional Afrique de l Ouest et du Centre. https://www.ecoi.net/en/file/local/1308804/2018_1381417775_wcaro-children-accused-of-witchcraft-in-africa.pdf",
+  "apa7": "Cimpric, A. (2010). Children accused of witchcraft: An anthropological study of contemporary practices in Africa. Dakar : UNICEF Bureau régional Afrique de l'Ouest et du Centre. https://www.ecoi.net/en/file/local/1308804/2018_1381417775_wcaro-children-accused-of-witchcraft-in-africa.pdf",
   "doi_or_url": "https://www.ecoi.net/en/file/local/1308804/2018_1381417775_wcaro-children-accused-of-witchcraft-in-africa.pdf",
   "year": "2010",
   "type": "rapport",
@@ -5218,7 +5218,7 @@
  },
  {
   "key": "unesco2019-afriquea",
-  "apa7": "UNESCO. (2019). Au-dela des chiffres : en finir avec la violence et le harcelement a l'ecole. Paris : UNESCO. https://unesdoc.unesco.org/ark:/48223/pf0000368997_fre",
+  "apa7": "UNESCO. (2019). Au-delà des chiffres : en finir avec la violence et le harcèlement à l'école. Paris : UNESCO. https://unesdoc.unesco.org/ark:/48223/pf0000368997_fre",
   "doi_or_url": "https://unesdoc.unesco.org/ark:/48223/pf0000368997_fre",
   "year": "2019",
   "type": "rapport",

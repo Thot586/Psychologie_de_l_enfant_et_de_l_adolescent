@@ -16,6 +16,7 @@ from __future__ import annotations
 import datetime as dt
 import html as htmlmod
 import json
+import math
 import pathlib
 import posixpath
 import re
@@ -72,7 +73,7 @@ for _r in REFS:
     for _a in _r.get('aliases', []):
         REFS_BY_KEY.setdefault(_a, _r)
 
-CSS_ORDER = ['fonts.css', 'tokens.css', 'base.css', 'layout.css', 'components.css', 'figures.css', 'print.css']
+CSS_ORDER = ['fonts.css', 'tokens.css', 'base.css', 'layout.css', 'components.css', 'figures.css', 'lecture.css', 'print.css']
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'use', 'stop'}
 NO_GLOSS_TAGS = {'h1', 'h2', 'h3', 'h4', 'a', 'button', 'figure', 'svg', 'code', 'pre', 'script', 'style', 'summary', 'label', 'option', 'title', 'desc'}
 NO_GLOSS_CLASS = {'no-gloss', 'mhead', 'refs', 'say', 'cite-group', 'kicker', 'objectifs'}
@@ -134,6 +135,19 @@ def write_if_changed(path, content):
     return True
 
 
+# espaces insécables : dans les nœuds de texte seulement, jamais dans les balises, les attributs,
+# les commentaires ni le contenu de script, style, pre et textarea
+HORS_TEXTE_RE = re.compile(r'(<!--.*?-->|<(script|style|pre|textarea)\b[^>]*>.*?</\2\s*>|<(?:[^<>"\']|"[^"]*"|\'[^\']*\')*>)', re.S | re.I)
+INSECABLE_RE = re.compile(r'(?<=«)[ \n]+|[ \n]+(?=[:;?!%»])')
+
+
+def insecables(html):
+    bouts = HORS_TEXTE_RE.split(html)      # texte, balise, nom de l'élément brut, texte, …
+    for i in range(0, len(bouts), 3):
+        bouts[i] = INSECABLE_RE.sub('\u00a0', bouts[i])
+    return ''.join(b for i, b in enumerate(bouts) if i % 3 != 2 and b is not None)
+
+
 def tag_name(tok):
     m = re.match(r'</?\s*([a-zA-Z][\w:-]*)', tok)
     return m.group(1).lower() if m else ''
@@ -190,6 +204,24 @@ def render_evidence_legend():
     return f'<div class="legend" aria-label="Niveaux de preuve">{lignes}</div>'
 
 
+LARGEURS_FIGURES = set()
+
+
+def largeur_lisible(svg):
+    """Largeur d'affichage qui garde le plus petit texte du dessin à 16 px : classe « fwNNN »,
+    dont la règle est ajoutée à la feuille de styles (le style en ligne est interdit dans les pages)."""
+    vb = re.search(r'viewBox="0 0 ([\d.]+) ', svg)
+    if not vb:
+        return svg
+    plus_petit = 12 if 't-sm' in svg else 13      # tailles posées par figures.css
+    w = math.ceil(float(vb.group(1)) * 16 / plus_petit)
+    LARGEURS_FIGURES.add(w)
+    classes = f'fw{w} large' if w > 700 else f'fw{w}'
+    tete = re.match(r'<svg\b[^>]*>', svg).group(0)
+    neuve = tete.replace('class="', f'class="{classes} ', 1) if 'class="' in tete else tete[:-1] + f' class="{classes}">'
+    return neuve + svg[len(tete):]
+
+
 def load_figure(name):
     name = FIG_ALIASES.get(name, name)
     for cand in (SRC / 'figures' / f'{name}.svg', SRC / 'figures' / 'gen' / f'{name}.svg'):
@@ -214,7 +246,7 @@ def load_figure(name):
                 svg = re.sub(r'<svg\b', '<svg role="img"' + labelled, svg, count=1)
             elif 'role=' not in svg[:200]:
                 svg = re.sub(r'<svg\b', '<svg role="img"', svg, count=1)
-            return svg, title, desc, note, source
+            return largeur_lisible(svg), title, desc, note, source
     return None, '', '', '', ''
 
 
@@ -407,7 +439,7 @@ def render_simulator(key, page):
             out.append(f'<li><button type="button" data-c="{j}" data-good="{str(bool(c.get("good"))).lower()}">{c["text"]}</button></li>')
         out.append('</ul><div class="reactions">')
         for j, c in enumerate(t['choices']):
-            out.append(f'<div class="wout{"" if c.get("good") else " urg"}" data-r="{j}" hidden><b>{esc(c["text"])}</b> — {c["reaction"]}</div>')
+            out.append(f'<div class="wout{"" if c.get("good") else " urg"}" data-r="{j}" hidden><b>{esc(c["text"])}</b> {c["reaction"]}</div>')
         out.append('</div></div>')
     out.append(f'<div class="wnode" data-turn="end" data-label="Bilan"><div class="wout">{d.get("end", "")}</div></div>')
     out.append('<div class="wtools"><button type="button" class="lnk" data-sim-reset hidden>Recommencer</button></div></div>')
@@ -476,10 +508,38 @@ def expand_citations(body, page):
 
 
 # ------------------------------------------------------------------ glossaire
+# variantes écrites avec leurs accents : affichées dans « Aussi », sans ajouter de liens dans les pages
+VARIANTES_SANS_LIEN = {
+    "anxiété de retour à l'école",
+    'comité de lecture',
+    'défenseur',
+    'démarche réparatrice',
+    'dénonciation',
+    'effet dose-réponse',
+    'geste de réparation',
+    'information préoccupante',
+    "limitation de l'accès aux moyens",
+    'mettre hors de portée',
+    'relation dose-réponse',
+    "restriction de l'accès aux moyens",
+    "réduire l'accès aux moyens",
+    'réparer',
+    'rôle participant',
+    'rôles dans le groupe',
+    'système de recommandation',
+    'taux de réponse des élèves',
+    'trajectoire de développement',
+    'trajectoires développementales',
+    'témoin passif',
+    'échelle SCARED',
+    'évaluation par les pairs',
+}
+
+
 def term_patterns():
     pats = []
     for g in GLOSS:
-        forms = [g['terme']] + list(g.get('variantes', []))
+        forms = [g['terme']] + [v for v in g.get('variantes', []) if v not in VARIANTES_SANS_LIEN]
         forms = [f for f in forms if f and len(f) > 2]
         if not forms:
             continue
@@ -1044,10 +1104,11 @@ def main():
     # 4) écriture
     changed = 0
     for out, html in rendered.items():
-        changed += write_if_changed(ROOT / out, html)
+        changed += write_if_changed(ROOT / out, insecables(html))
     css = '\n\n'.join(read(SRC / 'css' / n) for n in CSS_ORDER if (SRC / 'css' / n).exists())
     # la version est lisible depuis la page : de quoi détecter une feuille périmée servie par un cache
     entete_css = f'/* généré par scripts/build.py {BUILD_ID} : modifier src/css/ */\n:root {{ --build: "{BUILD_ID}"; }}\n'
+    css += '\n@media screen {\n' + ''.join(f'  figure.fig .fig-box > svg.fw{w} {{ min-width: {w}px; }}\n' for w in sorted(LARGEURS_FIGURES)) + '}\n'
     changed += write_if_changed(ROOT / 'assets' / 'css' / 'styles.css', entete_css + css)
     changed += write_if_changed(ROOT / 'assets' / 'css' / 'page-simple.css', read(SRC / 'css' / 'page-simple.css'))
     for js in (SRC / 'js').glob('*.js'):
@@ -1059,8 +1120,8 @@ def main():
     changed += write_if_changed(ROOT / '.nojekyll', '')
     # pages spéciales
     off = read(SHELL / 'offline.html')
-    changed += write_if_changed(ROOT / 'hors-ligne.html', fill(off, {'build_id': BUILD_ID, 'title': 'Hors ligne', 'site_title': esc(S['title']), 'heading': 'Vous êtes hors ligne', 'text': 'Cette page n\'a pas encore été enregistrée sur votre appareil. Les pages déjà consultées restent disponibles ; reconnectez-vous pour ouvrir celle-ci, ou rendez toute la session disponible hors ligne depuis les réglages.', 'base_path': S['base_path'], 'author': esc(S['author'])}))
-    changed += write_if_changed(ROOT / '404.html', fill(off, {'build_id': BUILD_ID, 'title': 'Page introuvable', 'site_title': esc(S['title']), 'heading': 'Page introuvable', 'text': 'L\'adresse demandée n\'existe pas ou a changé. Utilisez les liens ci-dessous ou la recherche du site.', 'base_path': S['base_path'], 'author': esc(S['author'])}))
+    changed += write_if_changed(ROOT / 'hors-ligne.html', insecables(fill(off, {'build_id': BUILD_ID, 'title': 'Hors ligne', 'site_title': esc(S['title']), 'heading': 'Vous êtes hors ligne', 'text': 'Cette page n\'a pas encore été enregistrée sur votre appareil. Les pages déjà consultées restent disponibles ; reconnectez-vous pour ouvrir celle-ci, ou rendez toute la session disponible hors ligne depuis les réglages.', 'base_path': S['base_path'], 'author': esc(S['author'])})))
+    changed += write_if_changed(ROOT / '404.html', insecables(fill(off, {'build_id': BUILD_ID, 'title': 'Page introuvable', 'site_title': esc(S['title']), 'heading': 'Page introuvable', 'text': 'L\'adresse demandée n\'existe pas ou a changé. Utilisez les liens ci-dessous ou la recherche du site.', 'base_path': S['base_path'], 'author': esc(S['author'])})))
     # service worker
     # Les pages demandent la feuille et les modules avec « ?v=BUILD_ID » : on pré-cache exactement
     # ces URL, sinon une première visite hors ligne les chercherait sous une adresse absente du cache.

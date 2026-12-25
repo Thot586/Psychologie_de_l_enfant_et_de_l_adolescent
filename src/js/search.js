@@ -7,7 +7,7 @@ const box = $('#search');
 const results = $('#results');
 const clr = $('#qclr');
 const ROOT = q.dataset.root || '';
-const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, "'");
+const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, "'").replace(/\u00a0/g, ' ');
 let index = null;
 let loading = null;
 let hits = [];

@@ -241,7 +241,7 @@ window.addEventListener('scroll', () => {
     const mobile = window.innerWidth < 1024;
     if (mobile && Math.abs(y - lastY) > 12) {
       const down = y > lastY && y > 80;
-      top && top.classList.toggle('is-hidden', down && !$('.results.open'));
+      top && top.classList.toggle('is-hidden', down && !$('.results.open') && !$('.search.open'));
       bottombar && !$('.banner.show') && bottombar.classList.toggle('is-hidden', down);
       lastY = y;
     } else if (!mobile) {
@@ -317,7 +317,7 @@ if (glnav && 'IntersectionObserver' in window) {
   const letters = $$('.gl-letter');
   const links = new Map($$('a', glnav).map((a) => [a.getAttribute('href').slice(1), a]));
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) { $$('a.active', glnav).forEach((a) => a.classList.remove('active')); const l = links.get(en.target.id); l && l.classList.add('active'); } });
+    entries.forEach((en) => { if (en.isIntersecting) { $$('a.active', glnav).forEach((a) => a.classList.remove('active')); const l = links.get(en.target.id); if (l) { l.classList.add('active'); glnav.scrollTo({ left: l.offsetLeft - glnav.clientWidth / 2 }); } } });
   }, { rootMargin: '-56px 0px -80% 0px' });
   letters.forEach((h) => io.observe(h));
 }
@@ -347,12 +347,31 @@ if ($('figure.fig .fig-box svg')) imp('figview');
 if ($('#ev-data') && $('.ev')) imp('evidence');
 if ($('.wiz[data-start]')) imp('wizard');
 if ($('[data-sort], [data-sim], [data-compare], [data-radar], [data-engagement], .agebar')) imp('interactives');
+/* ---------- recherche au téléphone : la loupe ouvre le champ sous l'en-tête ---------- */
+const searchBox = $('#search');
+const searchBtn = $('#searchBtn');
+function setSearch(open) {
+  if (!searchBox || !searchBtn) return;
+  searchBox.classList.toggle('open', open);
+  searchBtn.setAttribute('aria-expanded', String(open));
+  if (open) { top && top.classList.remove('is-hidden'); closeSettings(); $('#q').focus(); }
+  else { const r = $('#results'); r && r.classList.remove('open'); }
+}
+const searchOpen = () => !!searchBox && searchBox.classList.contains('open');
+if (searchBox && searchBtn) {
+  searchBtn.addEventListener('click', () => setSearch(!searchOpen()));
+  // Échap dans le champ ferme le panneau et rend la main à la loupe
+  $('#q').addEventListener('keydown', (e) => { if (e.key === 'Escape' && searchOpen()) { setSearch(false); searchBtn.focus(); } });
+  document.addEventListener('click', (e) => { if (searchOpen() && (e.target.closest('.results a') || !e.target.closest('#search, #searchBtn'))) setSearch(false); });
+  searchBox.addEventListener('focusout', (e) => { const n = e.relatedTarget; if (searchOpen() && n && n !== searchBtn && !searchBox.contains(n)) setSearch(false); });
+}
+
 const q = $('#q');
 if (q) {
   let loaded = false;
   const go = () => { if (!loaded) { loaded = true; imp('search'); } };
   q.addEventListener('focus', go, { once: true });
   q.addEventListener('input', go, { once: true });
-  document.addEventListener('keydown', (e) => { if (e.key === '/' && !e.target.closest('input, textarea')) { e.preventDefault(); q.focus(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === '/' && !e.target.closest('input, textarea')) { e.preventDefault(); if (searchBtn && searchBtn.offsetParent) setSearch(true); else q.focus(); } });
 }
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) imp('pwa');

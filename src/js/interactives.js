@@ -83,8 +83,7 @@ $$('[data-engagement]').forEach((ta) => {
 
 /* ---------- radar des résultats ---------- */
 $$('[data-radar]').forEach((box) => {
-  box.addEventListener('pea:radar', (e) => {
-    const rows = e.detail;
+  const dessiner = (rows) => {
     const n = rows.length; const R = 90; const cx = 120; const cy = 120;
     const pt = (i, r) => { const a = -Math.PI / 2 + (2 * Math.PI * i) / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
     let svg = `<svg viewBox="0 0 240 240" role="img" aria-label="Résultats par étape"><title>Résultats par étape</title>`;
@@ -96,5 +95,7 @@ $$('[data-radar]').forEach((box) => {
     svg += '</svg>';
     box.innerHTML = svg;
     box.classList.add('fig');
-  });
+  };
+  box.addEventListener('pea:radar', (e) => dessiner(e.detail));
+  if (box.peaRows) dessiner(box.peaRows);
 });

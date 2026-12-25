@@ -12,7 +12,7 @@
    ],
    "a": 2,
    "why": [
-    "Non : c'est le portrait-type de la victime, et il inverse le sens du lien — un enfant devient isolé parce qu'on le harcèle, au moins autant que l'inverse.",
+    "Non : c'est le portrait-type de la victime, et il inverse le sens du lien : un enfant devient isolé parce qu'on le harcèle, au moins autant que l'inverse.",
     "Non : déplacer l'enfant laisse intact le fonctionnement de groupe, et l'enfant emporte avec lui le message qu'il était le problème.",
     "Oui : la question utile n'est pas « qu'a-t-il de particulier ? » mais « qui, autour de lui, rend cela possible ? ».",
     "Non : symétriser, c'est traiter la situation comme un conflit entre égaux, alors que le harcèlement suppose un déséquilibre de pouvoir."
@@ -36,7 +36,7 @@
     "Non : c'est revenir au portrait-type de la victime, alors que les prédicteurs les plus solides sont contextuels.",
     "Non : les pratiques parentales pèsent peu et jamais comme une faute ; convoquer les parents de l'enfant visé revient à lui faire porter la responsabilité."
    ],
-   "x": "Les synthèses lisent l'exposition en quatre cercles emboîtés — l'enfant, la famille, l'école, la société — et les meilleurs prédicteurs y sont contextuels autant qu'individuels <a class=\"cite\" data-ref=\"cook2010\"></a>. Ce qui change le climat d'un établissement, ce sont des règles claires, des adultes qui réagissent et des lieux surveillés, pas le budget <a class=\"cite\" data-ref=\"crc2022,masath2023\"></a>. Voir <a href=\"#quatre-couches-h\">Quatre couches autour d'un enfant</a>.",
+   "x": "Les synthèses lisent l'exposition en quatre cercles emboîtés (l'enfant, la famille, l'école, la société) et les meilleurs prédicteurs y sont contextuels autant qu'individuels <a class=\"cite\" data-ref=\"cook2010\"></a>. Ce qui change le climat d'un établissement, ce sont des règles claires, des adultes qui réagissent et des lieux surveillés, pas le budget <a class=\"cite\" data-ref=\"crc2022,masath2023\"></a>. Voir <a href=\"#quatre-couches-h\">Quatre couches autour d'un enfant</a>.",
    "kind": "comprendre",
    "section": "quatre-couches-h"
   },
@@ -71,7 +71,7 @@
    "why": [
     "Non : les 38,8 % viennent d'une analyse de onze pays africains dont Madagascar ne fait pas partie ; c'est un chiffre étranger présenté comme national.",
     "Oui : c'est le chiffre malagasy de référence, mesuré auprès des élèves de 13 à 17 ans sur l'année écoulée.",
-    "Non : ces 83 % décrivent un cumul très particulier — harcèlement, pauvreté et stigmatisation chez des enfants orphelins du sida — et ne sont ni un pronostic ni un chiffre malagasy.",
+    "Non : ces 83 % décrivent un cumul très particulier (harcèlement, pauvreté et stigmatisation chez des enfants orphelins du sida) et ne sont ni un pronostic ni un chiffre malagasy.",
     "Non : les quatre sur dix concernent des personnes se disant victimes de corruption en milieu scolaire dans une enquête de presse, pas des élèves victimes de violences sexuelles."
    ],
    "x": "Le chiffre malagasy disponible est celui de l'enquête scolaire de l'OMS : 27,2 % des 13-17 ans harcelés à l'école dans l'année <a class=\"cite\" data-ref=\"who2025\"></a>. Les 38,8 % proviennent d'une analyse multipays africaine qui n'inclut pas Madagascar <a class=\"cite\" data-ref=\"aboagye2021a\"></a>, et les 83 % d'une étude sud-africaine de 2009 sur l'effet de cumul chez des enfants orphelins du sida <a class=\"cite\" data-ref=\"cluver2009\"></a>. Un chiffre étranger cité comme s'il était malagasy impressionne sur le moment et fragilise tout le reste de votre propos. Voir <a href=\"#terrain-madagascar-h\">À Madagascar, un terrain déjà fragile</a>.",
@@ -141,7 +141,7 @@
     "Aucune limite sérieuse : le harcèlement se produisant à l'école, les enfants concernés y sont présents.",
     "Le principal risque est que les enseignants répondent à la place des élèves pendant votre passage.",
     "Il faudrait d'abord réunir les statistiques nationales par groupe stigmatisé, publiées depuis 2022.",
-    "Les enfants déjà sortis de l'école — qui travaillent, confiés, absents — seront manqués par ce repérage."
+    "Les enfants déjà sortis de l'école (qui travaillent, confiés, absents) seront manqués par ce repérage."
    ],
    "a": 3,
    "why": [

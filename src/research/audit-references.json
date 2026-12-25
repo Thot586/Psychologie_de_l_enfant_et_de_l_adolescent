@@ -516,7 +516,7 @@
   "status": "metadata_mismatch",
   "url_checked": "https://www.unicef.org/madagascar/en/press-releases/launch-international-reporting-portal-online-sexual-abuse-and-exploitation",
   "notes": "URL valide (WebFetch renvoie 403 = blocage anti-bot du CDN unicef.org, pas un lien mort ; la page est indexee et resolue par recherche). Deux ecarts : (1) le titre reel est \"Launch of the international reporting portal for online sexual abuse and exploitation in Madagascar\" et non \"Launch of an international reporting portal for online sexual abuse and exploitation\" ; (2) la date n'est pas indeterminee : le communique correspond au lancement du portail IWF pour Madagascar en aout 2020 (confirme par UK Safer Internet Centre, billet du 26 aout 2020, et par IWF). Recommande de remplacer (s. d.) par (2020, aout).",
-  "corrected_apa7": "UNICEF Madagascar. (2020, aout). Launch of the international reporting portal for online sexual abuse and exploitation in Madagascar [communique de presse]. https://www.unicef.org/madagascar/en/press-releases/launch-international-reporting-portal-online-sexual-abuse-and-exploitation",
+  "corrected_apa7": "UNICEF Madagascar. (2020, août). Launch of the international reporting portal for online sexual abuse and exploitation in Madagascar [communiqué de presse]. https://www.unicef.org/madagascar/en/press-releases/launch-international-reporting-portal-online-sexual-abuse-and-exploitation",
   "alternative_url": "https://www.iwf.org.uk/news-media/news/madagascar-steps-up-to-tackle-intolerable-online-child-sexual-abuse-material/"
  },
  {
