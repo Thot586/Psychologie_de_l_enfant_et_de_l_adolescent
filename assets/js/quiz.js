@@ -111,5 +111,6 @@ if (stepsBox) {
       + '</tbody></table></div>'
     : '<p class="muted">Vous n\'avez pas encore répondu aux quiz des modules sur cet appareil.</p>';
   const radar = $('[data-radar]');
-  if (radar && any) radar.dispatchEvent(new CustomEvent('pea:radar', { detail: rows }));
+  // interactives.js peut arriver après : les lignes restent sur l'élément
+  if (radar && any) { radar.peaRows = rows; radar.dispatchEvent(new CustomEvent('pea:radar', { detail: rows })); }
 }

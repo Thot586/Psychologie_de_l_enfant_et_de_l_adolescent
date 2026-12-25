@@ -26,7 +26,7 @@
    "choices": [
     {
      "text": "« Je te le promets, sinon tu ne parleras pas. »",
-     "reaction": "C'est la promesse la plus tentante et la plus dommageable. Vous ne pourrez pas la tenir, et l'enfant vivra la transmission comme une trahison — ce qui rendra plus difficile toute confidence future, à vous comme à un autre adulte.",
+     "reaction": "C'est la promesse la plus tentante et la plus dommageable. Vous ne pourrez pas la tenir, et l'enfant vivra la transmission comme une trahison, ce qui rendra plus difficile toute confidence future, à vous comme à un autre adulte.",
      "good": false
     },
     {

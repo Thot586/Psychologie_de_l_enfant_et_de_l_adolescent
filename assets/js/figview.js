@@ -117,6 +117,7 @@ function ouvrir(figure) {
   zoneNote.hidden = !zoneNote.textContent;
 
   const scene = vue.querySelector('.fv-stage');
+  scene.scrollTo(0, 0);
   const astuce = scene.querySelector('.fv-astuce');
   scene.innerHTML = '';
   scene.appendChild(astuce);
@@ -130,6 +131,9 @@ function ouvrir(figure) {
 
   vue.hidden = false;
   document.body.classList.add('fv-open');
+  // si la figure entière rendait le texte plus petit que 16 px, on ouvre à la taille lisible
+  const lisible = Number((/\bfw(\d+)/.exec(copie.getAttribute('class') || '') || [])[1]) || 0;
+  if (lisible > scene.clientWidth) etat.z = Math.min(MAX, lisible / scene.clientWidth);
   peindre();
   scene.focus();
   paysage(svg);
@@ -156,6 +160,21 @@ function fermer(depuisHistorique) {
   if (etat && etat.depuis && etat.depuis.focus) etat.depuis.focus();
   etat = null;
 }
+
+/* une figure qui défile dans son cadre se parcourt aussi au clavier */
+function cadres() {
+  document.querySelectorAll('figure.fig .fig-box').forEach((b) => {
+    if (b.scrollWidth > b.clientWidth + 1) {
+      b.tabIndex = 0;
+      b.setAttribute('role', 'group');
+      const t = b.closest('figure').querySelector('.fig-t');
+      b.setAttribute('aria-label', t ? t.textContent : 'Figure');
+    } else { b.removeAttribute('tabindex'); b.removeAttribute('role'); b.removeAttribute('aria-label'); }
+  });
+}
+cadres();
+addEventListener('resize', cadres, { passive: true });
+document.addEventListener('pea:reflow', cadres);
 
 document.addEventListener('click', (e) => {
   const bouton = e.target.closest('.fig-zoom');

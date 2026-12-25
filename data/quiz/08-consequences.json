@@ -17,7 +17,7 @@
     "Oui : la honte fait taire l'enfant y compris devant des adultes bienveillants, donc l'absence de plainte ne rassure pas.",
     "Non : interroger un enfant devant ses camarades l'expose au regard du groupe et le pousse à démentir pour se protéger."
    ],
-   "x": "Beaucoup d'enfants harcelés finissent par penser qu'ils sont « le problème », et c'est pour cela qu'ils se taisent ; le silence est souvent l'inverse d'un signe rassurant. Les enfants harcelés présentent pourtant davantage de symptômes d'anxiété, davantage de symptômes dépressifs et une santé générale décrite comme moins bonne <a class=\"cite\" data-ref=\"moore2017\"></a>. Ce qu'on observe se lit donc dans le corps et le quotidien — sommeil, ventre, affaires perdues, envie de ne pas y aller — plus que dans une plainte formulée (voir <a href=\"#court-terme-h\">À court terme : ce que l'enfant vit</a>).",
+   "x": "Beaucoup d'enfants harcelés finissent par penser qu'ils sont « le problème », et c'est pour cela qu'ils se taisent ; le silence est souvent l'inverse d'un signe rassurant. Les enfants harcelés présentent pourtant davantage de symptômes d'anxiété, davantage de symptômes dépressifs et une santé générale décrite comme moins bonne <a class=\"cite\" data-ref=\"moore2017\"></a>. Ce qu'on observe se lit donc dans le corps et le quotidien (sommeil, ventre, affaires perdues, envie de ne pas y aller) plus que dans une plainte formulée (voir <a href=\"#court-terme-h\">À court terme : ce que l'enfant vit</a>).",
    "kind": "comprendre",
    "section": "court-terme-h"
   },
@@ -36,7 +36,7 @@
     "Non : ce chiffre ne correspond à aucune donnée, et déclarer les autres enfants sans risque rassure à tort ceux qui devraient agir aujourd'hui.",
     "Non : le résultat tient précisément quand on ne garde que les études qui ont mesuré le harcèlement avant les idées suicidaires."
    ],
-   "x": "Les enfants harcelés déclarent environ deux fois plus souvent des idées suicidaires et environ deux fois et demie plus souvent une tentative <a class=\"cite\" data-ref=\"vangeel2014\"></a>, et ce résultat se maintient dans les études où le harcèlement a été mesuré avant les idées suicidaires <a class=\"cite\" data-ref=\"vangeel2022\"></a>. Un rapport de cotes multiplie un risque de départ, il ne le remplace pas : la très grande majorité des enfants harcelés ne feront jamais de tentative. C'est cette double phrase — risque doublé, issue très majoritairement favorable — qui évite à la fois de dramatiser et de minimiser (voir <a href=\"#idees-noires-h\">Idées noires et gestes contre soi</a>).",
+   "x": "Les enfants harcelés déclarent environ deux fois plus souvent des idées suicidaires et environ deux fois et demie plus souvent une tentative <a class=\"cite\" data-ref=\"vangeel2014\"></a>, et ce résultat se maintient dans les études où le harcèlement a été mesuré avant les idées suicidaires <a class=\"cite\" data-ref=\"vangeel2022\"></a>. Un rapport de cotes multiplie un risque de départ, il ne le remplace pas : la très grande majorité des enfants harcelés ne feront jamais de tentative. C'est cette double phrase (risque doublé, issue très majoritairement favorable) qui évite à la fois de dramatiser et de minimiser (voir <a href=\"#idees-noires-h\">Idées noires et gestes contre soi</a>).",
    "kind": "comprendre",
    "section": "idees-noires-h"
   },
@@ -100,7 +100,7 @@
   {
    "q": "Vous présentez la situation malagasy à de nouveaux bénévoles. Quelle affirmation pouvez-vous tenir sans dépasser ce que les données permettent ?",
    "o": [
-    "L'enquête scolaire de 2025 donne un instantané — 27,2 % des élèves de 13 à 17 ans harcelés dans l'année — mais aucune étude n'a suivi des enfants malagasy dans la durée",
+    "L'enquête scolaire de 2025 donne un instantané : 27,2 % des élèves de 13 à 17 ans harcelés dans l'année, mais aucune étude n'a suivi des enfants malagasy dans la durée",
     "Les analyses multipays menées en Afrique subsaharienne incluent Madagascar, et montrent que ses élèves s'en sortent mieux que la moyenne du continent",
     "L'étude menée auprès d'étudiants d'Antananarivo en 2020 montre ce que le harcèlement laisse aux collégiens malagasy quelques années plus tard",
     "Le fihavanana protège les enfants malagasy des conséquences durables, ce que confirment les estimations de mortalité disponibles pour le pays"

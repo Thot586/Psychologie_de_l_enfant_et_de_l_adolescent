@@ -20,7 +20,7 @@ $$('.wiz[data-start]').forEach((wiz) => {
     $$('a[data-next]', n).forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault();
       const q = ($('.wq', n) || {}).textContent || '';
-      path.push(q.replace(/^\d+\.\s*/, '').split(' :')[0] + ' → ' + a.textContent.trim());
+      path.push(q.replace(/^\d+\.\s*/, '').split(/\s:/)[0] + ' → ' + a.textContent.trim());
       trail.textContent = path.join(' · ');
       show(a.dataset.next);
       wiz.scrollIntoView({ block: 'nearest', behavior: 'smooth' });

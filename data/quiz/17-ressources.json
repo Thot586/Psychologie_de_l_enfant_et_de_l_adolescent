@@ -3,17 +3,17 @@
  "intro": "Huit situations de terrain, du mur du fokontany à l'interview en direct. Répondez avant de lire la correction : chercher soi-même la réponse ancre bien mieux que relire la page.",
  "questions": [
   {
-   "q": "Une bénévole prépare une affiche pour le mur du fokontany : « 147 — appelez si votre enfant est en danger ou s'il pense à mourir ». Que lui proposez-vous de corriger ?",
+   "q": "Une bénévole prépare une affiche pour le mur du fokontany : « 147 : appelez si votre enfant est en danger ou s'il pense à mourir ». Que lui proposez-vous de corriger ?",
    "o": [
     "Rien : le 147 est gratuit et joignable jour et nuit, autant qu'il serve à toutes les situations d'enfant en danger.",
-    "Écrire ce que le 147 fait vraiment — signaler et orienter une violence, jour et nuit — et mettre à part la conduite pour les idées de mort.",
+    "Écrire ce que le 147 fait vraiment (signaler et orienter une violence, jour et nuit) et mettre à part la conduite pour les idées de mort.",
     "Retirer complètement le 147 de l'affiche, puisqu'il ne prend pas en charge les enfants qui vont mal psychiquement.",
     "Garder la phrase et ajouter à côté un numéro d'hôpital psychiatrique trouvé sur internet, pour couvrir les deux cas."
    ],
    "a": 1,
    "why": [
     "Non : le 147 est une ligne de signalement des violences et d'orientation ; l'affiche promettrait pour une crise suicidaire une aide qui n'arrivera pas.",
-    "Oui : on affiche ce que le numéro fait réellement, et on écrit à part la conduite en cas d'idées de mort — ne pas laisser seul, écarter les moyens, accompagner.",
+    "Oui : on affiche ce que le numéro fait réellement, et on écrit à part la conduite en cas d'idées de mort : ne pas laisser seul, écarter les moyens, accompagner.",
     "Non : le 147 reste le seul recours national gratuit et continu vérifié pour un enfant en danger ; le supprimer priverait les familles du numéro le plus utile.",
     "Non : un numéro repris d'internet, sans source datée et sans l'avoir appelé soi-même, est exactement ce qu'il ne faut jamais afficher."
    ],
@@ -50,7 +50,7 @@
    ],
    "a": 0,
    "why": [
-    "Oui : c'est un guichet unique — soins, accompagnement psychosocial et démarche judiciaire au même endroit, et un récit que l'enfant n'a pas à répéter partout.",
+    "Oui : c'est un guichet unique (soins, accompagnement psychosocial et démarche judiciaire au même endroit), et un récit que l'enfant n'a pas à répéter partout.",
     "Non : commencer par le privé retarde l'examen médical et sépare le soin de la démarche judiciaire, au détriment de la fille.",
     "Non : l'école pourra être informée plus tard, mais elle n'a ni la compétence ni le cadre pour recevoir des faits de cette nature.",
     "Non : le réseau de protection est un partenaire précieux à connaître d'avance, mais ici il ajoute une étape là où un guichet unique existe."
@@ -145,12 +145,12 @@
    ],
    "a": 1,
    "why": [
-    "Non : l'anonymat ne change pas la nature du geste — on fait passer en classe un outil conçu pour un entretien individuel avec un professionnel.",
+    "Non : l'anonymat ne change pas la nature du geste ; on fait passer en classe un outil conçu pour un entretien individuel avec un professionnel.",
     "Oui : un score élevé ouvre une porte vers une consultation, il ne pose pas d'étiquette et ne classe pas des élèves entre eux.",
     "Non : transmettre des scores à l'établissement sans l'accord de l'enfant et de sa famille revient à annoncer un résultat comme un diagnostic.",
     "Non : la traduction ne règle rien ici, puisque le passage resterait collectif ; et traduire au pied levé donne un questionnaire dont personne ne connaît la valeur."
    ],
-   "x": "Le questionnaire des points forts et des difficultés et le SCARED sont des outils de repérage, pas de diagnostic : ils se passent dans un cadre individuel, par un professionnel de santé ou du soin psychique, avec une explication à l'enfant et à sa famille <a class=\"cite\" data-ref=\"goodman1997,birmaher1997\"></a>. Un passage collectif transforme un outil d'aide en instrument de tri, et aucune validation malagasy de ces échelles n'a été identifiée. Ce qui reste pleinement utile à un bénévole, c'est de croiser les regards — ce que dit l'enfant, ce que voient les parents, ce que voit l'école — puis d'orienter (voir <a href=\"#outils-h\">Outils de repérage</a>).",
+   "x": "Le questionnaire des points forts et des difficultés et le SCARED sont des outils de repérage, pas de diagnostic : ils se passent dans un cadre individuel, par un professionnel de santé ou du soin psychique, avec une explication à l'enfant et à sa famille <a class=\"cite\" data-ref=\"goodman1997,birmaher1997\"></a>. Un passage collectif transforme un outil d'aide en instrument de tri, et aucune validation malagasy de ces échelles n'a été identifiée. Ce qui reste pleinement utile à un bénévole, c'est de croiser les regards (ce que dit l'enfant, ce que voient les parents, ce que voit l'école), puis d'orienter (voir <a href=\"#outils-h\">Outils de repérage</a>).",
    "kind": "trancher",
    "section": "outils-h"
   }

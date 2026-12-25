@@ -7,6 +7,9 @@
     <span class="t">{{site_short}}<small>{{brand_sub}}</small></span>
   </a>
   <div class="spacer"></div>
+  <button class="ibtn" id="searchBtn" type="button" aria-label="Rechercher dans le site" aria-controls="search" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
   <div class="search" id="search" role="search">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input type="search" id="q" placeholder="Rechercher dans le site…" aria-label="Rechercher dans le site" autocomplete="off" data-index="{{root}}data/search-index.json" data-root="{{root}}">
@@ -38,7 +41,7 @@
     </div>
   </div>
   <p class="small note-lecture">« Essentiel » masque les encadrés <em>Approfondir</em> (sources, chiffres exacts, méthode). Le texte principal reste complet.</p>
-  <div class="row"><span>Hors ligne</span><button type="button" class="btn o s" id="offlineBtn" hidden>Rendre disponible hors ligne</button><span class="small" id="offlineState">—</span></div>
+  <div class="row"><span>Hors ligne</span><button type="button" class="btn o s" id="offlineBtn" hidden>Rendre disponible hors ligne</button><span class="small" id="offlineState"></span></div>
   <div class="row"><span>Mes données sur cet appareil</span><button type="button" class="btn o s" id="clearData">Effacer</button></div>
 </div>
 <div class="scrim" id="scrim" aria-hidden="true"></div>

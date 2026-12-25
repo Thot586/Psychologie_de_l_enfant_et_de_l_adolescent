@@ -8,3 +8,4 @@ p{color:var(--ink-2);margin:0 0 12px}
 a{color:var(--primary)}
 .links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px}
 .auteur { margin-top: 16px; font-size: .85rem; }
+@media screen{p,li{font-size:1.1875rem}.auteur{font-size:max(16px,1rem)}.links a{display:inline-flex;align-items:center;min-height:44px}}
