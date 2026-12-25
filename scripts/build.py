@@ -7,8 +7,9 @@
 Entrées :  src/site.json, src/shell/*.html, src/body/**, src/figures/**, src/css/*.css, src/sw.template.js,
            data/glossaire.json, data/references.json, data/quiz/*.json, data/wizard.json, data/ressources.json,
            data/interactifs/*.json
-Sorties :  pages HTML à la racine et dans <session>/, assets/css/styles.css, data/search-index.json,
-           sitemap.xml, sw.js, 404.html, hors-ligne.html
+           src/site.json : « sessions » liste les cours ; « redirections » les anciennes adresses.
+Sorties :  pages HTML à la racine et dans <cours>/, assets/css/styles.css, data/search-index.json,
+           sitemap.xml, sw.js, 404.html, hors-ligne.html, une page de renvoi par ancienne adresse
 Aucune dépendance hors bibliothèque standard.
 """
 from __future__ import annotations
@@ -73,7 +74,7 @@ for _r in REFS:
     for _a in _r.get('aliases', []):
         REFS_BY_KEY.setdefault(_a, _r)
 
-CSS_ORDER = ['fonts.css', 'tokens.css', 'base.css', 'layout.css', 'components.css', 'figures.css', 'lecture.css', 'print.css']
+CSS_ORDER = ['fonts.css', 'tokens.css', 'base.css', 'layout.css', 'components.css', 'figures.css', 'lecture.css', 'illustrations.css', 'print.css']
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'use', 'stop'}
 NO_GLOSS_TAGS = {'h1', 'h2', 'h3', 'h4', 'a', 'button', 'figure', 'svg', 'code', 'pre', 'script', 'style', 'summary', 'label', 'option', 'title', 'desc'}
 NO_GLOSS_CLASS = {'no-gloss', 'mhead', 'refs', 'say', 'cite-group', 'kicker', 'objectifs'}
@@ -166,17 +167,35 @@ def tag_has_attr(tok, name):
 
 
 # ------------------------------------------------------------------ pages
+METHODE = 'aide/methode-et-limites.html'         # communes à tous les cours
+ETHIQUE = 'aide/ethique-et-confidentialite.html'
+
+
 def build_page_list():
     pages = []
     pages.append({'slug': 'index', 'type': 'hub', 'title': S['title'], 'description': S['description'],
                   'out': 'index.html', 'session': None, 'body': SRC / 'body' / 'index.html'})
     for sp in site.get('shared_pages', []):
         pages.append({**sp, 'session': None, 'body': SRC / 'body' / f'{sp["slug"]}-intro.html'})
+    vus = set()                                 # un nom de module sert aussi à son quiz : unique sur tout le site
     for sess in site['sessions']:
+        declarees = {p['slug']: p for p in sess['pages']}
+        ordre = [m for st in sess['steps'] for m in st['modules']]
+        modules = {slug for slug, p in declarees.items() if p['type'] == 'module'}
+        if set(ordre) != modules or len(ordre) != len(modules):
+            err(f'{sess["slug"]} : les étapes et les modules déclarés ne concordent pas')
+        numero = {slug: i + 1 for i, slug in enumerate(ordre)}
+        etape = {m: st['key'] for st in sess['steps'] for m in st['modules']}
+        rang = [p for p in sess['pages'] if p['type'] == 'session-index'] + [declarees[m] for m in ordre if m in declarees] + [p for p in sess['pages'] if p['type'] == 'page']
         seq = []
-        for p in sess['pages']:
+        for p in rang:
             out = f'{sess["slug"]}/{p["slug"]}.html'
             page = {**p, 'session': sess, 'out': out, 'body': SRC / 'body' / sess['slug'] / f'{p["slug"]}.html'}
+            if p['type'] == 'module':
+                if p['slug'] in vus:
+                    err(f'module en double : « {p["slug"]} »')
+                vus.add(p['slug'])
+                page['num'], page['step'] = numero[p['slug']], etape[p['slug']]
             pages.append(page)
             seq.append(page)
         sess['_seq'] = seq
@@ -192,6 +211,8 @@ def build_page_list():
 
 
 # ------------------------------------------------------------------ figures
+import figures_html   # noqa: E402  (mise en page HTML et SVG des figures)
+
 FIG_ALIASES = load_json(SRC / 'figures' / 'aliases.json', {})
 # Légende visible : une phrase. La description complète reste dans le <desc> du SVG, pour les lecteurs d'écran.
 FIG_LEGENDES = load_json(DATA / 'legendes.json', {})
@@ -208,10 +229,11 @@ LARGEURS_FIGURES = set()
 
 
 def largeur_lisible(svg):
-    """Largeur d'affichage qui garde le plus petit texte du dessin à 16 px : classe « fwNNN »,
-    dont la règle est ajoutée à la feuille de styles (le style en ligne est interdit dans les pages)."""
+    """Pour un dessin fourni en une seule version large : largeur d'affichage qui garde le plus petit texte
+    à 16 px, classe « fwNNN », dont la règle est ajoutée à la feuille de styles (le style en ligne est
+    interdit dans les pages). Un dessin étroit, pensé pour le téléphone, se réduit avec l'écran."""
     vb = re.search(r'viewBox="0 0 ([\d.]+) ', svg)
-    if not vb:
+    if not vb or float(vb.group(1)) <= 420:
         return svg
     plus_petit = 12 if 't-sm' in svg else 13      # tailles posées par figures.css
     w = math.ceil(float(vb.group(1)) * 16 / plus_petit)
@@ -224,6 +246,11 @@ def largeur_lisible(svg):
 
 def load_figure(name):
     name = FIG_ALIASES.get(name, name)
+    # un dessin fait à la main dans src/figures passe avant ; sinon figures_html.py le met en page depuis data/
+    if not (SRC / 'figures' / f'{name}.svg').exists():
+        rendu = figures_html.rendre(name)
+        if rendu:
+            return rendu
     for cand in (SRC / 'figures' / f'{name}.svg', SRC / 'figures' / 'gen' / f'{name}.svg'):
         if cand.exists():
             svg = read(cand).strip()
@@ -246,6 +273,9 @@ def load_figure(name):
                 svg = re.sub(r'<svg\b', '<svg role="img"' + labelled, svg, count=1)
             elif 'role=' not in svg[:200]:
                 svg = re.sub(r'<svg\b', '<svg role="img"', svg, count=1)
+            etroit = cand.with_name(f'{name}.etroit.svg')      # seconde version, pour le téléphone
+            if etroit.exists():
+                return figures_html.paire(svg, read(etroit).strip()), title, desc, note, source
             return largeur_lisible(svg), title, desc, note, source
     return None, '', '', '', ''
 
@@ -461,9 +491,29 @@ def render_compare(key, page):
     return '\n'.join(out)
 
 
+def nombre(n, mot):
+    return f'{n} {mot}{"s" if n > 1 else ""}'
+
+
+def render_kicker(page):
+    sess = page['session']
+    if page['type'] == 'module':
+        texte = f'Étape {page["step"]} · Module {page["num"]}'
+    else:
+        texte = f'{sess["date_label"]} · {nombre(len(sess["_modules"]), "module")} en {nombre(len(sess["steps"]), "étape")}'
+    return f'<p class="kicker">{esc(texte)}</p>'
+
+
+def render_quiz_steps(page):
+    etapes = [{'key': st['key'], 'title': st['title'], 'modules': [m for m in st['modules'] if m != page['slug']]} for st in page['session']['steps']]
+    return f'<div data-quiz-steps="{esc(json.dumps(etapes, ensure_ascii=False))}"></div>'
+
+
 def expand_markers(body, page):
     body = re.sub(r'<!--\s*include:\s*evidence-legend\s*-->', lambda m: render_evidence_legend(), body)
-    body = re.sub(r'<!--\s*include:\s*([\w-]+)\s*-->', lambda m: read(SHELL / 'partials' / f'{m.group(1)}.html').strip(), body)
+    body = re.sub(r'<!--\s*include:\s*([\w-]+)\s*-->', lambda m: read(SHELL / 'partials' / f'{m.group(1)}.html').strip().replace('{{root}}', root_prefix(page['out'])), body)
+    if page['session']:
+        body = body.replace('<!-- kicker -->', render_kicker(page)).replace('<!-- quiz-steps -->', render_quiz_steps(page))
     body = expand_figures(body, page)
     body = re.sub(r'<!--\s*quiz\s*-->', lambda m: render_quiz(page), body)
     body = re.sub(r'<!--\s*wizard\s*-->', lambda m: render_wizard(page), body)
@@ -703,7 +753,8 @@ def validate_body(page, body):
         if href.startswith(('http://', 'https://', 'mailto:', 'tel:')):
             continue
         target = posixpath.normpath(posixpath.join(posixpath.dirname(page['out']), href))
-        if not (ROOT / target).exists() and not any(target == p['out'] for p in ALL_PAGES):
+        connue = any(target == p['out'] for p in ALL_PAGES)
+        if not connue and (target.endswith('.html') or not (ROOT / target).exists()):
             err(f'{page["out"]} : lien interne cassé « {href} »')
 
 
@@ -712,7 +763,7 @@ def render_rail(page):
     sess = page['session']
     if not sess:
         return ''
-    out = [f'<nav class="rail" id="rail" aria-label="Sommaire de la session">',
+    out = [f'<nav class="rail" id="rail" aria-label="Sommaire du cours">',
            f'<div class="rail-head"><a href="{rel(page["out"], sess["slug"] + "/index.html")}">{esc(sess["title"])}<small>{esc(sess["date_label"])}</small></a></div>',
            '<ol class="rail-steps">']
     for st in sess['steps']:
@@ -732,8 +783,8 @@ def render_rail(page):
     n = len(sess['_modules'])
     pos = f'Module {page["num"]} sur {n}' if page['type'] == 'module' else esc(page['title'])
     out.append(f'<div class="rail-foot"><div id="ptxt" aria-live="polite">{pos}</div><div class="pbar"><i id="pfill"></i></div><div id="pdone">0 module consulté</div>')
-    links = [(rel(page['out'], f'{sess["slug"]}/index.html'), 'Sommaire'), (rel(page['out'], 'glossaire.html'), 'Glossaire'), (rel(page['out'], 'references.html'), 'Bibliographie'),
-             (rel(page['out'], f'{sess["slug"]}/methode-et-limites.html'), 'Méthode et limites'), (rel(page['out'], f'{sess["slug"]}/ethique-et-confidentialite.html'), 'Éthique')]
+    links = [(rel(page['out'], f'{sess["slug"]}/index.html'), 'Sommaire'), (rel(page['out'], 'index.html'), 'Tous les cours'), (rel(page['out'], 'glossaire.html'), 'Glossaire'),
+             (rel(page['out'], 'references.html'), 'Bibliographie'), (rel(page['out'], METHODE), 'Méthode et limites'), (rel(page['out'], ETHIQUE), 'Éthique')]
     out.append('<div class="rail-links">' + ''.join(f'<a href="{h}">{t}</a>' for h, t in links) + '</div></div></nav>')
     return '\n'.join(out)
 
@@ -795,12 +846,10 @@ def bottom_link(page, target, kind):
 
 
 def shared_links(page):
-    """Les pages partagées, dans l'ordre où on les cherche."""
-    s = (page['session'] or site['sessions'][0])['slug']
-    return [('index.html', 'Accueil'), (f'{s}/index.html', 'Sommaire de la session'),
-            ('glossaire.html', 'Glossaire'), ('references.html', 'Bibliographie'),
-            (f'{s}/methode-et-limites.html', 'Méthode et limites'),
-            (f'{s}/ethique-et-confidentialite.html', 'Éthique et confidentialité')]
+    """L'accueil, les cours et les pages partagées, dans l'ordre où on les cherche."""
+    cours = [(f'{s["slug"]}/index.html', s['short_title']) for s in site['sessions']]
+    return [('index.html', 'Accueil')] + cours + [('glossaire.html', 'Glossaire'), ('references.html', 'Bibliographie'),
+                                                  (METHODE, 'Méthode et limites'), (ETHIQUE, 'Éthique et confidentialité')]
 
 
 def nav_items(page):
@@ -816,7 +865,7 @@ def footer_links(page):
 
 
 def render_pagenav(page):
-    """Barre de pages : la seule navigation de l'accueil, qui n'a pas de rail."""
+    """Barre de pages, pour un corps qui la demande (marqueur pagenav)."""
     return f'<nav class="pagenav" aria-label="Pages du site"><ul class="links">{nav_items(page)}</ul></nav>'
 
 
@@ -870,7 +919,7 @@ def wrap(page, content, refs_used, gloss_used):
         'repo_url': S['repo_url'], 'build_id': BUILD_ID, 'root': root,
         'bottom_prev': bottom_link(page, page.get('_prev'), 'prev'), 'bottom_next': bottom_link(page, page.get('_next'), 'next'),
         'ev_json': (json.dumps(NIVEAUX, ensure_ascii=False) if 'class="ev ev-' in content else '{}').replace('</', '<\/'),
-        'methode_url': root + ((page['session'] or site['sessions'][0])['slug'] + '/methode-et-limites.html'),
+        'methode_url': root + METHODE,
         'refs_json': refs_json.replace('</', '<\\/'), 'gloss_json': gloss_json.replace('</', '<\\/'),
     })
     main = ['<main id="main" class="main">', render_crumb(page), f'<article class="page{" has-margin" if page["type"] in ("module", "page") else ""}{" page--wide" if page["type"] in ("glossaire", "references", "session-index", "hub") else ""}">', content, '</article>', render_pager(page), '</main>']
@@ -890,7 +939,7 @@ def render_glossary_page(page, term_usage):
     out = [f'<header class="mhead"><p class="kicker">{esc(S["title"])}</p><h1>Glossaire</h1><p class="lead">{esc(page["description"])}</p></header>',
            '<div class="backbar" id="backbar" hidden><a href="#" id="backlink">← Retour à votre lecture</a><button type="button" class="x" id="backx" aria-label="Masquer">×</button></div>',
            intro,
-           '<nav class="gl-nav" aria-label="Lettres">' + ''.join(f'<a href="#lettre-{L}"{"" if L in letters else " class=off aria-disabled=true"}>{L}</a>' for L in all_letters) + '</nav>']
+           '<nav class="gl-nav" aria-label="Lettres">' + ''.join(f'<a href="#lettre-{L}">{L}</a>' if L in letters else f'<span class="off" aria-hidden="true">{L}</span>' for L in all_letters) + '</nav>']
     if not GLOSS:
         out.append('<p class="muted">Le glossaire est en cours de constitution.</p>')
     for L, items in letters.items():
@@ -959,12 +1008,52 @@ def render_session_toc(sess, page, visited_attr=True):
     return '\n'.join(out)
 
 
-def render_session_cards(page):
-    out = []
+def render_vignette(nom):
+    """Petit dessin de la carte d'un cours, décoratif. Sans fichier, la carte se dessine sans."""
+    for cand in (SRC / 'figures' / f'{nom}.svg', SRC / 'figures' / 'gen' / f'{nom}.svg'):
+        if nom and cand.exists():
+            svg = re.sub(r'<\?xml[^>]*>\s*|<!--.*?-->|<title\b.*?</title>|<desc\b.*?</desc>', '', read(cand), flags=re.S).strip()
+            tete = re.match(r'<svg\b[^>]*>', svg).group(0)
+            neuve = re.sub(r'\s(role|aria-labelledby|aria-label|aria-hidden|focusable)="[^"]*"', '', tete)
+            return f'<span class="vignette" aria-hidden="true">{neuve[:-1]} aria-hidden="true" focusable="false">{svg[len(tete):]}</span>'
+    return ''
+
+
+def render_course_cards(page):
+    out = ['<div class="courses">']
     for sess in site['sessions']:
-        n = len(sess['_modules'])
-        out.append(f'<a class="session-card plain" href="{rel(page["out"], sess["slug"] + "/index.html")}"><span class="date">{esc(sess["date_label"])}</span><h2 id="session-{esc(sess["slug"])}">{esc(sess["title"])}</h2><p>{esc(sess["description"])}</p><span class="meta"><span>{n} modules en {len(sess["steps"])} étapes</span><span class="go">Ouvrir le sommaire →</span></span></a>')
+        out.append(f'<a class="session-card plain" href="{rel(page["out"], sess["slug"] + "/index.html")}">{render_vignette(sess.get("vignette"))}'
+                   f'<h2 id="cours-{esc(sess["slug"])}">{esc(sess["title"])}</h2><p>{esc(sess["card"])}</p>'
+                   f'<span class="meta"><span>{nombre(len(sess["_modules"]), "module")}</span><span class="go">Ouvrir →</span></span></a>')
+    out.append('</div>')
     return '\n'.join(out)
+
+
+# ------------------------------------------------------------------ anciennes adresses
+def render_redirections(rendered):
+    """Une petite page à chaque ancienne adresse : hors du sitemap et de la recherche."""
+    pages = {}
+    par_out = {p['out']: p for p in ALL_PAGES}
+    tpl = read(SHELL / 'redirection.html')
+    for ancienne, regle in site.get('redirections', {}).items():
+        cibles = [(None, regle['vers'])] + list(regle.get('ancres', {}).items())
+        for ancre, cible in cibles:
+            if cible not in par_out:
+                err(f'redirection {ancienne} : page inconnue « {cible} »')
+            elif ancre and f'id="{ancre}"' not in rendered.get(cible, ''):
+                err(f'redirection {ancienne} : ancre « {ancre} » absente de {cible}')
+        if ancienne in par_out:
+            err(f'redirection {ancienne} : une page existe déjà à cette adresse')
+        if any(c not in par_out for _, c in cibles):
+            continue
+        vers = regle['vers']
+        autres = list(dict.fromkeys(c for _, c in cibles[1:] if c != vers))
+        pages[ancienne] = fill(tpl, {
+            'url': rel(ancienne, vers), 'titre': esc(par_out[vers]['title']), 'canonical': S['base_url'] + '/' + vers,
+            'ancres': esc(json.dumps({a: rel(ancienne, c) for a, c in cibles[1:]})),
+            'autres': ''.join(f'<a href="{rel(ancienne, c)}">{esc(par_out[c]["title"])}</a>' for c in autres),
+            'site_title': esc(S['title']), 'root': root_prefix(ancienne), 'build_id': BUILD_ID})
+    return pages
 
 
 # ------------------------------------------------------------------ index de recherche
@@ -986,7 +1075,7 @@ def index_page(page, content, index):
                 if stack and stack[-1][0] == name and stack[-1][1]:
                     txt = re.sub(r'\s+', ' ', htmlmod.unescape(buf or '')).strip()
                     if len(txt) > 20:
-                        index.append({'p': page['out'], 't': page['title'], 's': cur_sec[0], 'sh': cur_sec[1], 'x': txt[:600]})
+                        index.append({'p': page['out'], 't': page['title'], 'c': page['session']['short_title'] if page.get('session') else '', 's': cur_sec[0], 'sh': cur_sec[1], 'x': txt[:600]})
                     buf = None
                 if stack and stack[-1][0] == name:
                     if stack[-1][2]:
@@ -1016,7 +1105,7 @@ def group_index(flat):
     pages = []
     for it in flat:
         if not pages or pages[-1]['p'] != it['p']:
-            pages.append({'p': it['p'], 't': it['t'], 'secs': []})
+            pages.append({'p': it['p'], 't': it['t'], 'c': it['c'], 'secs': []})
         secs = pages[-1]['secs']
         if not secs or secs[-1]['s'] != it['s'] or secs[-1]['sh'] != it['sh']:
             secs.append({'s': it['s'], 'sh': it['sh'], 'x': []})
@@ -1047,7 +1136,7 @@ def main():
             body = read(page['body'])
         body = expand_markers(body, page)
         if page['type'] == 'hub':
-            body = body.replace('<!-- sessions -->', render_session_cards(page))
+            body = body.replace('<!-- courses -->', render_course_cards(page))
         if page['type'] == 'session-index':
             body = body.replace('<!-- session-toc -->', render_session_toc(page['session'], page))
         validate_body(page, body)
@@ -1057,7 +1146,7 @@ def main():
         page['_h2s'] = h2s
         if refs_used:
             body += '\n' + render_refs_section(refs_used).replace('__REFS__', rel(page['out'], 'references.html'))
-        label = f'Module {page["num"]} · {page["short"]}' if page['type'] == 'module' else page['title']
+        label = page['short'] if page['type'] == 'module' else page['title']
         for gid, sec in gloss_used.items():
             hid = h2s[sec - 1][0] if 0 < sec <= len(h2s) else ''
             term_usage[gid].add((page['out'], label, hid))
@@ -1093,6 +1182,7 @@ def main():
     for r in REFS:
         if not r.get('url'):
             err(f'références : « {r["key"]} » sans URL')
+    renvois = render_redirections(rendered)
 
     if errors:
         print('\nERREURS :')
@@ -1103,7 +1193,7 @@ def main():
 
     # 4) écriture
     changed = 0
-    for out, html in rendered.items():
+    for out, html in {**rendered, **renvois}.items():
         changed += write_if_changed(ROOT / out, insecables(html))
     css = '\n\n'.join(read(SRC / 'css' / n) for n in CSS_ORDER if (SRC / 'css' / n).exists())
     # la version est lisible depuis la page : de quoi détecter une feuille périmée servie par un cache
@@ -1120,7 +1210,7 @@ def main():
     changed += write_if_changed(ROOT / '.nojekyll', '')
     # pages spéciales
     off = read(SHELL / 'offline.html')
-    changed += write_if_changed(ROOT / 'hors-ligne.html', insecables(fill(off, {'build_id': BUILD_ID, 'title': 'Hors ligne', 'site_title': esc(S['title']), 'heading': 'Vous êtes hors ligne', 'text': 'Cette page n\'a pas encore été enregistrée sur votre appareil. Les pages déjà consultées restent disponibles ; reconnectez-vous pour ouvrir celle-ci, ou rendez toute la session disponible hors ligne depuis les réglages.', 'base_path': S['base_path'], 'author': esc(S['author'])})))
+    changed += write_if_changed(ROOT / 'hors-ligne.html', insecables(fill(off, {'build_id': BUILD_ID, 'title': 'Hors ligne', 'site_title': esc(S['title']), 'heading': 'Vous êtes hors ligne', 'text': 'Cette page n\'a pas encore été enregistrée sur votre appareil. Les pages déjà consultées restent disponibles ; reconnectez-vous pour ouvrir celle-ci, ou rendez tout le site disponible hors ligne depuis les réglages.', 'base_path': S['base_path'], 'author': esc(S['author'])})))
     changed += write_if_changed(ROOT / '404.html', insecables(fill(off, {'build_id': BUILD_ID, 'title': 'Page introuvable', 'site_title': esc(S['title']), 'heading': 'Page introuvable', 'text': 'L\'adresse demandée n\'existe pas ou a changé. Utilisez les liens ci-dessous ou la recherche du site.', 'base_path': S['base_path'], 'author': esc(S['author'])})))
     # service worker
     # Les pages demandent la feuille et les modules avec « ?v=BUILD_ID » : on pré-cache exactement
@@ -1129,7 +1219,7 @@ def main():
                [f'assets/js/{p.name}?v={BUILD_ID}' for p in sorted((SRC / 'js').glob('*.js'))] + [f'assets/fonts/{p.name}' for p in sorted((ROOT / 'assets' / 'fonts').glob('*.woff2'))]
     precache += [o for o in generated_outs if o.endswith('index.html') or o in ('glossaire.html', 'references.html')]
     precache = list(dict.fromkeys(precache))  # Cache.addAll() refuse les doublons : dédoublonner en gardant l'ordre
-    all_pages = [o for o in generated_outs if o not in precache]
+    all_pages = [o for o in generated_outs if o not in precache] + list(renvois)
     sw = read(SRC / 'sw.template.js').replace('__BUILD_ID__', BUILD_ID).replace('__PRECACHE__', json.dumps(precache)).replace('__ALL_PAGES__', json.dumps(all_pages))
     changed += write_if_changed(ROOT / 'sw.js', sw)
     total_kb = sum((ROOT / o).stat().st_size for o in all_pages if (ROOT / o).exists()) // 1024
@@ -1137,7 +1227,7 @@ def main():
         print('\nAvertissements :')
         for w in warnings:
             print('  !', w)
-    print(f'\n{len(rendered)} pages, {len(search_index)} blocs indexés, {len(GLOSS)} termes, {len(REFS)} références ; pré-chargement complet ≈ {total_kb} Ko ; {changed} fichier(s) modifié(s).')
+    print(f'\n{len(rendered)} pages, {len(renvois)} renvois, {len(search_index)} blocs indexés, {len(GLOSS)} termes, {len(REFS)} références ; pré-chargement complet ≈ {total_kb} Ko ; {changed} fichier(s) modifié(s).')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,82 @@
+{
+ "title": "Savoir quoi faire dans les trente secondes",
+ "intro": "Quatre situations de terrain. Chacune vérifie non pas ce que vous avez lu, mais ce que vous feriez dans les trente secondes qui suivent. Répondez avant d'ouvrir la correction : chercher la réponse ancre mieux que relire la page.",
+ "questions": [
+  {
+   "q": "Pendant une activité de votre association, un garçon de 3 ans se jette au sol, hurle et tape parce qu'il faut ranger. Six autres enfants regardent la scène. Par quoi commencez-vous ?",
+   "o": [
+    "Lui expliquer posément, en le regardant dans les yeux, pourquoi ce comportement n'est pas acceptable dans le groupe.",
+    "Obtenir qu'il présente ses excuses au camarade bousculé avant de le laisser rejoindre les autres enfants.",
+    "Écarter ce qui peut blesser et éloigner les autres enfants, puis rester à côté de lui sans chercher à discuter.",
+    "L'installer seul dans une pièce à part, le temps que les cris s'arrêtent d'eux-mêmes et qu'il réfléchisse."
+   ],
+   "a": 2,
+   "why": [
+    "Non : pendant la crise, l'enfant ne peut pas entendre une explication ; c'est après, quand il est calmé, qu'il le pourra.",
+    "Non : exiger des excuses avant l'apaisement prolonge la crise et transforme la réparation en humiliation devant les autres.",
+    "Oui : sécuriser d'abord, puis rester présent avec une phrase courte répétée calmement : votre calme apaise plus que vos arguments.",
+    "Non : l'isolement seul ne lui apprend pas à se calmer, et il le prive de la présence adulte qui rend l'apaisement possible."
+   ],
+   "x": "Entre 2 et 4 ans, la colère vient souvent de trois choses : l'enfant veut très fort, n'a pas encore les mots pour demander, et ne sait pas se calmer seul ; ce n'est ni un caprice ni un défi à votre autorité <a class=\"cite\" data-ref=\"rothbart2007\"></a>. L'ordre des gestes est décrit dans <a href=\"#conduites-h\">la section sur les colères</a> : sécuriser, rester à côté sans mots inutiles, nommer l'émotion et non le caractère, attendre la fin de la crise pour parler, faire réparer plutôt que punir. Le contrôle volontaire des réactions se construit surtout entre 3 et 7 ans, d'abord avec l'adulte <a class=\"cite\" data-ref=\"compas2017\"></a>.",
+   "kind": "appliquer",
+   "section": "conduites-h"
+  },
+  {
+   "q": "Un directeur d'école vous répond : « Vos alternatives sont jolies, mais ici, sans coups, aucun élève n'écoute. » Quel argument est à la fois exact et utilisable devant lui ?",
+   "o": [
+    "La loi malagasy interdit désormais le châtiment corporel partout, y compris au domicile : il n'a donc pas le choix.",
+    "Une étude malagasy montre que 65 % des personnes interrogées jugent déjà le châtiment corporel inacceptable.",
+    "Un essai randomisé mené dans 42 écoles primaires d'Ouganda a fait passer la violence physique du personnel de 49 % à 31 % des élèves.",
+    "Frapper fonctionne assez bien avant 10 ans puis devient contre-productif : c'est donc au collège qu'il faut changer."
+   ],
+   "a": 2,
+   "why": [
+    "Non : à Madagascar le châtiment corporel reste licite au domicile ; brandir une interdiction qui n'existe pas fragilise tout votre propos.",
+    "Non : le chiffre est retourné : dans cette étude, 65 % jugent au contraire le châtiment corporel acceptable, et citer un chiffre faux vous décrédibilise.",
+    "Oui : c'est le meilleur argument disponible face au « chez nous, c'est impossible », parce qu'il vient d'écoles à faibles ressources comparables aux siennes.",
+    "Non : aucun âge ne rend la punition physique efficace ; elle n'enseigne pas quoi faire à la place, et n'améliore pas l'obéissance."
+   ],
+   "x": "Une synthèse de 75 études portant sur plus de 160 000 enfants associe la fessée à plus d'agressivité et de troubles du comportement, sans meilleure obéissance, ni tout de suite ni plus tard <a class=\"cite\" data-ref=\"gershoff2016\"></a>, et la revue des études prospectives montre que la punition physique annonce une aggravation du comportement ; les enfants agités sont aussi davantage punis, mais cela n'explique pas tout <a class=\"cite\" data-ref=\"heilmann2021\"></a>. L'essai ougandais montre surtout que ces pratiques peuvent changer là où les ressources sont faibles <a class=\"cite\" data-ref=\"devries2015\"></a>. Le levier n'est pas la culpabilisation mais les représentations : dans une étude malagasy de 2018 auprès de 2 523 personnes, 65 % jugent le châtiment corporel acceptable <a class=\"cite\" data-ref=\"endcp2022mdg\"></a>.",
+   "kind": "trancher",
+   "section": "sans-violence-h"
+  },
+  {
+   "q": "Réunion de parents. Une mère raconte qu'elle corrige son fils à la ceinture, sur la tête, plusieurs fois par semaine, et qu'il en garde des marques. Que fait l'adulte qui anime ?",
+   "o": [
+    "Il rappelle que la loi malagasy interdit toute punition physique au domicile depuis des années.",
+    "Il lui propose les mêmes alternatives qu'aux autres : règle annoncée avant, réparation, félicitation.",
+    "Il note la situation et attend un deuxième récit avant d'en parler à qui que ce soit.",
+    "Il traite cela comme une maltraitance : cela appelle une protection, pas un conseil éducatif."
+   ],
+   "a": 3,
+   "why": [
+    "Non : à Madagascar le châtiment corporel demeure licite au domicile, et invoquer une interdiction qui n'existe pas décrédibilise tout le reste du message.",
+    "Non : une gifle et une correction répétée avec un objet, sur la tête, laissant des marques ne sont pas deux degrés d'une même chose.",
+    "Non : attendre un second récit fait porter le délai à l'enfant, alors que la répétition et les marques suffisent déjà à trancher.",
+    "Oui : avec des coups à la tête et des marques, l'enfant doit être protégé et vu par un soignant, quelle que soit l'intention."
+   ],
+   "x": "La fessée est associée à plus d'agressivité et n'améliore pas l'obéissance. La punition physique annonce une aggravation du comportement ; les enfants agités sont aussi davantage punis, mais cela n'explique pas tout <a class=\"cite\" data-ref=\"gershoff2016,heilmann2021\"></a>. Mais la correction avec un objet, répétée et laissant des marques, relève de la maltraitance et appelle une protection et un signalement <a class=\"cite\" data-ref=\"has2017maltraitance\"></a>. Le rappel du cadre doit rester exact : le châtiment corporel demeure licite au domicile, et 65 % des personnes interrogées dans une étude de 2018 le jugent acceptable ; c'est pourquoi cela se change collectivement et non par le reproche <a class=\"cite\" data-ref=\"endcp2022mdg\"></a>.",
+   "kind": "trancher",
+   "section": "sans-violence-h"
+  },
+  {
+   "q": "Samedi, quarante enfants de 6 à 14 ans, un terrain, aucun matériel. Deux grands prennent d'eux-mêmes la direction du jeu. Quelle organisation empêche le mieux une hiérarchie de s'installer ?",
+   "o": [
+    "Un jeu à éliminations : la règle est la même pour tous et les éliminés attendent la manche suivante.",
+    "Des équipes qui changent, un rôle pour chacun, et un rôle explicite confié aux deux grands.",
+    "Séparer grands et petits sur deux terrains, pour que chacun joue enfin à son niveau.",
+    "Laisser les deux grands organiser : c'est ainsi qu'ils apprennent à prendre des responsabilités."
+   ],
+   "a": 1,
+   "why": [
+    "Non : la règle est identique mais l'effet ne l'est pas ; le premier sorti est souvent le plus fragile, et le statut de perdant se fixe devant tout le monde.",
+    "Oui : on donne à la différence de force une autre forme, et un grand à qui l'on confie un rôle vérifié risque moins de prendre celui de chef.",
+    "Non : séparer contourne le problème sans rien enseigner, prive les petits d'un appui et les grands d'un rôle utile.",
+    "Non : la responsabilité ne s'improvise pas ; un rôle ni défini ni vérifié se transforme vite en pouvoir sur les autres."
+   ],
+   "x": "Quand des grands et des petits sont ensemble, la différence de force peut devenir une hiérarchie si personne ne lui donne une autre forme : un grand sans rôle peut prendre celui de chef. Félicitez ensuite précisément : « tu as expliqué la règle à un petit sans t'énerver » plutôt que « tu es gentil », car la félicitation descriptive du comportement attendu est l'un des ingrédients des programmes de soutien à la parentalité dont l'efficacité a été mesurée par essais contrôlés <a class=\"cite\" data-ref=\"menting2013,jeong2021\"></a>. C'est ce qui rend le rôle tenable la fois suivante (voir <a href=\"#groupe-h\">Encadrer un groupe</a>).",
+   "kind": "trancher",
+   "section": "groupe-h"
+  }
+ ]
+}

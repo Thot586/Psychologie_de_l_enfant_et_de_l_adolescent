@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Illustrations au feutre (scripts/illustrations.py) : encre, papier, aplats pastel.
+   Le papier est la couleur de la boîte de figure, pour que les pièces se masquent entre elles.
+   ========================================================================== */
+:root {
+  --il-encre: #141818;
+  --il-papier: var(--surface);
+  --il-ciel: #B6D3F0;    /* l'enfant dont on parle */
+  --il-sauge: #C1DECB;   /* l'adulte ou le camarade qui aide */
+  --il-gris: #E4DFD3;    /* décor, objets, personne à distance */
+  --il-peche: #F6D2C2;   /* bois, petits objets chauds */
+  --il-nuit: #A9BBE0;
+  --il-eau: #C6DDF5;
+  --il-fond: #DCEAFA;    /* glace sous l'eau */
+  --il-glace: #F4F8FD;
+  --il-ombre: #D9E5F3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --il-encre: #E4E9EE; --il-ciel: #2F4D72; --il-sauge: #2E5442; --il-gris: #3B3F4A; --il-peche: #6B3D2C;
+    --il-nuit: #25365E; --il-eau: #1B3050; --il-fond: #2B4568; --il-glace: #4A6185; --il-ombre: #364C70;
+  }
+}
+
+:root[data-theme="dark"] {
+  --il-encre: #E4E9EE; --il-ciel: #2F4D72; --il-sauge: #2E5442; --il-gris: #3B3F4A; --il-peche: #6B3D2C;
+  --il-nuit: #25365E; --il-eau: #1B3050; --il-fond: #2B4568; --il-glace: #4A6185; --il-ombre: #364C70;
+}
+
+@media print {
+  :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+    --il-encre: #141818; --il-papier: #FFFFFF; --il-ciel: #B6D3F0; --il-sauge: #C1DECB; --il-gris: #E4DFD3; --il-peche: #F6D2C2;
+    --il-nuit: #A9BBE0; --il-eau: #C6DDF5; --il-fond: #DCEAFA; --il-glace: #F4F8FD; --il-ombre: #D9E5F3;
+  }
+  .illu { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+.illu .il-e { fill: var(--il-encre); }
+.illu .il-pa { fill: var(--il-papier); }
+.illu .il-ciel { fill: var(--il-ciel); }
+.illu .il-sauge { fill: var(--il-sauge); }
+.illu .il-gris { fill: var(--il-gris); }
+.illu .il-peche { fill: var(--il-peche); }
+.illu .il-nuit { fill: var(--il-nuit); }
+.illu .il-eau { fill: var(--il-eau); }
+.illu .il-fond { fill: var(--il-fond); }
+.illu .il-glace { fill: var(--il-glace); }
+.illu .il-ombre { fill: var(--il-ombre); }
+
+/* textes dans un dessin de 320 de large : 16 px réels au moins à partir d'un écran de 320 px */
+:is(.fig, .fv-stage) svg.illu text.il-t { font-size: 18px; fill: var(--ink); }
+:is(.fig, .fv-stage) svg.illu text.il-tb { font-weight: 700; }
+
+/* le dessin tient entier dans la page : ni largeur minimale, ni hauteur coupée */
+figure.fig .fig-box > svg.illu.illu { min-width: 0; max-width: 440px; max-height: none; }
+@media (max-width: 520px) {
+  figure.fig .fig-box:has(> svg.illu) { padding-inline: 4px; }
+}
+
+/* dessins en hauteur : plus étroits sur grand écran, pour tenir dans la fenêtre */
+figure.fig[id^="fig-iceberg"] .fig-box > svg.illu.illu, figure.fig[id^="fig-arreter"] .fig-box > svg.illu.illu { max-width: 356px; }

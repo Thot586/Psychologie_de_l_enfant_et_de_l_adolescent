@@ -49,13 +49,13 @@ function paintOffline() {
   if (!btn) return;
   btn.hidden = false;
   const all = store.get('offlineAll');
-  if (all) { state.textContent = 'session enregistrée le ' + new Date(all).toLocaleDateString('fr-FR'); btn.textContent = 'Mettre à jour la copie'; }
+  if (all) { state.textContent = 'cours enregistrés le ' + new Date(all).toLocaleDateString('fr-FR'); btn.textContent = 'Mettre à jour la copie'; }
   else { state.textContent = 'pages consultées seulement'; btn.textContent = 'Rendre disponible hors ligne'; }
 }
 if (btn) {
   btn.addEventListener('click', () => {
     if (!navigator.serviceWorker.controller) { banner({ text: 'Rechargez la page une fois, puis réessayez.', ttl: 5000 }); return; }
-    if (!navigator.onLine) { banner({ text: 'Connectez-vous à Internet pour enregistrer la session.', ttl: 5000 }); return; }
+    if (!navigator.onLine) { banner({ text: 'Connectez-vous à Internet pour enregistrer les cours.', ttl: 5000 }); return; }
     btn.disabled = true;
     state.textContent = 'téléchargement…';
     navigator.serviceWorker.controller.postMessage({ type: 'PRECACHE_ALL' });
@@ -63,7 +63,7 @@ if (btn) {
   navigator.serviceWorker.addEventListener('message', (e) => {
     const d = e.data || {};
     if (d.type === 'PRECACHE_PROGRESS') state.textContent = `téléchargement ${d.done} / ${d.total}`;
-    if (d.type === 'PRECACHE_DONE') { store.set('offlineAll', Date.now()); store.set('offlineStale', false); btn.disabled = false; paintOffline(); banner({ text: 'La session complète est disponible hors ligne sur cet appareil.', ttl: 6000 }); }
+    if (d.type === 'PRECACHE_DONE') { store.set('offlineAll', Date.now()); store.set('offlineStale', false); btn.disabled = false; paintOffline(); banner({ text: 'Tous les cours sont disponibles hors ligne sur cet appareil.', ttl: 6000 }); }
   });
 }
 if (store.get('offlineStale')) {

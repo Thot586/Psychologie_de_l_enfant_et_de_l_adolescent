@@ -23,8 +23,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SERVE_PORT = 8767
 BASE_PATH = json.loads((ROOT / 'src' / 'site.json').read_text(encoding='utf-8'))['site']['base_path'].rstrip('/') + '/'
 BASE = (sys.argv[1].rstrip('/') + '/') if len(sys.argv) > 1 else f'http://localhost:{SERVE_PORT}{BASE_PATH}'
-PAGES = ['index.html', 'harcelement-scolaire/index.html', 'harcelement-scolaire/06-selon-l-age.html', 'harcelement-scolaire/14-demander-de-l-aide.html',
-         'harcelement-scolaire/16-kit-de-sensibilisation.html', 'glossaire.html', 'references.html']
+PAGES = ['index.html', 'comprendre/index.html', 'harcelement-scolaire/index.html', 'aide/index.html', 'comprendre/encadrer-sans-violence.html',
+         'harcelement-scolaire/selon-l-age.html', 'aide/demander-de-l-aide.html', 'harcelement-scolaire/kit-de-sensibilisation.html', 'glossaire.html', 'references.html']
 WIDTHS = [(280, 100), (320, 100), (360, 100), (375, 100), (768, 100), (360, 200)]
 MEASURE = '''(() => { const de = document.documentElement; const top = document.querySelector('.top');
   const wide = []; for (const el of document.querySelectorAll('body *')) { const cs = getComputedStyle(el); if (cs.position === 'fixed' || cs.display === 'none') continue;

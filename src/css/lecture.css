@@ -80,7 +80,7 @@
   .sheet .x, .backbar .x { width: var(--tap); height: var(--tap); }
   .sheet .sb h2 { font-size: var(--fs-lg); }
   .sheet .sf a, .backbar a { display: inline-flex; align-items: center; min-height: var(--tap); }
-  .gl-nav a { min-width: var(--tap); height: var(--tap); }
+  .gl-nav a, .gl-nav .off { min-width: var(--tap); height: var(--tap); }
   .gl-letter, .gl-entry { scroll-margin-top: calc(var(--head-h) + 72px); }
   .gl-entry h3 { font-size: var(--fs-md); }
   .two > * { min-width: 0; overflow-wrap: break-word; }
@@ -97,9 +97,9 @@
   .radar { grid-template-columns: minmax(min(300px, 100%), 340px) 1fr; }
   .radar svg .t-sm { font-size: 13.5px; }
 
-  /* ---------- figures : le dessin garde un texte de 16 px et défile dans son cadre ---------- */
+  /* ---------- figures : aucun texte sous 16 px, la figure entière dans la largeur ---------- */
   figure.fig .fig-box { padding: 12px 10px; }
-  figure.fig .fig-box > svg { max-height: none; }          /* les largeurs « fwNNN » sont écrites par build.py */
+  figure.fig .fig-box > svg { max-height: none; }
   figure.fig .fig-note, .figview .fv-note { font-size: var(--fs-base); }
   figure.fig .fig-zoom { width: var(--tap); height: var(--tap); margin: -9px -9px -9px 0; }
   figure.fig .fig-zoom::after { content: none; }
@@ -109,20 +109,21 @@
   .figview .fv-stage { place-items: safe center; }
 }
 
-@media screen and (max-width: 1199.98px) {
-  figure.fig .fig-box:has(> svg.large)::before { content: "← faites défiler →"; display: block; position: sticky; left: 0; text-align: center; font-size: var(--fs-xs); color: var(--ink-3); margin-bottom: 6px; }
-  figure.fig.scroll .fig-box:has(> svg.large)::after { content: none; }
+/* petit téléphone : le cadre se serre pour que le dessin étroit (280 de large) ne soit pas réduit */
+@media screen and (max-width: 440px) {
+  figure.fig .fig-box { padding: 10px 7px; }
+  figure.fig .fig-box:has(> .fg-w) { padding: 10px 0; }
 }
 /* écran large : la figure déborde de la colonne de texte pour se lire sans défiler */
 @media screen and (min-width: 1200px) {
-  .page > section:not(.age) > figure.fig:has(svg.large) { width: min(890px, calc(100vw - var(--rail-w) - 48px)); max-width: none; margin-left: 50%; transform: translateX(-50%); }
+  .page > section:not(.age) > figure.fig:has(svg.large, .fh-large) { width: min(890px, calc(100vw - var(--rail-w) - 48px)); max-width: none; margin-left: 50%; transform: translateX(-50%); }
 }
 @media screen and (min-width: 1024px) {
   .pagenav .links { gap: 6px; }
   .pagenav .links a { padding: 8px 12px; }
 }
 @media screen and (min-width: 1440px) {
-  .page.has-margin > section:not(.age) > figure.fig:has(svg.large) { width: min(890px, calc(100% + var(--aside-w) + 2.75rem)); margin-left: 0; transform: none; }
+  .page.has-margin > section:not(.age) > figure.fig:has(svg.large, .fh-large) { width: min(890px, calc(100% + var(--aside-w) + 2.75rem)); margin-left: 0; transform: none; }
 }
 
 /* au téléphone, « Haut » est dans la barre du bas : le bouton flottant couvrirait le texte */
@@ -151,11 +152,12 @@
   .pagenav .links a { width: 100%; justify-content: center; text-align: center; padding: 6px 8px; line-height: 1.3; }
   .pagenav { margin: var(--sp-3) 0 var(--sp-4); }
   .hero { padding: var(--sp-3) 0 0; }
-  .session-card { margin: var(--sp-4) 0; padding: 18px 16px; }
+  .session-card { padding: 16px 14px 14px; }
+  .session-card .vignette { height: 6rem; }
   .doors, .grid2 { gap: 8px; }
 
   .gl-nav { flex-wrap: nowrap; overflow-x: auto; }
-  .gl-nav a { flex: none; }
+  .gl-nav a, .gl-nav .off { flex: none; }
 }
 @media screen and (max-width: 480px) {
   .agebar { grid-template-columns: repeat(4, 1fr); gap: 4px; }

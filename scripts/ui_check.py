@@ -35,8 +35,8 @@ SERVE_PORT = 8771
 BASE_PATH = json.loads((ROOT / 'src' / 'site.json').read_text(encoding='utf-8'))['site']['base_path'].rstrip('/') + '/'
 BASE = f'http://localhost:{SERVE_PORT}{BASE_PATH}'
 SORTIE = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
-MOD = 'harcelement-scolaire/01-grandir.html'
-AUTRE = 'harcelement-scolaire/04-harcelement-ou-conflit.html'
+MOD = 'comprendre/grandir.html'
+AUTRE = 'harcelement-scolaire/harcelement-ou-conflit.html'
 
 resultats = []
 

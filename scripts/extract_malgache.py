@@ -12,18 +12,19 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BODY = ROOT / 'src' / 'body' / 'harcelement-scolaire'
+BODY = ROOT / 'src' / 'body'
 SITE = json.loads((ROOT / 'src' / 'site.json').read_text(encoding='utf-8'))
 BASE = SITE['site']['base_path']
 OUT = ROOT / '_relecture-malgache.html'
 TXT = ROOT / '_malgache-a-relire.md'  # document de travail : hors dépôt, régénérable
 
-TITLES = {}
+TITLES = {}                                  # (cours, page) → numéro, titre, étape
 for sess in SITE.get('sessions', []):
-    steps = {st['key']: st['title'] for st in sess.get('steps', [])}
+    etapes = {m: (i + 1, f"{sess['short_title']} · Étape {st['key']} · {st['title']}")
+              for i, (m, st) in enumerate((m, st) for st in sess['steps'] for m in st['modules'])}
     for pg in sess.get('pages', []):
-        etape = f"Étape {pg['step']} · {steps.get(pg['step'], '')}" if pg.get('step') else 'Page transversale'
-        TITLES[pg['slug']] = (pg.get('num'), pg.get('title', pg['slug']), etape)
+        num, etape = etapes.get(pg['slug'], (None, f"{sess['short_title']} · Page"))
+        TITLES[sess['slug'], pg['slug']] = (num, pg.get('title', pg['slug']), etape)
 
 BLOCK = ('p', 'li', 'td', 'th', 'h1', 'h2', 'h3', 'h4', 'dd', 'dt', 'figcaption', 'span')
 
@@ -55,10 +56,9 @@ def kind_of(name, block_html, mg):
 
 
 items = []
-for path in sorted(BODY.glob('*.html')):
+for (cours, slug), (num, title, etape) in TITLES.items():
+    path = BODY / cours / f'{slug}.html'
     src = path.read_text(encoding='utf-8')
-    slug = path.stem
-    num, title, etape = TITLES.get(slug, (None, slug, ''))
     heads = [(m.start(), m.group(1), re.search(r'\sid="([^"]+)"', m.group(0)), txt(m.group(2)))
              for m in re.finditer(r'<(h[234])\b([^>]*)>(.*?)</\1>', src, re.S)]
     heads = [(m.start(), m.group(1), (re.search(r'\sid="([^"]+)"', m.group(0)) or [None, ''])[1], txt(m.group(3)))
@@ -76,7 +76,7 @@ for path in sorted(BODY.glob('*.html')):
         # contexte : le bloc complet, sans le fragment malgache lui-même
         ctx = full.replace(mg, ' ⟦…⟧ ').strip()
         say = 'class="say"' in src[max(0, m.start() - 400):m.start()]
-        items.append({'slug': slug, 'num': num, 'title': title, 'etape': etape, 'sec_id': sec[0], 'sec': sec[1],
+        items.append({'slug': slug, 'cours': cours, 'num': num, 'title': title, 'etape': etape, 'sec_id': sec[0], 'sec': sec[1],
                       'mg': mg, 'ctx': ctx, 'tag': name, 'say': say, 'raw': m.group(4),
                       'kind': 'phrase à dire à un enfant' if say else ('phrase' if (len(mg.split()) >= 4 or mg.rstrip()[-1:] in '?.!') else 'mot ou expression')})
 
@@ -133,7 +133,7 @@ th { font-size:.75rem; text-transform:uppercase; letter-spacing:.05em; color:var
 
 
 def item_html(it):
-    href = f"{BASE}harcelement-scolaire/{it['slug']}.html" + (f"#{it['sec_id']}" if it['sec_id'] else '')
+    href = f"{BASE}{it['cours']}/{it['slug']}.html" + (f"#{it['sec_id']}" if it['sec_id'] else '')
     where = f"Module {it['num']}" if it['num'] else 'Page'
     ctx = htmlmod.escape(it['ctx']).replace('⟦…⟧', '<span class="mark">⟦ la phrase malgache ⟧</span>')
     return (f'<div class="item" id="p{it["n"]}"><div class="hd"><span class="n">{it["n"]}</span>'
@@ -158,7 +158,7 @@ out = [f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">',
        '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">',
        '<title>Relecture des passages en malgache</title>', f'<style>{CSS}</style></head><body><div class="wrap">',
        '<h1>Passages en malgache : à relire</h1>',
-       f'<p class="lead">{len(items)} fragments balisés <code>lang="mg"</code> dans les 20 pages de la session, '
+       f'<p class="lead">{len(items)} fragments balisés <code>lang="mg"</code> dans les {len(TITLES)} pages des cours, '
        f'dont {len(phrases)} phrases complètes et {len(mots)} mots ou expressions, plus {len(gl_items)} entrées de glossaire malgaches. '
        'Chaque fragment est donné avec la phrase française qui l\'entoure : ⟦ la phrase malgache ⟧ marque sa place exacte. '
        'Dites simplement les numéros à corriger, avec la correction ; les autres seront considérés comme validés.</p>',

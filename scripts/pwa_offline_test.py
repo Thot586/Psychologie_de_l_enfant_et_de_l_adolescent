@@ -128,7 +128,7 @@ def main():
         page = next(t for t in targets if t['type'] == 'page')
         ws = WS(page['webSocketDebuggerUrl'])
         ws.call('Page.enable'); ws.call('Runtime.enable'); ws.call('Network.enable')
-        first = navigate(ws, BASE + 'harcelement-scolaire/14-demander-de-l-aide.html', 5)
+        first = navigate(ws, BASE + 'aide/demander-de-l-aide.html', 5)
         print('en ligne      :', first)
         state = None
         for _ in range(40):
@@ -139,14 +139,14 @@ def main():
             time.sleep(1)
         print('service worker :', state)
         if not st['controller']:
-            navigate(ws, BASE + 'harcelement-scolaire/14-demander-de-l-aide.html', 4)  # la page suivante est contrôlée
+            navigate(ws, BASE + 'aide/demander-de-l-aide.html', 4)  # la page suivante est contrôlée
         ws.call('Network.emulateNetworkConditions', offline=True, latency=0, downloadThroughput=-1, uploadThroughput=-1)
         if server:
             server.kill(); time.sleep(1)  # plus aucun serveur : seul le cache du service worker peut répondre
             print('serveur de test arrêté : phase hors ligne')
         cached = json.loads(navigate(ws, BASE + 'harcelement-scolaire/index.html', 6))
-        visited = json.loads(navigate(ws, BASE + 'harcelement-scolaire/14-demander-de-l-aide.html', 6))
-        never = json.loads(navigate(ws, BASE + 'harcelement-scolaire/01-grandir.html', 8))
+        visited = json.loads(navigate(ws, BASE + 'aide/demander-de-l-aide.html', 6))
+        never = json.loads(navigate(ws, BASE + 'comprendre/grandir.html', 8))
         print('hors ligne, pré-cachée :', cached)
         print('hors ligne, consultée  :', visited)
         print('hors ligne, inconnue   :', never)

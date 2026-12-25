@@ -4,7 +4,7 @@
   "short_name": "Psy enfant-ado",
   "description": "Outils pédagogiques fondés sur les preuves : comprendre les enfants et les adolescents, agir face au harcèlement scolaire.",
   "lang": "fr",
-  "start_url": "./harcelement-scolaire/index.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

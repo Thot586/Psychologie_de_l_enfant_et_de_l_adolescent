@@ -18,7 +18,7 @@ async function ensureIndex() {
   if (!loading) {
     loading = fetch(q.dataset.index).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((data) => {
       // index groupé par page puis section : on l'aplatit en blocs { p, t, s, sh, x, n }
-      index = data.flatMap((pg) => pg.secs.flatMap((sec) => sec.x.map((x) => ({ p: pg.p, t: pg.t, s: sec.s, sh: sec.sh, x, n: norm(x + ' ' + pg.t + ' ' + (sec.sh || '')) }))));
+      index = data.flatMap((pg) => pg.secs.flatMap((sec) => sec.x.map((x) => ({ p: pg.p, t: pg.t, c: pg.c, s: sec.s, sh: sec.sh, x, n: norm(x + ' ' + pg.t + ' ' + (sec.sh || '') + ' ' + (pg.c || '')) }))));
       return index;
     }).catch(() => {
       index = $$('main p, main li, main td, main h2, main h3, main h4').map((el) => {
@@ -61,7 +61,7 @@ async function run() {
   active = -1;
   if (!hits.length) { results.innerHTML = `<div class="empty">Aucun résultat pour « ${esc(raw)} ». Essayez un autre mot : un nom d'auteur, un chiffre, un terme du glossaire.</div>`; results.classList.add('open'); return; }
   let html = `<div class="rh">${hits.length} résultat${hits.length > 1 ? 's' : ''}${scored.length > 40 ? ' (40 premiers affichés)' : ''}</div>`;
-  hits.forEach((it, i) => { html += `<a class="r" role="option" href="${esc(pageHref(it))}" data-i="${i}"><span class="sec">${esc(it.t)}${it.sh ? ' › ' + esc(it.sh) : ''}</span><span class="sn">${snippet(it, words)}</span></a>`; });
+  hits.forEach((it, i) => { html += `<a class="r" role="option" href="${esc(pageHref(it))}" data-i="${i}"><span class="sec">${it.c && it.c !== it.t ? esc(it.c) + ' › ' : ''}${esc(it.t)}${it.sh && it.sh !== it.t ? ' › ' + esc(it.sh) : ''}</span><span class="sn">${snippet(it, words)}</span></a>`; });
   results.innerHTML = html;
   results.classList.add('open');
 }

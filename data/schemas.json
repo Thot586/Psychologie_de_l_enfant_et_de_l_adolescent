@@ -3176,66 +3176,53 @@
   "note": "Ce qui desserre les pièges : comparer de vrais jumeaux élevés ensemble dont un seul a été harcelé. Cohorte britannique TEDS, 11 108 participants : contribution causale plausible à l'anxiété, à la dépression et aux troubles du comportement, effets qui s'atténuent, anxiété persistante à 2 ans mais plus à 5 ans (Singham et al., 2017). Chez 1 116 familles de jumeaux de 10 ans, des facteurs héréditaires expliquent 73 % de la variation de la victimation et 61 % de la perpétration (Ball et al., 2008). Sur 165 études passées au crible de critères de causalité, le lien est le mieux étayé avec la dépression, l'anxiété, la mauvaise santé perçue et les conduites suicidaires.",
   "source": "Moore et al., 2017"
  },
- "cinq-etapes-parcours": {
+ "quatre-etapes-parcours": {
   "type": "chain",
-  "title": "Les cinq étapes du parcours",
-  "desc": "Cinq jalons reliés par une flèche continue, de gauche à droite. Étape A, comprendre l'enfant, 3 modules : développement, besoins et émotions, traumatisme et résilience. Étape B, comprendre le harcèlement, 4 modules : définir, nommer à Madagascar, selon l'âge, les chiffres. Étape C, ce que ça fait et qui est exposé, 3 modules : conséquences, facteurs d'exposition, écrans et vie en ligne. Étape D, agir, 4 modules : repérer, parler et écouter, mon enfant est concerné, demander de l'aide. Étape E, transmettre, 4 modules : prévenir, sensibiliser, ressources, consolider. Chaque étape prépare la suivante : on ne qualifie pas un comportement sans connaître l'âge, on n'agit pas sans avoir qualifié. Schéma de la structure du site, 18 modules répartis en cinq étapes ; aucune donnée chiffrée.",
+  "title": "Les quatre étapes du cours",
+  "desc": "Quatre jalons reliés par une flèche continue, de gauche à droite. Première étape, reconnaître, 3 modules : harcèlement ou conflit, nommer à Madagascar, selon l'âge. Deuxième étape, mesurer et comprendre, 4 modules : les chiffres, les conséquences, qui est exposé, le cyberharcèlement. Troisième étape, agir, 2 modules : repérer, mon enfant est concerné. Quatrième étape, transmettre, 3 modules : prévenir, sensibiliser, consolider. Chaque étape prépare la suivante : on ne qualifie pas un comportement sans connaître l'âge, on n'agit pas sans avoir qualifié. Schéma de la structure du cours, 12 modules répartis en quatre étapes ; aucune donnée chiffrée.",
   "steps": [
    {
-    "title": "A · Comprendre l'enfant",
+    "title": "A · Reconnaître",
     "tone": "p",
     "lines": [
      "3 modules",
-     "développement",
-     "besoins et émotions",
-     "traumatisme et résilience"
+     "harcèlement ou conflit",
+     "nommer à Madagascar",
+     "selon l'âge"
     ]
    },
    {
-    "title": "B · Comprendre le harcèlement",
+    "title": "B · Mesurer et comprendre",
     "tone": "p",
     "lines": [
      "4 modules",
-     "définir",
-     "nommer à Madagascar",
-     "selon l'âge",
-     "les chiffres"
+     "les chiffres",
+     "les conséquences",
+     "qui est exposé",
+     "cyberharcèlement"
     ]
    },
    {
-    "title": "C · Ce que ça fait, qui est exposé",
-    "tone": "p",
-    "lines": [
-     "3 modules",
-     "conséquences",
-     "facteurs d'exposition",
-     "écrans et vie en ligne"
-    ]
-   },
-   {
-    "title": "D · Agir",
+    "title": "C · Agir",
     "tone": "a",
     "lines": [
-     "4 modules",
+     "2 modules",
      "repérer",
-     "parler et écouter",
-     "mon enfant est concerné",
-     "demander de l'aide"
+     "mon enfant est concerné"
     ]
    },
    {
-    "title": "E · Transmettre",
+    "title": "D · Transmettre",
     "tone": "s",
     "lines": [
-     "4 modules",
+     "3 modules",
      "prévenir",
      "sensibiliser",
-     "ressources",
      "consolider"
     ]
    }
   ],
-  "note": "Chaque étape prépare la suivante : on ne qualifie pas un comportement sans connaître l'âge, on n'agit pas sans avoir qualifié. Schéma de la structure du site : 18 modules répartis en cinq étapes, sans donnée chiffrée.",
+  "note": "Chaque étape prépare la suivante : on ne qualifie pas un comportement sans connaître l'âge, on n'agit pas sans avoir qualifié. Schéma de la structure du cours : 12 modules répartis en quatre étapes, sans donnée chiffrée.",
   "source": "Schéma construit pour ce site"
  },
  "sept-elements-rencontre": {

@@ -4,13 +4,23 @@ Comprendre les enfants et les adolescents, et savoir quoi faire quand quelque ch
 Site statique, en français, destiné d'abord aux parents, aux bénévoles d'association et aux personnes qui
 encadrent des jeunes, à Madagascar.
 
-Auteur : **Dr. FENOHASINA Toto Jean Felicien** — psychiatre, analyste de donnée, développeur d'application web.
+Auteur : **Dr. FENOHASINA Toto Jean Felicien**, psychiatre, analyste de donnée, développeur d'application web.
 
-Première session publiée : **Comprendre et agir face au harcèlement scolaire** (5 septembre 2026), 18 modules
-en 5 étapes, avec glossaire sourcé, bibliographie APA 7 et fonctionnement hors ligne.
+Trois cours courts, avec glossaire sourcé, bibliographie APA 7 et fonctionnement hors ligne (publiés le
+5 septembre 2026) :
+
+| Cours | Dossier | Étapes et modules |
+|---|---|---|
+| Comprendre l'enfant et l'adolescent | `comprendre/` | 3 étapes, 6 modules |
+| Comprendre et agir face au harcèlement scolaire | `harcelement-scolaire/` | 4 étapes, 12 modules |
+| Trouver de l'aide | `aide/` | 1 étape, 2 modules ; méthode et limites, éthique |
 
 ## Principes
 
+- **Ranger par besoin.** L'accueil montre les trois cours, puis quatre entrées par besoin. Chaque cours est
+  court ; un nouveau cours s'ajoute sans déplacer les autres.
+- **Un nom, sans numéro.** Une page est nommée par son sujet (`comprendre/grandir.html`). Le numéro et l'étape
+  sont calculés par le build. Dans un texte, un lien reprend le nom du module, sans numéro.
 - **Deux niveaux de lecture dans la même page.** Le texte principal se suffit à lui-même. Les encadrés
   « Approfondir » donnent la source, la méthode et le chiffre exact. Aucun accordéon, aucun « lire plus » :
   tout est visible, et un réglage global permet de masquer les encadrés pour tout le site.
@@ -26,12 +36,14 @@ en 5 étapes, avec glossaire sourcé, bibliographie APA 7 et fonctionnement hors
 ## Structure
 
 ```
-index.html                     hub (généré)
-harcelement-scolaire/          session 1 : sommaire, 18 modules, méthode et limites, éthique (générés)
+index.html                     accueil (généré)
+comprendre/                    cours « Comprendre l'enfant et l'adolescent » : sommaire et modules (générés)
+harcelement-scolaire/          cours sur le harcèlement : sommaire et modules (générés), renvois des anciennes adresses
+aide/                          cours « Trouver de l'aide » : sommaire, modules, méthode et limites, éthique (générés)
 glossaire.html  references.html   pages partagées (générées)
 assets/css  assets/js  assets/fonts  assets/icons
 data/                          glossaire, références, figures, schémas, quiz, interactifs, index de recherche
-src/site.json                  manifeste : sessions, étapes, pages
+src/site.json                  manifeste : cours (clé « sessions »), étapes, pages, redirections
 src/shell/                     coquille commune (head, en-tête, navigation, pied)
 src/body/                      corps des pages, en HTML
 src/css/  src/js/  src/figures/  sources du design system, des modules ES et des figures
@@ -39,6 +51,16 @@ src/research/                  sources vérifiées, liens contrôlés à la main
 scripts/                       build.py et les outils d'assemblage
 manifest.webmanifest  sw.js    application web installable, hors ligne
 ```
+
+### Ajouter ou déplacer un cours
+
+1. Dans `src/site.json`, ajouter une entrée à `sessions` : `slug` (nom du dossier), `title`, `short_title`,
+   `card` (la phrase de la carte d'accueil), `vignette` (nom d'un SVG de `src/figures`, facultatif), `steps`
+   (les étapes et leurs modules, dans l'ordre) et `pages`.
+2. Écrire les corps dans `src/body/<slug>/`, et un quiz `data/quiz/<page>.json` par module. Un nom de module
+   est unique sur tout le site.
+3. Une page qui change d'adresse s'inscrit dans `redirections` : ancienne adresse, nouvelle, et les ancres
+   parties dans une autre page. Le build fabrique la page de renvoi.
 
 Les fichiers générés portent un en-tête « ne pas éditer » : la source de vérité est `src/` et `data/`.
 
@@ -52,9 +74,9 @@ python scripts/serve.py            # http://localhost:8765/Psychologie_de_l_enfa
 ```
 
 Le build refuse de produire une page si un terme de glossaire ou une clé de référence est inconnu, si un
-lien interne est cassé, si un `h2` n'a pas d'identifiant, si un accordéon apparaît, si les encadrés
+lien interne est cassé (un lien vers une ancienne adresse compte comme cassé), si un `h2` n'a pas d'identifiant, si un accordéon apparaît, si les encadrés
 « Approfondir » dépassent 40 % des mots d'un module, ou si un module n'a ni « Ce que je retiens », ni quiz,
-ni section de références.
+ni section de références, ou si une redirection vise une page ou une ancre absente.
 
 ## Outils
 
@@ -70,8 +92,8 @@ ni section de références.
 | `extract_malgache.py` | page de relecture des 54 passages en malgache, avec leur contexte français |
 | `pwa_offline_test.py`, `viewport_check.py` | Chrome headless indépendant : service worker hors ligne ; aucun défilement horizontal de 280 à 768 px et à 200 % de zoom texte |
 
-Les outils qui ont servi une fois à fabriquer le contenu — extraction des recherches, préparation des
-entrées d'agents, intégration de leurs sorties, contrôle de migration de l'ancien outil — ont été retirés
+Les outils qui ont servi une fois à fabriquer le contenu (extraction des recherches, préparation des
+entrées d'agents, intégration de leurs sorties, contrôle de migration de l'ancien outil) ont été retirés
 du dépôt et de son historique après publication, avec leurs fichiers de travail : ce qui reste ici suffit
 à reconstruire le site à l'identique.
 
