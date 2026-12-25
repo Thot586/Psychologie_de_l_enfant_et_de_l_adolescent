@@ -30,9 +30,13 @@
   h2 { margin-top: 0.7cm; }
   figure.fig { page-break-inside: avoid; }
   figure.fig .fig-box { border: 1px solid #999; background: #fff; overflow: visible; }
-  figure.fig svg { color: #111; }
-  figure.fig.scroll svg { min-width: 0; }
-  figure.fig.scroll .fig-box::after { content: none; }
+  figure.fig .fig-box > svg, figure.fig .fg { color: #111; }
+  /* sur papier, le dessin large : la version téléphone allonge la page */
+  figure.fig .fg-w > .fg-l { display: block; max-width: 100%; }
+  figure.fig .fg-w > .fg-e { display: none; }
+  figure.fig .fh { font-size: 10pt; color: #111; }
+  figure.fig .fh .fh-t, figure.fig .fh table.fh-grid, figure.fig .fh .fh-grid th, figure.fig .fh .fh-grid td { font-size: 10pt; }
+  figure.fig .fh-card, figure.fig .fh-grid tr { break-inside: avoid; }
   .tw { border: 1px solid #999; overflow: visible; }
   table { min-width: 0; font-size: 9.5pt; }
   th { background: #eee !important; color: #111 !important; }

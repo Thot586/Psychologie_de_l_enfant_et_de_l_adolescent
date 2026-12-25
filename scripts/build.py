@@ -192,6 +192,8 @@ def build_page_list():
 
 
 # ------------------------------------------------------------------ figures
+import figures_html   # noqa: E402  (mise en page HTML et SVG des figures)
+
 FIG_ALIASES = load_json(SRC / 'figures' / 'aliases.json', {})
 # Légende visible : une phrase. La description complète reste dans le <desc> du SVG, pour les lecteurs d'écran.
 FIG_LEGENDES = load_json(DATA / 'legendes.json', {})
@@ -208,10 +210,11 @@ LARGEURS_FIGURES = set()
 
 
 def largeur_lisible(svg):
-    """Largeur d'affichage qui garde le plus petit texte du dessin à 16 px : classe « fwNNN »,
-    dont la règle est ajoutée à la feuille de styles (le style en ligne est interdit dans les pages)."""
+    """Pour un dessin fourni en une seule version large : largeur d'affichage qui garde le plus petit texte
+    à 16 px, classe « fwNNN », dont la règle est ajoutée à la feuille de styles (le style en ligne est
+    interdit dans les pages). Un dessin étroit, pensé pour le téléphone, se réduit avec l'écran."""
     vb = re.search(r'viewBox="0 0 ([\d.]+) ', svg)
-    if not vb:
+    if not vb or float(vb.group(1)) <= 420:
         return svg
     plus_petit = 12 if 't-sm' in svg else 13      # tailles posées par figures.css
     w = math.ceil(float(vb.group(1)) * 16 / plus_petit)
@@ -224,6 +227,11 @@ def largeur_lisible(svg):
 
 def load_figure(name):
     name = FIG_ALIASES.get(name, name)
+    # un dessin fait à la main dans src/figures passe avant ; sinon figures_html.py le met en page depuis data/
+    if not (SRC / 'figures' / f'{name}.svg').exists():
+        rendu = figures_html.rendre(name)
+        if rendu:
+            return rendu
     for cand in (SRC / 'figures' / f'{name}.svg', SRC / 'figures' / 'gen' / f'{name}.svg'):
         if cand.exists():
             svg = read(cand).strip()
@@ -246,6 +254,9 @@ def load_figure(name):
                 svg = re.sub(r'<svg\b', '<svg role="img"' + labelled, svg, count=1)
             elif 'role=' not in svg[:200]:
                 svg = re.sub(r'<svg\b', '<svg role="img"', svg, count=1)
+            etroit = cand.with_name(f'{name}.etroit.svg')      # seconde version, pour le téléphone
+            if etroit.exists():
+                return figures_html.paire(svg, read(etroit).strip()), title, desc, note, source
             return largeur_lisible(svg), title, desc, note, source
     return None, '', '', '', ''
 

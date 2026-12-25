@@ -343,7 +343,7 @@ if ($('a.term') || $('#gloss-data')) imp('glossary');
 if ($('a.cite')) imp('cite');
 if ($('.qz')) imp('quiz');
 if ($('.tw table thead')) imp('tables');
-if ($('figure.fig .fig-box svg')) imp('figview');
+if ($('figure.fig .fig-box')) imp('figview');
 if ($('#ev-data') && $('.ev')) imp('evidence');
 if ($('.wiz[data-start]')) imp('wizard');
 if ($('[data-sort], [data-sim], [data-compare], [data-radar], [data-engagement], .agebar')) imp('interactives');

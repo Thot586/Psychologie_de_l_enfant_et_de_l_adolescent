@@ -1,5 +1,5 @@
-/* généré par scripts/build.py 2026-12-25.0315 : modifier src/css/ */
-:root { --build: "2026-12-25.0315"; }
+/* généré par scripts/build.py 2026-12-25.2326 : modifier src/css/ */
+:root { --build: "2026-12-25.2326"; }
 /* Polices auto-hébergées : Literata et Public Sans (SIL OFL 1.1). Généré par scripts/fetch_fonts.py */
 @font-face {
   font-family: 'Literata';
@@ -978,7 +978,7 @@ details { border: 0; }
 
 
 /* ==========================================================================
-   Figures SVG inline : conteneur, légende, styles partagés des primitives
+   Figures : conteneur, légende, mise en page HTML (scripts/figures_html.py) et primitives des SVG
    Les SVG utilisent currentColor et les variables --d1…--d6 pour suivre le thème.
    ========================================================================== */
 figure.fig { margin: var(--sp-5) 0 var(--sp-6); max-width: var(--measure); }
@@ -986,8 +986,22 @@ figure.fig.wide { max-width: none; }
 figure.fig .fig-box { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 /* Le dessin tient toujours dans sa boîte : rien à faire défiler pour voir la figure entière.
    Le détail se lit en plein écran, où l'on peut grossir. */
-figure.fig svg { width: 100%; height: auto; max-height: 520px; display: block; margin: 0 auto; color: var(--ink); font-family: var(--font-sans); }
-figure.fig svg.narrow { max-width: 460px; }
+figure.fig .fig-box > svg { width: 100%; height: auto; max-height: 520px; display: block; margin: 0 auto; color: var(--ink); font-family: var(--font-sans); }
+figure.fig .fig-box > svg.narrow { max-width: 460px; }
+
+/* Deux dessins par figure : large, ou étroit quand la place manque. Le texte fait 16 unités :
+   chaque version n'est montrée que là où elle n'est pas réduite. */
+.fg-w { container-type: inline-size; }
+.fg { display: block; width: 100%; height: auto; margin: 0 auto; color: var(--ink); font-family: var(--font-sans); }
+.fg text { font-size: 16px; }
+.fg line, .fg path, .fg circle, .fg rect, .fg polygon { vector-effect: non-scaling-stroke; }
+figure.fig .fg-l { max-width: 720px; }
+figure.fig .fg-e { max-width: 340px; }
+.fg-w > .fg-l { display: none; }
+@container (min-width: 640px) {
+  .fg-w > .fg-l { display: block; }
+  .fg-w > .fg-e { display: none; }
+}
 
 /* Titre au-dessus, note en dessous : la disposition des mémoires. */
 figure.fig .fig-cap { display: flex; align-items: baseline; gap: 10px; font-size: var(--fs-sm); line-height: 1.45; margin: 0 0 8px; color: var(--ink); }
@@ -1016,7 +1030,7 @@ a.figref:hover, a.figref:focus-visible { background: var(--primary-tint); }
 figure.fig .fig-zoom svg, .fig-zoom svg { width: 17px; height: 17px; min-width: 0; max-height: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
 .fig-zoom:hover, .fig-zoom:focus-visible { color: var(--primary); }
 figure.fig .fig-box .fig-zoom { position: absolute; right: 8px; top: 8px; align-self: auto; }  /* figure sans titre : dans le coin */
-figure.fig .fig-box { cursor: zoom-in; }
+figure.fig .fig-box:not(:has(> .fh-w)) { cursor: zoom-in; }
 @media print { .fig-zoom { display: none; } }
 
 /* Plein écran : le dessin occupe l'écran, se déplace et se grossit. */
@@ -1028,7 +1042,7 @@ figure.fig .fig-box { cursor: zoom-in; }
 .figview > * { min-width: 0; max-width: 100%; }
 .figview:fullscreen { background: var(--paper); }
 /* Barre de commandes : collée en haut de la vue, elle ne quitte jamais l'écran ; sa hauteur suit
-   celle de l'écran, et sur un téléphone elle se réduit à l'essentiel — fermer, et le niveau de zoom. */
+   celle de l'écran, et sur un téléphone elle se réduit à l'essentiel : fermer, et le niveau de zoom. */
 .figview .fv-bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 6px;
   padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 6px 10px;
   border-bottom: 1px solid var(--line); background: var(--surface); }
@@ -1049,8 +1063,11 @@ figure.fig .fig-box { cursor: zoom-in; }
 }
 .figview .fv-stage { position: relative; min-width: 0; overflow: auto; -webkit-overflow-scrolling: touch; background: var(--surface); display: grid; place-items: center; touch-action: pan-x pan-y pinch-zoom; }
 /* Au niveau initial la figure entière tient dans l'écran ; au-delà elle déborde et l'on s'y déplace. */
-.figview .fv-stage svg { display: block; width: calc(var(--fv-z, 1) * 100%); min-width: 0; max-width: none; max-height: none; height: auto; color: var(--ink); font-family: var(--font-sans); margin: auto; }
-.figview.fv-fit .fv-stage svg { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.figview .fv-stage > svg { display: block; width: calc(var(--fv-z, 1) * 100%); min-width: 0; max-width: none; max-height: none; height: auto; color: var(--ink); font-family: var(--font-sans); margin: auto; }
+.figview:not(.fv-fit) .fv-stage > svg.fg { max-width: calc(var(--fv-z, 1) * 900px); }
+.figview.fv-fit .fv-stage > svg { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+/* figure mise en page en HTML : on grossit le texte, et la mise en page se replie d'elle-même */
+.figview .fv-stage > .fh-w { width: 100%; max-width: 62rem; align-self: start; margin: 0 auto; padding: 16px; zoom: var(--fv-z, 1); }
 .figview .fv-astuce { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; margin: 0; padding: 8px 14px;
   background: var(--primary-soft); color: var(--ink); font-size: var(--fs-xs); text-align: center;
   border: 1px solid var(--primary); border-radius: var(--r-md); box-shadow: var(--shadow-md); }
@@ -1063,10 +1080,9 @@ figure.fig .fig-alt { font-size: var(--fs-xs); color: var(--ink-2); margin-top: 
 /* primitives : classes utilisées dans les SVG.
    Le sélecteur couvre la figure dans la page ET son clone en plein écran, sans quoi
    l'agrandissement perdrait toutes les couleurs. */
-:is(.fig, .fv-stage) svg text { fill: currentColor; font-size: 13px; }
-:is(.fig, .fv-stage) svg .t-sm { font-size: 12px; fill: var(--ink-2); }
+:where(.fig, .fv-stage) svg text { fill: currentColor; }      /* :where : un dessin peut fixer ses couleurs par ses classes */
+:is(.fig, .fv-stage) svg .t-sm { fill: var(--ink-2); }
 :is(.fig, .fv-stage) svg .t-b { font-weight: 700; }
-:is(.fig, .fv-stage) svg .t-serif { font-family: var(--font-serif); font-size: 15px; }
 :is(.fig, .fv-stage) svg .t-num { font-variant-numeric: tabular-nums; font-weight: 700; }
 :is(.fig, .fv-stage) svg .t-muted { fill: var(--ink-2); }
 :is(.fig, .fv-stage) svg .line { stroke: currentColor; stroke-width: 1.5; fill: none; }
@@ -1107,10 +1123,180 @@ figure.fig .fig-alt { font-size: var(--fs-xs); color: var(--ink-2); margin-top: 
 :is(.fig, .fv-stage) svg .halo { fill: var(--surface); stroke: var(--line); }
 :is(.fig, .fv-stage) svg .lbl-bg { fill: var(--surface); opacity: 0.9; }
 
-/* frise horizontale à défilement interne sous 480 px */
-figure.fig.scroll .fig-box { padding: 10px 6px; }
-figure.fig.scroll svg { min-width: 560px; }
-@media (max-width: 480px) { figure.fig.scroll .fig-box::after { content: "← faites défiler →"; display: block; text-align: center; font-size: 0.7rem; color: var(--ink-3); margin-top: 4px; } }
+/* ==========================================================================
+   Figures mises en page en HTML : cartes, suites, arbres, tableaux et barres.
+   Un seul filet de 1 px. Brique : ce qui nuit ; vert : ce qui protège ; bleu : neutre ;
+   safran : à surveiller. Le titre ou le texte dit toujours le sens, la couleur l'accompagne.
+   ========================================================================== */
+.fh-w { container-type: inline-size; }
+.fh { font-family: var(--font-sans); font-size: var(--fs-xs); line-height: 1.45; color: var(--ink); text-align: left; overflow-wrap: break-word; hyphens: manual;
+  --fil: var(--ink-3); --pas: 14px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+ul.fh, ol.fh, .fh :where(p, ul, ol, li) { margin: 0; padding: 0; max-width: none; }
+ul.fh, ol.fh, .fh ul, .fh ol { list-style: none; }
+.fh .t-n { --fond: var(--surface-2); --bord: var(--line-ui); }
+.fh .t-p { --fond: var(--primary-tint); --bord: var(--primary); }
+.fh .t-a { --fond: var(--accent-soft); --bord: var(--accent-ink); }
+.fh .t-s { --fond: var(--sage-soft); --bord: var(--sage); }
+.fh .t-b { --fond: var(--brick-soft); --bord: var(--brick); }
+.fh-card { position: relative; min-width: 0; padding: 10px 12px; border: 1px solid var(--bord); border-radius: var(--r-md); background: var(--fond); }
+.fh .fh-t { font-weight: 700; font-size: var(--fs-sm); line-height: 1.35; }
+.fh .fh-t + ul { margin-top: 6px; }
+.fh .fh-l li { position: relative; padding-left: 13px; }
+.fh .fh-l li + li { margin-top: 4px; }
+.fh .fh-l li::before { content: ""; position: absolute; left: 0; top: calc(0.72em - 2px); width: 5px; height: 5px; border-radius: 50%; background: var(--fil); }
+.fh .fh-l li:only-child, .fh .fh-l li.fh-concl, .fh .fh-l li.fh-num-l { padding-left: 0; }
+.fh .fh-l li:only-child::before, .fh .fh-l li.fh-concl::before, .fh .fh-l li.fh-num-l::before, .fh .fh-l li.fh-signe::before { content: none; }
+.fh .fh-l li.fh-concl { font-weight: 700; margin-top: 8px; }
+.fh .fh-l li.fh-signe { padding-left: 17px; }
+.fh-s { position: absolute; left: 0; font-weight: 700; }
+
+/* colonnes comparées */
+.fh-cols { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+@container (min-width: 440px) { .fh-cols.c2, .fh-cols.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 600px) { .fh-cols.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (min-width: 640px) { .fh-cols.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* suites : une pointe de flèche entre deux cartes, vers le bas ou vers la droite */
+.fh-chain { display: flex; flex-direction: column; }
+.fh-chain > li + li, .fh-cols.fh-suite > li + li { margin-top: calc(var(--pas) + 14px); }
+.fh-cols.fh-suite { row-gap: 0; }
+.fh-chain > li + li::before, .fh-cols.fh-suite > li + li::before, .fh-retour > .fh-card::before, .fh-commun::after {
+  content: ""; position: absolute; left: calc(50% - 5px); top: -18px; width: 8px; height: 8px; border: solid var(--fil); border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.fh-chain > li + li::after, .fh-cols.fh-suite > li + li::after, .fh-retour > .fh-card::after {
+  content: ""; position: absolute; left: 50%; top: -24px; width: 1px; height: 15px; background: var(--fil); }
+@container (min-width: 560px) {
+  .fh-chain.n3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; }
+  .fh-chain.n3 > li + li { margin-top: 0; }
+  .fh-chain.n3 > li + li::before { left: -15px; top: calc(50% - 4px); transform: rotate(-45deg); }
+  .fh-chain.n3 > li + li::after { left: -23px; top: 50%; width: 15px; height: 1px; }
+  .fh-retour.n3.vers3 { margin-left: calc((100% + 28px) / 3); }
+  .fh-retour.n3.vers3 > .fh-card::before { left: calc(75% + 3px); }
+  .fh-retour.n3.vers3 > .fh-card::after { left: calc(75% + 7px); }
+}
+@container (min-width: 600px) {
+  .fh-cols.fh-suite.c3 { column-gap: 28px; }
+  .fh-cols.fh-suite.c3 > li + li { margin-top: 0; }
+  .fh-cols.fh-suite.c3 > li + li::before { left: -15px; top: calc(50% - 4px); transform: rotate(-45deg); }
+  .fh-cols.fh-suite.c3 > li + li::after { left: -23px; top: 50%; width: 15px; height: 1px; }
+}
+/* retour : la flèche remonte vers l'étape */
+.fh-retour { margin-top: 28px; }
+.fh-retour > .fh-card::before { top: -23px; transform: rotate(-135deg); }
+.fh-retour > .fh-card::after { top: -21px; height: 20px; }
+.fh .fh-retour-l { margin-top: 8px; color: var(--ink-2); text-align: center; }
+
+/* organigramme : étapes numérotées sur un fil, branches sous l'étape */
+.fh-step { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px; align-items: start; }
+.fh-flow > .fh-step + .fh-step { margin-top: 22px; }
+.fh-num { grid-column: 1; grid-row: 1; display: grid; place-items: center; width: 30px; height: 30px; margin-top: 6px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-weight: 700; }
+.fh-step > .fh-card, .fh-step > .fh-br { grid-column: 2; }
+.fh-step:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 38px; bottom: -26px; width: 1px; background: var(--fil); }
+.fh-step:not(:last-child)::after { content: ""; position: absolute; left: 11px; bottom: -25px; width: 8px; height: 8px; border: solid var(--fil); border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.fh .fh-br { display: grid; gap: 8px; margin-top: 8px; }
+.fh-br > li { margin-left: 18px; }
+.fh-br > li::before, .fh-branches > li::before { content: ""; position: absolute; left: -12px; top: -9px; bottom: -1px; width: 1px; background: var(--fil); }
+.fh-br > li:last-child::before { bottom: auto; height: 31px; }
+.fh-br > li::after, .fh-branches > li::after { content: ""; position: absolute; left: -12px; top: 21px; width: 11px; height: 1px; background: var(--fil); }
+@container (min-width: 500px) {
+  .fh .fh-br.b2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
+  .fh .fh-br.b2 > li { margin-left: 0; }
+  .fh-br.b2 > li::before { left: 24px; top: -20px; bottom: auto; height: 18px; }
+  .fh-br.b2 > li::after { left: 20px; top: -10px; width: 8px; height: 8px; background: none; border: solid var(--fil); border-width: 0 1px 1px 0; transform: rotate(45deg); }
+}
+
+/* arbre : une situation, ses branches */
+.fh .fh-commun { margin-bottom: 26px; }
+.fh-commun::after { top: auto; bottom: -15px; }
+.fh .fh-branches { display: grid; gap: 10px; margin-top: 10px; }
+.fh-branches > li { margin-left: 18px; }
+.fh-branches > li::before { top: -11px; }
+.fh-branches > li:last-child::before { bottom: auto; height: 33px; }
+@container (min-width: 600px) {
+  .fh-arbre { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); column-gap: 18px; align-items: center; }
+  .fh .fh-branches { margin-top: 0; }
+  .fh-racine::after { content: ""; position: absolute; left: 100%; top: 50%; margin-left: 1px; width: 17px; height: 1px; background: var(--fil); }
+  .fh-branches > li { margin-left: 18px; }
+  .fh-branches > li::before { left: -19px; top: -11px; bottom: -1px; }
+  .fh-branches > li:first-child::before { top: 50%; }
+  .fh-branches > li:last-child::before { bottom: 50%; height: auto; }
+  .fh-branches > li::after { left: -19px; top: 50%; width: 18px; }
+}
+
+/* pyramide barrée et anneau en parts égales */
+.fh-pyramide { position: relative; margin: 0 0 10px; padding: 4px 0; }
+.fh .fh-pyramide ul { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.fh-pyramide li { min-width: max-content; padding: 2px 8px; border: 1px solid var(--line-ui); border-radius: var(--r-sm); background: var(--surface); text-align: center; }
+.fh-e1 { width: 52%; } .fh-e2 { width: 63%; } .fh-e3 { width: 75%; } .fh-e4 { width: 87%; } .fh-e5 { width: 100%; }
+svg.fh-barre { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.fh-barre line { stroke: var(--brick); stroke-width: 3; vector-effect: non-scaling-stroke; opacity: 0.8; }
+svg.fh-cercle { display: block; width: min(100%, 230px); height: auto; margin: 0 auto 10px; }
+.fh-cercle text { font-size: 16px; }
+
+/* tableaux : une carte par ligne tant que la place manque, un tableau ensuite */
+.fh table.fh-grid { display: block; min-width: 0; width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--fs-xs); }
+.fh-grid thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fh-grid tbody, .fh-grid tbody tr, .fh-grid tbody th, .fh-grid tbody td { display: block; }
+.fh-grid tbody tr { border: 1px solid var(--line-ui); border-radius: var(--r-md); overflow: hidden; }
+.fh-grid tbody tr + tr { margin-top: 10px; }
+.fh .fh-grid th, .fh .fh-grid td { padding: 8px 10px; border: 0; text-align: left; vertical-align: top; font-size: var(--fs-xs); }
+.fh .fh-grid tbody th { background: var(--head-band); color: var(--ink); font-weight: 700; }
+.fh .fh-grid tbody tr td { border-top: 1px solid var(--line); background: var(--fond); font-weight: 400; }
+.fh .fh-grid tbody tr td.t-n { --fond: var(--surface); }
+.fh-col { display: block; color: var(--ink-2); font-weight: 700; }
+.fh-avec-aside { display: grid; gap: 10px; align-items: stretch; }
+@container (min-width: 560px) {
+  .fh-avec-aside { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .fh table.fh-grid:not(.fh-large) { display: table; border: 1px solid var(--line-ui); border-radius: var(--r-md); overflow: hidden; }
+  .fh-grid:not(.fh-large) thead { display: table-header-group; position: static; width: auto; height: auto; clip-path: none; }
+  .fh-grid:not(.fh-large) tbody { display: table-row-group; }
+  .fh-grid:not(.fh-large) tbody tr { display: table-row; }
+  .fh-grid:not(.fh-large) tbody th, .fh-grid:not(.fh-large) tbody td { display: table-cell; }
+  .fh .fh-grid:not(.fh-large) thead th, .fh .fh-grid:not(.fh-large) thead td { background: var(--head-band); color: var(--ink); font-weight: 700; border-bottom: 1px solid var(--line-ui); }
+  .fh .fh-grid:not(.fh-large) tbody th { width: 9rem; border-top: 1px solid var(--line); }
+  .fh .fh-grid:not(.fh-large) td + td, .fh .fh-grid:not(.fh-large) th + td { border-left: 1px solid var(--line); }
+  .fh-grid:not(.fh-large) .fh-col { display: none; }
+}
+@container (min-width: 760px) {
+  .fh table.fh-grid.fh-large { display: table; border: 1px solid var(--line-ui); border-radius: var(--r-md); overflow: hidden; }
+  .fh-grid.fh-large thead { display: table-header-group; position: static; width: auto; height: auto; clip-path: none; }
+  .fh-grid.fh-large tbody { display: table-row-group; }
+  .fh-grid.fh-large tbody tr { display: table-row; }
+  .fh-grid.fh-large tbody th, .fh-grid.fh-large tbody td { display: table-cell; }
+  .fh .fh-grid.fh-large thead th, .fh .fh-grid.fh-large thead td { background: var(--head-band); color: var(--ink); font-weight: 700; border-bottom: 1px solid var(--line-ui); }
+  .fh .fh-grid.fh-large tbody th { width: 9.5rem; border-top: 1px solid var(--line); }
+  .fh .fh-grid.fh-large td + td, .fh .fh-grid.fh-large th + td { border-left: 1px solid var(--line); }
+  .fh-grid.fh-large .fh-col { display: none; }
+}
+/* cartes : deux colonnes quand la largeur le permet, sans attendre le tableau */
+@container (min-width: 480px) and (max-width: 759.98px) {
+  .fh-grid.fh-large tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fh-grid.fh-large tbody th { grid-column: 1 / -1; }
+}
+
+/* barres : l'intitulé au-dessus tant que la place manque, à gauche ensuite */
+.fh-bars > ul > li + li { margin-top: 12px; }
+.fh-bars > ul > li, .fh-groupes ul > li { display: grid; grid-template-columns: minmax(0, 1fr) 4.4em; grid-template-areas: "lab lab" "plot val" "rng rng"; column-gap: 8px; align-items: center; }
+.fh-lab { grid-area: lab; }
+.fh-plot { grid-area: plot; min-width: 0; }
+.fh-val { grid-area: val; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fh-rng { grid-area: rng; color: var(--ink-2); }
+svg.fh-bar { display: block; width: 100%; height: 22px; overflow: visible; max-width: none; }
+.fh-bar .f1 { fill: var(--d1); } .fh-bar .f2 { fill: var(--d2); }
+.fh-bar .fh-ic { stroke: var(--ink); stroke-width: 1.5; }
+.fh-bar .fh-base { stroke: var(--ink-3); stroke-width: 1; }
+.fh-bar .ref { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
+.fh .fh-ref { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
+.fh-ref-s .ref { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
+@container (min-width: 540px) {
+  .fh-bars:not(.fh-groupes) > ul > li { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 4.4em; grid-template-areas: "lab plot val" ". rng rng"; column-gap: 10px; }
+  .fh-bars:not(.fh-groupes) .fh-lab { text-align: right; }
+}
+.fh-groupes > ul > li { display: block !important; }
+.fh-groupes > ul > li + li { border-top: 1px solid var(--line); padding-top: 10px; }
+.fh-groupes .fh-lab { display: block; font-weight: 700; margin-bottom: 2px; }
+.fh.fh-groupes ul > li { grid-template-columns: 5rem minmax(0, 1fr) 4.4em; grid-template-areas: "serie plot val"; }
+.fh-serie { grid-area: serie; color: var(--ink-2); }
 
 /* radar (composant JS) */
 .radar { display: grid; grid-template-columns: minmax(min(200px, 100%), 320px) 1fr; gap: var(--sp-4); align-items: center; margin: var(--sp-4) 0; }
@@ -1216,9 +1402,9 @@ figure.fig.scroll svg { min-width: 560px; }
   .radar { grid-template-columns: minmax(min(300px, 100%), 340px) 1fr; }
   .radar svg .t-sm { font-size: 13.5px; }
 
-  /* ---------- figures : le dessin garde un texte de 16 px et défile dans son cadre ---------- */
+  /* ---------- figures : aucun texte sous 16 px, la figure entière dans la largeur ---------- */
   figure.fig .fig-box { padding: 12px 10px; }
-  figure.fig .fig-box > svg { max-height: none; }          /* les largeurs « fwNNN » sont écrites par build.py */
+  figure.fig .fig-box > svg { max-height: none; }
   figure.fig .fig-note, .figview .fv-note { font-size: var(--fs-base); }
   figure.fig .fig-zoom { width: var(--tap); height: var(--tap); margin: -9px -9px -9px 0; }
   figure.fig .fig-zoom::after { content: none; }
@@ -1228,20 +1414,21 @@ figure.fig.scroll svg { min-width: 560px; }
   .figview .fv-stage { place-items: safe center; }
 }
 
-@media screen and (max-width: 1199.98px) {
-  figure.fig .fig-box:has(> svg.large)::before { content: "← faites défiler →"; display: block; position: sticky; left: 0; text-align: center; font-size: var(--fs-xs); color: var(--ink-3); margin-bottom: 6px; }
-  figure.fig.scroll .fig-box:has(> svg.large)::after { content: none; }
+/* petit téléphone : le cadre se serre pour que le dessin étroit (280 de large) ne soit pas réduit */
+@media screen and (max-width: 440px) {
+  figure.fig .fig-box { padding: 10px 7px; }
+  figure.fig .fig-box:has(> .fg-w) { padding: 10px 0; }
 }
 /* écran large : la figure déborde de la colonne de texte pour se lire sans défiler */
 @media screen and (min-width: 1200px) {
-  .page > section:not(.age) > figure.fig:has(svg.large) { width: min(890px, calc(100vw - var(--rail-w) - 48px)); max-width: none; margin-left: 50%; transform: translateX(-50%); }
+  .page > section:not(.age) > figure.fig:has(svg.large, .fh-large) { width: min(890px, calc(100vw - var(--rail-w) - 48px)); max-width: none; margin-left: 50%; transform: translateX(-50%); }
 }
 @media screen and (min-width: 1024px) {
   .pagenav .links { gap: 6px; }
   .pagenav .links a { padding: 8px 12px; }
 }
 @media screen and (min-width: 1440px) {
-  .page.has-margin > section:not(.age) > figure.fig:has(svg.large) { width: min(890px, calc(100% + var(--aside-w) + 2.75rem)); margin-left: 0; transform: none; }
+  .page.has-margin > section:not(.age) > figure.fig:has(svg.large, .fh-large) { width: min(890px, calc(100% + var(--aside-w) + 2.75rem)); margin-left: 0; transform: none; }
 }
 
 /* au téléphone, « Haut » est dans la barre du bas : le bouton flottant couvrirait le texte */
@@ -1318,9 +1505,13 @@ figure.fig.scroll svg { min-width: 560px; }
   h2 { margin-top: 0.7cm; }
   figure.fig { page-break-inside: avoid; }
   figure.fig .fig-box { border: 1px solid #999; background: #fff; overflow: visible; }
-  figure.fig svg { color: #111; }
-  figure.fig.scroll svg { min-width: 0; }
-  figure.fig.scroll .fig-box::after { content: none; }
+  figure.fig .fig-box > svg, figure.fig .fg { color: #111; }
+  /* sur papier, le dessin large : la version téléphone allonge la page */
+  figure.fig .fg-w > .fg-l { display: block; max-width: 100%; }
+  figure.fig .fg-w > .fg-e { display: none; }
+  figure.fig .fh { font-size: 10pt; color: #111; }
+  figure.fig .fh .fh-t, figure.fig .fh table.fh-grid, figure.fig .fh .fh-grid th, figure.fig .fh .fh-grid td { font-size: 10pt; }
+  figure.fig .fh-card, figure.fig .fh-grid tr { break-inside: avoid; }
   .tw { border: 1px solid #999; overflow: visible; }
   table { min-width: 0; font-size: 9.5pt; }
   th { background: #eee !important; color: #111 !important; }
