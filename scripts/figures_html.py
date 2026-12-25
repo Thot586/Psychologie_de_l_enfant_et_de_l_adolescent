@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import math
 import pathlib
 
@@ -395,6 +396,17 @@ def liste_datee(s):
             and any(z['from'] <= ax['start'] and z['to'] >= ax['end'] for z in s.get('zones') or []))
 
 
+def en_annees(ax):
+    return ax['start'] >= 1000
+
+
+def datee(texte, at):
+    """L'année du fait devant son intitulé, sauf s'il donne déjà sa date ou sa période."""
+    if texte.startswith(str(at)) or re.search(r'\((?:années )?\d{4}(?:-\d{4})?\)', texte):
+        return texte
+    return f'{at} · {texte}'
+
+
 def t_large(name, s, ident):
     if liste_datee(s):
         return t_etroit(name, s, ident, 640, 'l')
@@ -416,7 +428,7 @@ def t_large(name, s, ident):
         n = d.bloc(x0 + 4, yy + 16, ln['title'], 600, 't-b')
         yy += n * LH + 8
         ev = sorted(ln.get('events', []), key=lambda e: e['at'])
-        poses = placer(d, [(xo(e['at']), e['label']) for e in ev], False, 176)
+        poses = placer(d, [(xo(e['at']), datee(e['label'], e['at']) if en_annees(ax) else e['label']) for e in ev], False, 176)
         hmax = max(r[3] for _, _, _, r in poses)
         base = yy + hmax + 12
         d.ligne(x0, base, x1, base)
@@ -454,7 +466,7 @@ def t_large(name, s, ident):
     yy += 30 + haut_rang * LH
     ms = sorted(s.get('milestones') or [], key=lambda m: m['at'])
     if ms:
-        poses = placer(d, [(xo(m['at']), m['label']) for m in ms], True, 190)
+        poses = placer(d, [(xo(m['at']), datee(m['label'], m['at']) if en_annees(ax) else m['label']) for m in ms], True, 190)
         axe = yy + 4
         d.ligne(x0, axe, x1, axe, 'line-soft')
         for (x, lignes, ancre, r), m in zip(poses, ms):
@@ -468,7 +480,7 @@ def t_large(name, s, ident):
 
 
 def t_etroit(name, s, ident, w=280, suf='e'):
-    """La frise à la verticale : un fil, les repères de l'axe ou les tranches d'âge, puis les faits dans l'ordre."""
+    """La frise à la verticale : les faits dans l'ordre, avec leur année, leur âge ou leur tranche d'âge."""
     d = Dessin(ident, w)
     ax = s['axis']
     zones = s.get('zones') or []
@@ -483,28 +495,30 @@ def t_etroit(name, s, ident, w=280, suf='e'):
         y += n * LH + 24
 
     def repere(at):
-        """La tranche qui contient la date, sinon le repère de l'axe ou l'intervalle entre deux repères."""
+        """La tranche d'âge qui contient le fait, sinon son âge ; entre deux repères de l'axe si l'âge n'est pas entier."""
         for i, z in enumerate(zones):
             if z['from'] <= at < z['to'] or (i == len(zones) - 1 and at == z['to']):
                 return ('z', i, z['label'])
-        if at in ax['ticks']:
-            return ('t', at, fmt_t(at))
-        avant = [t for t in ax['ticks'] if t < at]
-        apres = [t for t in ax['ticks'] if t > at]
-        if not avant:
-            return ('t', ('avant', apres[0]), f'avant {fmt_t(apres[0])}')
-        if not apres:
-            return ('t', ('apres', avant[-1]), f'après {fmt_t(avant[-1])}')
-        return ('t', (avant[-1], apres[0]), f'entre {avant[-1]} et {fmt_t(apres[0])}')
+        if at == int(at):
+            n = int(at)
+            age = f'{n} an' if n == 1 else f'{n} ans'
+            return ('t', n, f'vers {age}' if 'ans' in ax.get('format', '') else age)
+        avant = max(t for t in ax['ticks'] if t < at)
+        apres = min(t for t in ax['ticks'] if t > at)
+        return ('t', (avant, apres), f'entre {avant} et {fmt_t(apres)}')
 
     def fil(events, y):
         dernier, haut = None, None
         for at, texte, classe, titre in events:
-            r = repere(at)
-            # un intitulé qui commence par sa date se passe de repère
-            if r[0] == 't' and (titre or texte).startswith(str(at)):
-                dernier = None
-            elif r != dernier:
+            if en_annees(ax):          # en années, chaque fait porte la sienne : pas de repère
+                r = None
+                if titre:
+                    titre = datee(titre, at)
+                else:
+                    texte = datee(texte, at)
+            else:
+                r = repere(at)
+            if r != dernier:
                 if r[0] == 'z':
                     k = min(r[1] + 1, 4)
                     d.rect(1, y, w - 2, 26, f'fa{k}s', 6)
