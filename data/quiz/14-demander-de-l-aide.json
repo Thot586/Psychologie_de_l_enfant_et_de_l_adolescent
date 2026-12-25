@@ -36,7 +36,7 @@
     "Non : c'est bien du harcèlement et il faut agir, mais il se traite dans la durée avec l'école, pas dans l'heure.",
     "Non : la situation est sérieuse et se signale, mais elle n'entre pas dans les trois urgences qui font suspendre tout le reste."
    ],
-   "x": "Trois situations font exception au travail dans la durée : un danger physique immédiat, une violence sexuelle, des idées suicidaires. Devant des propos suicidaires, la conduite recommandée aux intervenants non spécialistes est de ne pas laisser la personne seule, de mettre les moyens hors de portée et d'accompagner vers un soignant <a class=\"cite\" data-ref=\"mhgap2023\"></a>. Les autres options décrivent des faits réels à traiter, mais qui n'imposent pas de tout interrompre. Voir <a href=\"#urgences-h\">Trois situations où l'on n'attend pas</a>.",
+   "x": "Trois situations font exception au travail dans la durée : un danger physique immédiat, une violence sexuelle, des idées suicidaires. Devant des propos suicidaires, la conduite recommandée aux intervenants non spécialistes est de ne pas laisser la personne seule, de mettre les moyens hors de portée et d'accompagner vers un soignant sans attendre, le jour même <a class=\"cite\" data-ref=\"mhgap2023\"></a>. En cas de projet, de moment prévu, de blessure, d'ingestion ou de simple doute : urgences ou hôpital tout de suite. Les autres options décrivent des faits réels à traiter, mais qui n'imposent pas de tout interrompre. Voir <a href=\"#urgences-h\">Trois situations où l'on n'attend pas</a>.",
    "kind": "comprendre",
    "section": "urgences-h"
   },
@@ -45,17 +45,17 @@
    "o": [
     "Vous appelez le 147, ligne nationale de crise suicidaire, qui prendra le relais jusqu'au retour de sa mère.",
     "Vous lui faites promettre de ne rien faire cette nuit et vous repassez le voir demain matin.",
-    "Vous restez avec lui, vous éloignez médicaments et produits dangereux, et vous l'accompagnez vers un service d'urgence.",
+    "Vous restez avec lui, vous éloignez médicaments et produits dangereux, et vous l'accompagnez vers un soignant, le jour même.",
     "Vous évitez de prononcer le mot suicide pour ne pas lui donner l'idée et vous parlez d'autre chose."
    ],
    "a": 2,
    "why": [
     "Non : le 147 signale les violences et oriente, ce n'est pas une ligne de crise suicidaire et il ne prend le relais auprès de personne.",
     "Non : une promesse arrachée ne protège personne et remplace la présence d'un adulte par un engagement que l'enfant ne peut pas tenir.",
-    "Oui : présence continue, mise à distance des moyens, accompagnement jusqu'au service, dans cet ordre et sans le laisser seul.",
+    "Oui : présence continue, mise à distance des moyens, accompagnement vers un soignant sans attendre, le jour même. En cas de projet, de moment prévu, de blessure, d'ingestion ou de simple doute : urgences ou hôpital tout de suite.",
     "Non : poser la question directement n'induit pas l'idée, elle ouvre la porte ; éviter le mot laisse l'adolescent avec son silence."
    ],
-   "x": "Il n'existe pas à Madagascar de ligne d'écoute nationale consacrée à la crise suicidaire, et le profil pays de l'Atlas de la santé mentale relève l'absence de plan national de prévention du suicide <a class=\"cite\" data-ref=\"oms2022atlasmdg\"></a>. Le recours passe donc par des personnes réelles : un adulte qui reste, puis un service de soins. La mise à distance des moyens fait partie des mesures recommandées aux intervenants non spécialistes <a class=\"cite\" data-ref=\"mhgap2023\"></a>. Voir <a href=\"#crise-h\">Quand un enfant parle de mourir</a>.",
+   "x": "Il n'existe pas à Madagascar de ligne d'écoute nationale consacrée à la crise suicidaire, et le profil pays de l'Atlas de la santé mentale relève l'absence de plan national de prévention du suicide <a class=\"cite\" data-ref=\"oms2022atlasmdg\"></a>. Le recours passe donc par des personnes réelles : un adulte qui reste, puis un soignant, sans attendre, le jour même. En cas de projet, de moment prévu, de blessure, d'ingestion ou de simple doute : urgences ou hôpital tout de suite. La mise à distance des moyens fait partie des mesures recommandées aux intervenants non spécialistes <a class=\"cite\" data-ref=\"mhgap2023\"></a>. En urgence médicale à Madagascar, appelez le 124. Il sert surtout les grandes villes. Sinon, allez à l'hôpital le plus proche. Voir <a href=\"#crise-h\">Quand un enfant parle de mourir</a>.",
    "kind": "appliquer",
    "section": "crise-h"
   },
@@ -74,7 +74,7 @@
     "Non : confronter l'enfant à la personne qu'il accuse, même indirectement, l'expose et ne relève pas des adultes de proximité.",
     "Non : attendre des preuves laisse l'enfant sans soins ni protection, alors que c'est l'examen médical qui les recueille."
    ],
-   "x": "Un Centre Vonjy est un guichet unique : soins médicaux, accompagnement psychosocial et démarche judiciaire réunis au même endroit et gratuitement pour un enfant victime de violences sexuelles, ce qui évite à la famille de multiplier les déplacements et à l'enfant de répéter son récit <a class=\"cite\" data-ref=\"onu2020vonjy,tribune2020vonjy\"></a>. Six centres étaient opérationnels fin 2020 et le nombre a pu changer : vérifiez le plus proche avant d'orienter une famille <a class=\"cite\" data-ref=\"onu2020vonjy\"></a>. Voir <a href=\"#urgences-h\">Trois situations où l'on n'attend pas</a>.",
+   "x": "Un Centre Vonjy est un guichet unique : soins médicaux, accompagnement psychosocial et démarche judiciaire réunis au même endroit et gratuitement pour un enfant victime de violences sexuelles, ce qui évite à la famille de multiplier les déplacements et à l'enfant de répéter son récit <a class=\"cite\" data-ref=\"onu2020vonjy,tribune2020vonjy\"></a>. Allez-y le jour même : un traitement préventif contre le VIH doit commencer dans les 72 heures, et une contraception d'urgence peut agir jusqu'à 5 jours après. S'il n'y a pas de Centre Vonjy à portée, allez à l'hôpital le plus proche. Six centres étaient opérationnels fin 2020 et le nombre a pu changer : vérifiez le plus proche avant d'orienter une famille <a class=\"cite\" data-ref=\"onu2020vonjy\"></a>. Voir <a href=\"#urgences-h\">Trois situations où l'on n'attend pas</a>.",
    "kind": "appliquer",
    "section": "urgences-h"
   },
@@ -84,16 +84,16 @@
     "Sur une infraction de harcèlement scolaire prévue par le code pénal malagasy, qui rend la plainte automatique.",
     "Sur rien de précis : la punition physique est licite partout à Madagascar, y compris dans la salle de classe.",
     "Sur une interdiction générale des punitions physiques, à l'école comme au domicile, posée par la loi de 2007 mais peu appliquée.",
-    "Sur l'interdiction des punitions physiques à l'école, fondée sur un arrêté de 1996 rappelé en 2017, application très inégale."
+    "Sur un arrêté de 1996 contre les punitions physiques à l'école, rappelé en 2017, application très inégale."
    ],
    "a": 3,
    "why": [
     "Non : il n'existe pas d'infraction spécifique de harcèlement scolaire en droit malagasy, ce sont les qualifications ordinaires qui servent.",
-    "Non : à l'école la punition physique est interdite par un texte précis, même si c'est un arrêté et non une loi.",
+    "Non : à l'école la punition physique est visée par un texte précis, même si c'est un arrêté et non une loi.",
     "Non : l'interdiction ne vaut qu'à l'école, le domicile n'est pas couvert, et ce n'est pas la loi de 2007 qui la pose.",
     "Oui : un texte précis à citer, et une réserve à dire dans le même souffle pour ne jamais promettre qu'une plainte aboutira."
    ],
-   "x": "Les punitions physiques sont interdites à l'école par l'arrêté ministériel n° 5246-96 MEN, rappelé par la note n° 234/MEN/SG du 4 avril 2017, alors qu'elles restent licites au domicile <a class=\"cite\" data-ref=\"endcorporalpunishment2019mg\"></a>. La loi n° 2007-023 protège l'enfant, mais le Comité des droits de l'enfant en déplore une application insuffisante : citez ces textes comme un appui, jamais comme une garantie <a class=\"cite\" data-ref=\"loi2007023,crc2022\"></a>. Voir <a href=\"#droit-h\">Ce que dit le droit malagasy</a>.",
+   "x": "L'arrêté ministériel n° 5246-96 MEN est cité comme interdisant les punitions physiques à l'école, avec un rappel par la note n° 234/MEN/SG du 4 avril 2017 ; le caractère explicite de cette interdiction n'est pas confirmé. Elles restent licites au domicile <a class=\"cite\" data-ref=\"endcorporalpunishment2019mg\"></a>. La loi n° 2007-023 protège l'enfant, mais le Comité des droits de l'enfant en déplore une application insuffisante : citez ces textes comme un appui, jamais comme une garantie <a class=\"cite\" data-ref=\"loi2007023,crc2022\"></a>. Voir <a href=\"#droit-h\">Ce que dit le droit malagasy</a>.",
    "kind": "appliquer",
    "section": "droit-h"
   },
@@ -129,9 +129,9 @@
     "Oui : l'écart entre le volume d'appels et les cas confirmés montre qu'un appel ne règle pas la situation à lui seul.",
     "Non : la ligne accueille adultes et enfants, et l'origine des appels n'explique pas l'écart entre appels et cas confirmés.",
     "Non : la ligne est joignable depuis les trois opérateurs ; c'est sa portée locale, pas l'accès téléphonique, qui varie.",
-    "Non : la sous-déclaration reste la règle, et un nombre d'appels ne mesure pas les situations qui ne sont jamais signalées."
+    "Non : un nombre d'appels ne mesure pas les situations qui ne sont jamais signalées."
    ],
-   "x": "En 2025, la ligne a reçu 405 471 appels pour 680 cas de violence confirmés et référés vers des structures compétentes <a class=\"cite\" data-ref=\"moov2026ligne147,2424mg2026\"></a>. La sous-déclaration reste la règle : dans la région Atsimo-Andrefana, le Réseau de Protection de l'Enfant a recensé 375 mineurs victimes en 2019 alors que la police n'enregistrait que 31 plaintes <a class=\"cite\" data-ref=\"tribune2020vonjy\"></a>. L'erreur tentante est de lire un grand nombre d'appels comme une preuve de prise en charge. Voir <a href=\"#dispositifs-h\">Les dispositifs malagasy</a>.",
+   "x": "En 2025, la ligne a reçu 405 471 appels pour 680 cas de violence confirmés et référés vers des structures compétentes <a class=\"cite\" data-ref=\"moov2026ligne147,2424mg2026\"></a>. Un écart se voit aussi ailleurs : dans la région Atsimo-Andrefana, le Réseau de Protection de l'Enfant a recensé 375 mineurs victimes en 2019 alors que la police n'enregistrait que 31 plaintes <a class=\"cite\" data-ref=\"tribune2020vonjy\"></a>. L'erreur tentante est de lire un grand nombre d'appels comme une preuve de prise en charge. Voir <a href=\"#dispositifs-h\">Les dispositifs malagasy</a>.",
    "kind": "trancher",
    "section": "dispositifs-h"
   },

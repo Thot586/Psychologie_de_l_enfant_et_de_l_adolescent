@@ -232,6 +232,19 @@ def r_columns(name, s):
     return svg(name, y + 10, ''.join(parts2))
 
 
+def trait_coupe(x, haut, bas, boites):
+    """Trait de rappel vertical, interrompu là où il traverserait une étiquette."""
+    out, y = [], haut
+    for x_a, x_b, y_a, y_b in sorted(boites, key=lambda b: b[2]):
+        if x_a - 3 <= x <= x_b + 3 and y_b > y and y_a < bas:
+            if y_a > y + 1:
+                out.append(f'<line class="line-soft" x1="{x:.1f}" y1="{y:.1f}" x2="{x:.1f}" y2="{y_a:.1f}"/>')
+            y = y_b
+    if bas > y + 1:
+        out.append(f'<line class="line-soft" x1="{x:.1f}" y1="{y:.1f}" x2="{x:.1f}" y2="{bas:.1f}"/>')
+    return ''.join(out)
+
+
 def r_timeline(name, s):
     ax = s['axis']
     start, end = ax['start'], ax['end']
@@ -278,10 +291,16 @@ def r_timeline(name, s):
         if top > lane_top:
             parts.append(f'<line class="line-soft" x1="{x0}" y1="{top - 3}" x2="{x1}" y2="{top - 3}"/>')
         parts.append(f'<text class="t-b" x="{x0 + 8}" y="{top + 16}">{esc(ln["title"])}</text>')
+        boites = []
+        for e, ex, anchor, row in placed:
+            larg = len(e['label']) * 6.4
+            xa = ex + 6 if anchor == 'start' else ex - 6 - larg
+            ey = top + 30 + row * 13
+            boites.append((xa, xa + larg, ey - 10, ey + 4))
         for e, ex, anchor, row in placed:
             ey = top + 30 + row * 13
             parts.append(f'<circle class="dot-ink" cx="{ex:.1f}" cy="{top + lane_h - 12}" r="4"/>')
-            parts.append(f'<line class="line-soft" x1="{ex:.1f}" y1="{ey + 3}" x2="{ex:.1f}" y2="{top + lane_h - 16}"/>')
+            parts.append(trait_coupe(ex, ey + 4, top + lane_h - 16, boites))
             parts.append(f'<text class="t-sm" x="{ex + (6 if anchor == "start" else -6):.1f}" y="{ey:.1f}" text-anchor="{anchor}">{esc(e["label"])}</text>')
     y = ly + 4
     parts.append(f'<line class="line" x1="{x0}" y1="{y}" x2="{x1}" y2="{y}"/>')
@@ -315,6 +334,12 @@ def r_timeline(name, s):
         for r in sorted(heights):
             offset[r] = acc
             acc += heights[r] * 13 + 6
+        boites = []
+        for m, mx, lines, row in placed:
+            ty = y + 20 + offset[row]
+            larg = max(len(l) for l in lines) * 6.4
+            xa = mx if mx - larg / 2 < x0 else mx - larg if mx + larg / 2 > x1 else mx - larg / 2
+            boites.append((xa, xa + larg, ty - 10, ty + 13 * (len(lines) - 1) + 4))
         for m, mx, lines, row in placed:
             ty = y + 20 + offset[row]
             half = max(len(l) for l in lines) * 3.2
@@ -328,7 +353,7 @@ def r_timeline(name, s):
                 tx, anchor = mx, 'middle'
             parts.append(f'<circle class="{FILL.get(m.get("tone"), "f2")}" cx="{mx:.1f}" cy="{y + 4}" r="5"/>')
             if offset[row]:
-                parts.append(f'<line class="line-soft" x1="{mx:.1f}" y1="{y + 10}" x2="{mx:.1f}" y2="{ty - 9:.1f}"/>')
+                parts.append(trait_coupe(mx, y + 10, ty - 10, boites))
             parts.append(text_block(tx, ty, m['label'], 22, 't-sm', anchor, 13)[0])
         y += 20 + acc
     return svg(name, y + 10, ''.join(parts), 'scroll' if s.get('scroll') else '')
@@ -337,32 +362,31 @@ def r_timeline(name, s):
 def r_venn(name, s, n):
     sets = s['sets']
     parts = []
-    if n == 2:
-        cx = [236, 404]
-        cy = [190, 190]
-        r = 132
-    else:
-        cx = [320 - 95, 320 + 95, 320]
-        cy = [170, 170, 320]
-        r = 125
+    r = 132 if n == 2 else 142
+    cx = [236, 404] if n == 2 else [245, 395, 320]
+    # les intitulés des disques du haut sont posés au-dessus d'eux : aucun contour ne les traverse
+    titres = [wrap(x['label'], 20) for x in sets]
+    notes = [wrap(x['note'], 22) if x.get('note') else [] for x in sets]
+    haut = [16 * len(titres[i]) + 13 * (len(notes[i]) - 1) if notes[i] else 15 * (len(titres[i]) - 1) for i in range(n)]
+    bas_titres = 22 + max(haut[0], haut[1])
+    cy0 = bas_titres + 12 + r
+    cy = [cy0, cy0] + ([cy0 + 130] if n == 3 else [])
     for i in range(n):
         # le contour reprend la couleur du remplissage : un disque = une couleur, sinon on croit à un quatrième ensemble
         f = FILL.get(sets[i].get('tone'), f'f{i + 1}')
         parts.append(f'<circle class="{f} area" cx="{cx[i]}" cy="{cy[i]}" r="{r}"/><circle class="s{f[1:]}" fill="none" stroke-width="1.5" cx="{cx[i]}" cy="{cy[i]}" r="{r}"/>')
-    lab_pos = [(cx[0] - r + 20, cy[0] - r + 26), (cx[1] + r - 20, cy[1] - r + 26)] + ([(cx[2], cy[2] + r - 16)] if n == 3 else [])
-    anchors = ['start', 'end', 'middle']
+    lab_pos = [(cx[0] - 28, bas_titres - haut[0]), (cx[1] + 28, bas_titres - haut[1])] + ([(cx[2], cy[2] + r + 20)] if n == 3 else [])
     for i in range(n):
-        tb, _ = text_block(lab_pos[i][0], lab_pos[i][1], sets[i]['label'], 20, 't-b', anchors[i], 15)
+        tb, _ = text_block(lab_pos[i][0], lab_pos[i][1], sets[i]['label'], 20, 't-b', 'middle', 15)
         parts.append(tb)
-        if sets[i].get('note'):
-            nx = lab_pos[i][0]
-            ny = lab_pos[i][1] + 16 * len(wrap(sets[i]['label'], 20))
-            tb, _ = text_block(nx, ny, sets[i]['note'], 22, 't-sm', anchors[i], 13)
+        if notes[i]:
+            tb, _ = text_block(lab_pos[i][0], lab_pos[i][1] + 16 * len(titres[i]), sets[i]['note'], 22, 't-sm', 'middle', 13)
             parts.append(tb)
     if s.get('center'):
+        largeur = 12 if n == 2 else 16
         ccx = sum(cx) / n
-        ccy = sum(cy) / n + (10 if n == 3 else 0)
-        tb, _ = text_block(ccx, ccy - 4, s['center'], 12 if n == 2 else 16, 't-b', 'middle', 15)
+        ccy = cy0 - 4 if n == 2 else cy0 + 38 - 15 * (len(wrap(s['center'], largeur)) - 1) / 2
+        tb, _ = text_block(ccx, ccy, s['center'], largeur, 't-b', 'middle', 15)
         parts.append(tb)
     y_extra = cy[0] + r + 26 if n == 2 else 0
     for p in s.get('pairs', []):
@@ -372,9 +396,10 @@ def r_venn(name, s, n):
         else:
             tb, _ = text_block(p['x'], p['y'], p['label'], 18, 't-sm', 'middle', 13)
         parts.append(tb)
-    h = (max(380, int(y_extra) + 10)) if n == 2 else 470
-    if s.get('note'):
-        h = ((int(y_extra) + 10) if n == 2 else h - 22)
+    if n == 2:
+        h = int(y_extra) + 10 if s.get('note') else max(380, int(y_extra) + 10)
+    else:
+        h = int(cy[2] + r + 20 + haut[2] + 14)
     return svg(name, h, ''.join(parts))
 
 
@@ -509,12 +534,19 @@ def r_curves(name, s):
     parts.append(f'<text class="t-sm" x="{(x0 + x1) / 2:.1f}" y="{y0 + 34}" text-anchor="middle">{esc(ax.get("label", ""))}</text>')
     if s.get('y_label'):
         parts.append(f'<text class="t-sm" x="{x0 + 6}" y="{y1 - 8}" text-anchor="start">{esc(s["y_label"])}</text>')
+    fins = []
     for i, se in enumerate(s['series']):
         pts = [(x_of(px), y_of(py)) for px, py in se['points']]
         parts.append(f'<path class="curve s{i + 1}" d="{smooth_path(pts)}"/>')
         lx, ly = pts[-1]
-        tb, _ = text_block(lx + 8, ly + 4, se['label'], 16, 't-sm', 'start', 13)
+        fins.append((ly + 4, lx, se['label'], i + 1))
+    bas = 0
+    for ly, lx, label, rang in sorted(fins):      # les étiquettes de fin de courbe ne se recouvrent pas
+        fin, ly = ly - 4, max(ly, bas)
+        parts.append(f'<path class="curve s{rang}" d="M {lx:.1f} {fin:.1f} L {lx + 10:.1f} {ly - 4:.1f} L {lx + 17:.1f} {ly - 4:.1f}"/>')
+        tb, n = text_block(lx + 21, ly, label, 16, 't-sm', 'start', 13)
         parts.append(tb)
+        bas = ly + n * 13 + 4
     h = y0 + 46
     return svg(name, h + 6, ''.join(parts))
 
@@ -628,7 +660,7 @@ def r_iceberg(name, s):
     # partie émergée : trapèze
     parts.append(f'<polygon class="box" points="205,{wl} 435,{wl} 395,{wl - top_h} 245,{wl - top_h}"/>')
     # partie immergée : trapèze large
-    parts.append(f'<polygon class="box-p" points="96,{wl} 544,{wl} 474,{wl + bot_h} 166,{wl + bot_h}"/>')
+    parts.append(f'<polygon class="box-p" points="196,{wl} 444,{wl} 520,{wl + bot_h} 120,{wl + bot_h}"/>')
     parts.append(f'<line class="ref" x1="20" y1="{wl}" x2="620" y2="{wl}"/>')
     parts.append(f'<text class="t-sm" x="24" y="{wl - 8}">{esc(s.get("above_label", "ce que je vois"))}</text>')
     parts.append(f'<text class="t-sm" x="24" y="{wl + 18}">{esc(s.get("below_label", "ce qui se passe dessous"))}</text>')

@@ -1,5 +1,5 @@
 {
- "title": "Vérifier ce qu'on saura dire, et ce qu'on saura faire ce soir",
+ "title": "Vérifier ce qu'on saura dire, et ce qu'on saura faire",
  "intro": "Sept situations : une enseignante qui doute du silence d'un élève, une réunion de parents où il faut expliquer un chiffre, un directeur prêt à sanctionner une absence, un comité qui demande quoi faire d'un enfant auteur, un collègue qui lance « ce n'est pas prouvé », une présentation à de nouveaux bénévoles, et une soirée où une adolescente confie des idées noires. Répondez avant de lire la correction : chercher la réponse ancre mieux que relire la page.",
  "questions": [
   {
@@ -24,7 +24,7 @@
   {
    "q": "Vous préparez une réunion de parents et vous devez expliquer la phrase « les enfants harcelés ont environ deux fois plus d'idées suicidaires ». Quelle formulation est à la fois juste et utile ?",
    "o": [
-    "Le risque de départ est bas ; multiplié par environ deux il reste bas, mais cela fait des enfants réels, donc un adulte informé pose la question",
+    "La plupart des enfants harcelés ne feront pas de tentative, mais le risque est environ doublé : un adulte informé pose la question",
     "Un enfant harcelé sur deux aura des idées suicidaires au cours de l'année : c'est pourquoi il faut réagir sans attendre",
     "Environ deux enfants harcelés sur cent y pensent, et les autres n'ont aucun risque particulier tant que le harcèlement dure",
     "Ce chiffre vient d'enquêtes où tout est mesuré en même temps, et il tombe dès qu'on suit les enfants dans le temps"
@@ -36,7 +36,7 @@
     "Non : ce chiffre ne correspond à aucune donnée, et déclarer les autres enfants sans risque rassure à tort ceux qui devraient agir aujourd'hui.",
     "Non : le résultat tient précisément quand on ne garde que les études qui ont mesuré le harcèlement avant les idées suicidaires."
    ],
-   "x": "Les enfants harcelés déclarent environ deux fois plus souvent des idées suicidaires et environ deux fois et demie plus souvent une tentative <a class=\"cite\" data-ref=\"vangeel2014\"></a>, et ce résultat se maintient dans les études où le harcèlement a été mesuré avant les idées suicidaires <a class=\"cite\" data-ref=\"vangeel2022\"></a>. Un rapport de cotes multiplie un risque de départ, il ne le remplace pas : la très grande majorité des enfants harcelés ne feront jamais de tentative. C'est cette double phrase (risque doublé, issue très majoritairement favorable) qui évite à la fois de dramatiser et de minimiser (voir <a href=\"#idees-noires-h\">Idées noires et gestes contre soi</a>).",
+   "x": "Les enfants harcelés déclarent environ deux fois plus souvent des idées suicidaires et environ deux fois et demie plus souvent une tentative <a class=\"cite\" data-ref=\"vangeel2014\"></a>, et ce résultat se maintient dans les études où le harcèlement a été mesuré avant les idées suicidaires <a class=\"cite\" data-ref=\"vangeel2022\"></a>. Un rapport de cotes multiplie un risque de départ, il ne le remplace pas : la plupart des enfants harcelés ne feront pas de tentative. C'est cette double phrase (risque doublé, issue très majoritairement favorable) qui évite à la fois de dramatiser et de minimiser (voir <a href=\"#idees-noires-h\">Idées noires et gestes contre soi</a>).",
    "kind": "comprendre",
    "section": "idees-noires-h"
   },
@@ -88,12 +88,12 @@
    ],
    "a": 2,
    "why": [
-    "Non : les études d'observation montrent une association forte, et c'est pour cela que les chercheurs écrivent « augmente le risque de » et non « provoque ».",
-    "Non : cela revient à traiter la souffrance en laissant intacte la situation qui l'entretient, alors que la durée est ce qui pèse le plus lourd.",
+    "Non : comparer les deux groupes montre un lien, et une comparaison seule ne suffit pas à prouver une cause.",
+    "Non : cela revient à traiter la souffrance en laissant intacte la situation qui l'entretient, alors que la durée compte beaucoup.",
     "Oui : on reconnaît ce qui est vrai dans l'objection, on lui oppose l'argument le plus solide disponible, et la conduite à tenir ne change pas pour autant.",
     "Non : un suivi dans le temps, même long, ne suffit pas à démontrer une cause, et les auteurs de ces synthèses le disent eux-mêmes."
    ],
-   "x": "Un enfant déjà triste, anxieux ou isolé est plus souvent pris pour cible : dans les études africaines, solitude, anxiété et gestes suicidaires sont fortement liés au fait d'être harcelé sans qu'on puisse dire ce qui est venu en premier <a class=\"cite\" data-ref=\"aboagye2021a,rtbey2025\"></a>. Pour contourner ce piège, on compare des jumeaux identiques élevés ensemble dont un seul a été harcelé : les écarts observés sont compatibles avec une contribution causale, et ils s'atténuent avec le temps <a class=\"cite\" data-ref=\"singham2017\"></a>. Ce qui pèse le plus n'est pas d'avoir été harcelé une fois, mais de l'être longtemps <a class=\"cite\" data-ref=\"bowes2013\"></a> : dans les trois cas, faire cesser le harcèlement reste utile (voir <a href=\"#causalite-h\">Corrélation n'est pas causalité</a>).",
+   "x": "Un enfant déjà triste, anxieux ou isolé est plus souvent pris pour cible : dans les études africaines, solitude, anxiété et gestes suicidaires sont liés au fait d'être harcelé sans qu'on puisse dire ce qui est venu en premier <a class=\"cite\" data-ref=\"aboagye2021a,rtbey2025\"></a>. Pour contourner ce piège, on compare des jumeaux identiques élevés ensemble dont un seul a été harcelé : les écarts observés sont compatibles avec une contribution causale, et ils s'atténuent avec le temps <a class=\"cite\" data-ref=\"singham2017\"></a>. Les enfants harcelés longtemps vont plus mal <a class=\"cite\" data-ref=\"bowes2013\"></a> : dans les trois cas, faire cesser le harcèlement reste utile (voir <a href=\"#causalite-h\">Corrélation n'est pas causalité</a>).",
    "kind": "trancher",
    "section": "causalite-h"
   },
@@ -131,7 +131,7 @@
     "Non : faire revivre les faits en détail dans l'heure qui suit la confidence n'aide pas et peut nuire ; ce n'est pas le moment du récit.",
     "Oui : rester, écouter et accompagner sont les trois gestes qui ne demandent ni diplôme ni matériel, et ils viennent avant tout le reste."
    ],
-   "x": "Être présent, écouter sans forcer le récit et mettre en lien avec de l'aide concrète est le cœur des premiers secours psychologiques <a class=\"cite\" data-ref=\"oms2011psp\"></a> ; mettre calmement hors de portée ce qui pourrait servir à se faire du mal fait partie des mesures de prévention les mieux établies <a class=\"cite\" data-ref=\"mhgap2023\"></a>. Le 147 est une ligne de signalement des violences faites aux enfants et d'orientation, joignable gratuitement, et non une ligne de crise suicidaire <a class=\"cite\" data-ref=\"moov2026ligne147\"></a>. On n'envoie pas l'adolescente y aller seule : on l'accompagne, le soir même si l'inquiétude est forte (voir <a href=\"#ce-soir-h\">Ce soir, si un enfant parle d'idées noires</a>).",
+   "x": "Être présent, écouter sans forcer le récit et mettre en lien avec de l'aide concrète est le cœur des premiers secours psychologiques <a class=\"cite\" data-ref=\"oms2011psp\"></a> ; mettre calmement hors de portée ce qui pourrait servir à se faire du mal fait partie des mesures de prévention les mieux établies <a class=\"cite\" data-ref=\"mhgap2023\"></a>. Le 147 est une ligne de signalement des violences faites aux enfants et d'orientation, joignable gratuitement, et non une ligne de crise suicidaire <a class=\"cite\" data-ref=\"moov2026ligne147\"></a>. On n'envoie pas l'adolescente y aller seule : on l'accompagne vers un soignant sans attendre, le jour même. Projet, moment prévu, blessure, ingestion ou simple doute : urgences ou hôpital tout de suite. (Voir <a href=\"#ce-soir-h\">Si un enfant parle de mourir</a>.)",
    "kind": "trancher",
    "section": "ce-soir-h"
   }

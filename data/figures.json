@@ -111,18 +111,14 @@
   "items": [
    {
     "label": "Victimisation · réduction",
-    "value": 15.5,
-    "lo": 15,
-    "hi": 16,
-    "range_label": "15 à 16 % selon les études",
+    "value": 15,
+    "range_label": "environ 15 à 16 %",
     "src": "Gaffney et al., 2021a"
    },
    {
     "label": "Perpétration · réduction",
-    "value": 18.5,
-    "lo": 18,
-    "hi": 19,
-    "range_label": "18 à 19 % selon les études",
+    "value": 18,
+    "range_label": "environ 18 à 19 %",
     "src": "Gaffney et al., 2021a"
    }
   ],
@@ -301,7 +297,7 @@
  "punition-madagascar": {
   "type": "hbar",
   "title": "Punition physique des enfants à Madagascar : ce que vivent les enfants, ce que pensent les adultes",
-  "desc": "Barres horizontales issues de trois enquêtes qui ne portent pas sur la même population. Enfants de 2 à 14 ans punis physiquement dans le mois précédent, régions du Sud, MICS 2012 : 64 % ; dont punition sévère : 20 %. Enfants de 1 à 14 ans soumis à une discipline violente, national, MICS-7 2025, résultats préliminaires : 85 %. Adultes qui estiment le châtiment corporel fréquent à la maison, enquête nationale 2018 auprès de 2 523 répondants : 86 % ; qui le jugent acceptable : 65 %. Le châtiment corporel reste licite au domicile.",
+  "desc": "Barres horizontales issues de trois enquêtes qui ne portent pas sur la même population. Enfants de 2 à 14 ans punis physiquement dans le mois précédent, régions du Sud, MICS 2012 : 64 % ; dont punition sévère : 20 %. Enfants de 1 à 14 ans soumis à une discipline violente, national, MICS-7 2025, résultats préliminaires : 85 %. Adultes qui estiment le châtiment corporel fréquent à la maison, étude de 2018 auprès de 2 523 répondants : 86 % ; qui le jugent acceptable : 65 %. Le châtiment corporel reste licite au domicile.",
   "unit": "%",
   "max": 100,
   "items": [
@@ -334,7 +330,7 @@
  "barres-afrique-suicidalite": {
   "type": "dotplot",
   "title": "Ce que trouvent les études africaines",
-  "desc": "Points placés sur une échelle de rapports de cotes allant de 0 à 3, avec une ligne de référence à 1 qui signifie « aucune différence ». Chez les élèves harcelés, les idées suicidaires sont plus fréquentes : rapport de cotes 1,68 (intervalle de confiance à 95 % : 1,56 à 1,81), sur 16 études, 34 007 participants et 11 pays africains (Bezie et al., 2025). Dans une réanalyse de onze enquêtes scolaires d'Afrique subsaharienne portant sur 25 454 adolescents scolarisés, les jeunes qui déclarent une tentative de suicide ont 1,86 fois plus de risque d'être harcelés, ceux qui consomment du cannabis 1,59 fois plus, ceux qui sont anxieux 1,53 fois plus (Aboagye et al., 2021a). Ce sont des associations mesurées à un instant donné : elles ne disent pas ce qui est venu en premier. Madagascar n'est inclus dans aucune de ces analyses, ni dans la synthèse de 25 études et 41 716 adolescents de 16 pays africains (Rtbey et al., 2025).",
+  "desc": "Points placés sur une échelle de rapports de cotes allant de 0 à 3, avec une ligne de référence à 1 qui signifie « aucune différence ». Chez les élèves harcelés, les idées suicidaires sont plus fréquentes : rapport de cotes 1,68 (intervalle de confiance à 95 % : 1,56 à 1,81), sur 16 études, 34 007 élèves et étudiants de 10 pays africains (Bezie et al., 2025). Dans une réanalyse de onze enquêtes scolaires d'Afrique subsaharienne portant sur 25 454 adolescents scolarisés, le fait d'être harcelé est lié à la tentative de suicide (rapport de cotes 1,86), à la consommation de cannabis (1,59) et à l'anxiété (1,53) (Aboagye et al., 2021a). Ce sont des associations mesurées à un instant donné : elles ne disent pas ce qui est venu en premier. Madagascar n'est inclus dans aucune de ces analyses, ni dans la synthèse de 25 études et 41 716 adolescents de 16 pays africains (Rtbey et al., 2025).",
   "max": 3,
   "items": [
    {
@@ -398,7 +394,7 @@
  "surexposition-handicap": {
   "type": "dotplot",
   "title": "Handicap : la surexposition la mieux documentée",
-  "desc": "Points placés sur une échelle dont la ligne de référence à 1 représente le risque des autres enfants. Les enfants en situation de handicap ont environ deux fois plus de risques de subir des violences, d'après une revue mondiale (Eldred et al., 2025). Au Burkina Faso, une enquête auprès de 2 222 adolescents de 10 à 19 ans dans quatre régions trouve un risque de violences physiques multiplié par 6,5 (Musizvingoza et al., 2022). Deux repères accompagnent ces valeurs : environ 240 millions d'enfants dans le monde, près d'un sur dix, vivent avec un handicap (UNICEF, 2021) ; et la plupart des programmes de prévention en milieu scolaire ne sont ni conçus ni évalués pour ces enfants (Eldred et al., 2025). Madagascar : aucune donnée disponible, aucune barre n'est tracée pour le pays (Comité des droits de l'enfant, 2022).",
+  "desc": "Points placés sur une échelle dont la ligne de référence à 1 représente le risque des autres enfants. Les enfants en situation de handicap ont environ deux fois plus de risques de subir des violences, d'après une revue mondiale (Eldred et al., 2025). Au Burkina Faso, une enquête auprès de 2 222 adolescents de 10 à 19 ans dans quatre régions trouve un rapport de cotes de 6,5 pour les violences physiques à la maison, avec très peu d'enfants concernés (Musizvingoza et al., 2022). Deux repères accompagnent ces valeurs : environ 240 millions d'enfants dans le monde, près d'un sur dix, vivent avec un handicap (UNICEF, 2021) ; et la plupart des programmes de prévention en milieu scolaire ne sont ni conçus ni évalués pour ces enfants (Eldred et al., 2025). Madagascar : aucune donnée disponible, aucune barre n'est tracée pour le pays (Comité des droits de l'enfant, 2022).",
   "max": 8,
   "items": [
    {
@@ -407,7 +403,7 @@
     "src": "Eldred et al., 2025"
    },
    {
-    "label": "Violences physiques · Burkina Faso, 10-19 ans",
+    "label": "Violences à la maison · Burkina Faso, 10-19 ans",
     "value": 6.5,
     "src": "Musizvingoza et al., 2022"
    }
@@ -462,7 +458,7 @@
  "usage-problematique-hbsc": {
   "type": "hbar",
   "title": "Usage problématique en Europe, Asie centrale et Canada",
-  "desc": "Barres horizontales en pourcentage d'élèves de 11, 13 et 15 ans, en trois blocs. Évolution des réseaux sociaux : usage problématique de 7 % en 2018 et de 11 % en 2022. Par sexe en 2022 : 13 % des filles et 9 % des garçons. Jeu vidéo problématique : 12 % de l'ensemble, 16 % des garçons et 7 % des filles ; parmi ceux qui jouent, 22 % jouent quatre heures ou plus les jours de jeu. Enquête menée en Europe, en Asie centrale et au Canada (OMS Europe, 2024 ; Boniel-Nissim et al., 2024). Ces données ne décrivent pas Madagascar : elles viennent de pays où presque tous les jeunes sont connectés.",
+  "desc": "Barres horizontales en pourcentage d'élèves de 11, 13 et 15 ans, en trois blocs. Évolution des réseaux sociaux : usage problématique de 7 % en 2018 et de 11 % en 2022. Par sexe en 2022 : 13 % des filles et 9 % des garçons. Risque d'usage problématique du jeu vidéo : 12 % de l'ensemble, 16 % des garçons et 7 % des filles ; parmi ceux qui jouent, 22 % jouent quatre heures ou plus les jours de jeu. Enquête menée en Europe, en Asie centrale et au Canada (OMS Europe, 2024 ; Boniel-Nissim et al., 2024). Ces données ne décrivent pas Madagascar : elles viennent de pays bien plus connectés.",
   "unit": "%",
   "max": 25,
   "items": [
@@ -487,17 +483,17 @@
     "src": "OMS Europe, 2024"
    },
    {
-    "label": "Jeu vidéo problématique · ensemble",
+    "label": "Jeu vidéo à risque · ensemble",
     "value": 12,
     "src": "OMS Europe, 2024"
    },
    {
-    "label": "Jeu vidéo problématique · garçons",
+    "label": "Jeu vidéo à risque · garçons",
     "value": 16,
     "src": "OMS Europe, 2024"
    },
    {
-    "label": "Jeu vidéo problématique · filles",
+    "label": "Jeu vidéo à risque · filles",
     "value": 7,
     "src": "OMS Europe, 2024"
    },
@@ -684,7 +680,7 @@
  "premier-recours-antananarivo": {
   "type": "hbar",
   "title": "Vers qui les familles se tournent d'abord",
-  "desc": "Barres horizontales des premiers recours thérapeutiques devant un trouble psychique : traitement religieux 40 % ; recours psychiatrique 32,5 % ; recours mixte 7,5 % ; médecine générale 5 % ; tradipraticien seul 2,5 %. Étude rétrospective portant sur 217 patients du service de psychiatrie du centre hospitalier universitaire Joseph Raseta Befelatanana, à Antananarivo, de janvier 2014 à avril 2015 (Bakohariliva et al., 2018). Dans la même série, 75 % des patients pris en charge d'emblée en psychiatrie s'amélioraient en moins de dix jours. Étude d'un seul service, rétrospective : la sévérité du trouble influence à la fois le chemin suivi et la durée du séjour. Il ne s'agit pas d'opposer les recours entre eux : on peut prier et consulter.",
+  "desc": "Barres horizontales des premiers recours thérapeutiques avant une hospitalisation pour psychose : traitement religieux 40 % ; recours psychiatrique 32,5 % ; recours mixte 7,5 % ; médecine générale 5 % ; tradipraticien seul 2,5 %. Étude rétrospective portant sur 217 personnes hospitalisées pour une psychose au service de psychiatrie du centre hospitalier universitaire Joseph Raseta Befelatanana, à Antananarivo, de janvier 2014 à avril 2015 (Bakohariliva et al., 2018). Dans la même série, 75 % des patients pris en charge d'emblée en psychiatrie s'amélioraient en moins de dix jours. Étude d'un seul service, rétrospective : la sévérité du trouble influence à la fois le chemin suivi et la durée du séjour. Il ne s'agit pas d'opposer les recours entre eux : on peut prier et consulter.",
   "unit": "%",
   "max": 50,
   "items": [

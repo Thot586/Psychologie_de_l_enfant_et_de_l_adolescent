@@ -12,12 +12,12 @@
    ],
    "a": 2,
    "why": [
-    "Non : les 15 à 20 % viennent de programmes de plusieurs dizaines d'heures étalées sur l'année, pas d'une matinée ; leur attribuer votre rencontre est le contresens le plus fréquent.",
+    "Non : les 15 à 20 % viennent de programmes menés dans la durée, pas d'une matinée ; leur attribuer votre rencontre est le contresens le plus fréquent.",
     "Non : la recherche est au contraire abondante ; ce qui n'est pas établi, c'est l'effet d'une rencontre unique et sa transposition à Madagascar.",
     "Oui : vous promettez une porte d'entrée et un partenariat durable, c'est-à-dire exactement ce que vous pouvez tenir.",
     "Non : le choc émotionnel est précisément la méthode qui, évaluée rigoureusement, a aggravé les comportements qu'elle prétendait prévenir."
    ],
-   "x": "Les programmes qui obtiennent des résultats représentent plus d'une vingtaine d'heures pour les élèves et autant pour les adultes, étalées sur l'année, pour des effets de l'ordre de 15 à 20 % <a class=\"cite\" data-ref=\"gaffney2021a,ttofi2011\"></a>. Ce qui marche est une approche école entière : règles claires, formation des adultes, surveillance des lieux à risque, implication des parents, procédure écrite <a class=\"cite\" data-ref=\"gaffney2021b,oms2019manuel\"></a>. Annoncer cette limite vous-même, comme le décrit <a href=\"#promesse-h\">la première section</a>, est la meilleure entrée en matière possible.",
+   "x": "Les programmes évalués obtiennent des effets de l'ordre de 15 à 20 %, et une durée et une intensité plus grandes vont avec de meilleurs résultats <a class=\"cite\" data-ref=\"gaffney2021a,ttofi2011\"></a>. Ce qui marche est une approche école entière : règles claires, formation des adultes, surveillance des lieux à risque, implication des parents, procédure écrite <a class=\"cite\" data-ref=\"gaffney2021b,oms2019manuel\"></a>. Annoncer cette limite vous-même, comme le décrit <a href=\"#promesse-h\">la première section</a>, est la meilleure entrée en matière possible.",
    "kind": "comprendre",
    "section": "promesse-h"
   },
@@ -93,7 +93,7 @@
     "Non : la menace de sanction ne change pas une norme de groupe, et elle vous place dans un rôle d'autorité qui n'est pas le vôtre.",
     "Oui : avec les grands, on ne cherche pas à expliquer le harcèlement, on leur confie la norme du groupe."
    ],
-   "x": "L'efficacité des programmes anti-harcèlement diminue nettement à partir de 13 ou 14 ans <a class=\"cite\" data-ref=\"yeager2015\"></a>, alors que l'effet sur l'intervention des témoins est plus fort chez les lycéens (0,43) que chez les plus jeunes (0,14) <a class=\"cite\" data-ref=\"polanin2012\"></a>. Dans un essai randomisé mené dans 56 collèges, confier le message à des élèves réellement influents dans le réseau de l'établissement a réduit d'environ 30 % les signalements de conflits <a class=\"cite\" data-ref=\"paluck2016\"></a>. Rendre l'engagement visible (bracelet, affiche signée, prise de parole) fait partie du dispositif <a class=\"cite\" data-ref=\"salmivalli2010\"></a>.",
+   "x": "L'efficacité des programmes anti-harcèlement diminue nettement à partir de 13 ou 14 ans <a class=\"cite\" data-ref=\"yeager2015\"></a>, alors que l'effet sur l'intervention des témoins est plus fort chez les lycéens (0,43) que chez les plus jeunes (0,14) <a class=\"cite\" data-ref=\"polanin2012\"></a>. Dans un essai randomisé mené dans 56 collèges, des groupes d'élèves tirés au sort ont pris position publiquement contre les conflits : les rapports disciplinaires pour conflit ont baissé de 25 % en un an, davantage quand le groupe comptait des élèves très regardés <a class=\"cite\" data-ref=\"paluck2016\"></a>. Rendre l'engagement visible (bracelet, affiche signée, prise de parole) fait partie du dispositif <a class=\"cite\" data-ref=\"salmivalli2010\"></a>.",
    "kind": "appliquer",
    "section": "contenu-h"
   },
@@ -120,18 +120,18 @@
    "q": "Pendant l'activité, un garçon de 15 ans dit devant vous qu'il pense parfois qu'il vaudrait mieux qu'il disparaisse. Quelle est la conduite prioritaire ?",
    "o": [
     "Vous notez son nom et vous en reparlerez à l'école lors de votre prochaine venue dans l'établissement",
-    "Vous ne le laissez pas seul, vous prévenez le jour même l'école et sa famille, et vous l'orientez vers un soin",
+    "Vous ne le laissez pas seul, vous prévenez le jour même l'école et sa famille, et vous l'accompagnez vers un soignant le jour même",
     "Vous lui donnez le numéro de la ligne verte 147, qui prend en charge les crises suicidaires des jeunes",
     "Vous lui demandez de raconter devant le groupe ce qu'il traverse, pour que les autres l'entourent et le soutiennent"
    ],
    "a": 1,
    "why": [
     "Non : reporter à une prochaine visite laisse l'adolescent sans protection pendant plusieurs jours.",
-    "Oui : ne pas laisser seul, prévenir les adultes responsables le jour même et orienter vers un soin, c'est la conduite attendue.",
+    "Oui : ne pas laisser seul, prévenir les adultes responsables et accompagner vers un soignant sans attendre, le jour même. En cas de projet, de moment prévu, de blessure, d'ingestion ou de simple doute : urgences ou hôpital tout de suite.",
     "Non : le 147 est une ligne de signalement des violences et d'orientation, pas une ligne de crise suicidaire, et elle ne remplace pas un service de soins.",
     "Non : faire raconter devant le groupe expose l'adolescent et va contre les règles de sécurité d'une rencontre."
    ],
-   "x": "La conduite est de ne pas laisser l'adolescent seul, de retirer les moyens à sa portée, de prévenir le jour même l'adulte responsable de l'école et sa famille, puis de l'accompagner vers un service d'urgence ou de psychiatrie. La ligne verte 147 sert au signalement des violences et à l'orientation <a class=\"cite\" data-ref=\"arozaza147,2424mg2026\"></a> : c'est une ressource utile, mais pas celle-là. Les recommandations internationales demandent par ailleurs de ne jamais décrire de méthode ni de raconter un passage à l'acte, et de toujours donner une issue et une ressource <a class=\"cite\" data-ref=\"oms2023suicidemedias\"></a>.",
+   "x": "La conduite est de ne pas laisser l'adolescent seul, de retirer les moyens à sa portée, de prévenir le jour même l'adulte responsable de l'école et sa famille, puis de l'accompagner vers un soignant sans attendre, le jour même. En cas de projet, de moment prévu, de blessure, d'ingestion ou de simple doute : urgences ou hôpital tout de suite. En urgence médicale à Madagascar, appelez le 124, qui sert surtout les grandes villes, sinon allez à l'hôpital le plus proche. La ligne verte 147 sert au signalement des violences et à l'orientation <a class=\"cite\" data-ref=\"arozaza147,2424mg2026\"></a> : c'est une ressource utile, mais pas celle-là. Les recommandations internationales demandent par ailleurs de ne jamais décrire de méthode ni de raconter un passage à l'acte, et de toujours donner une issue et une ressource <a class=\"cite\" data-ref=\"oms2023suicidemedias\"></a>.",
    "kind": "trancher",
    "section": "pieges-h"
   },

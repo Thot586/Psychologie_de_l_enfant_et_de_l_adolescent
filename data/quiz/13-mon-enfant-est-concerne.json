@@ -131,7 +131,7 @@
     "Non : entendre l'adulte mis en cause, c'est enquêter ; ce n'est pas votre rôle, et cela le prévient.",
     "Oui : pas de secret absolu, on explique à qui on parle et pourquoi, et on écrit avec les mots de l'adolescente."
    ],
-   "x": "Quatre règles tiennent toute la conduite : écouter en privé sans forcer le récit, ne jamais promettre le secret absolu mais expliquer à qui vous allez parler et pourquoi, écrire les faits le jour même avec les mots de l'enfant, transmettre à la personne prévue et rester disponible <a class=\"cite\" data-ref=\"oms2019manuel,oms2011psp\"></a>. Les premiers secours psychologiques ajoutent une règle contre-intuitive : ne pas faire raconter l'événement en détail <a class=\"cite\" data-ref=\"oms2011psp\"></a>. Pour un fait à caractère sexuel ou sexiste, on signale sans attendre par la Ligne verte 147, gratuite et joignable jour et nuit, et on se tourne vers un service spécialisé <a class=\"cite\" data-ref=\"arozaza147\"></a> ; voir <a href=\"#autres-h\">quand l'auteur est un adulte de l'école</a>. Votre association repère, accompagne et oriente ; elle n'enquête pas.",
+   "x": "Quatre règles tiennent toute la conduite : écouter en privé sans forcer le récit, ne jamais promettre le secret absolu mais expliquer à qui vous allez parler et pourquoi, écrire les faits le jour même avec les mots de l'enfant, transmettre à la personne prévue et rester disponible <a class=\"cite\" data-ref=\"oms2019manuel,oms2011psp\"></a>. Les premiers secours psychologiques ajoutent une règle contre-intuitive : ne pas faire raconter l'événement en détail <a class=\"cite\" data-ref=\"oms2011psp\"></a>. Pour un fait à caractère sexuel ou sexiste, on signale sans attendre par la Ligne verte 147, gratuite et joignable jour et nuit, et on se tourne vers un service spécialisé, le Centre Vonjy le plus proche ou, à défaut, l'hôpital le plus proche <a class=\"cite\" data-ref=\"arozaza147\"></a> ; voir <a href=\"#autres-h\">quand l'auteur est un adulte de l'école</a>. Votre association repère, accompagne et oriente ; elle n'enquête pas.",
    "kind": "trancher",
    "section": "chemin-4-h"
   },
@@ -139,18 +139,18 @@
    "q": "Un adolescent que vous suivez depuis deux mois vous dit, très calmement, qu'il pense parfois à mourir depuis que les moqueries ont commencé. Que faites-vous en premier ?",
    "o": [
     "Vous appelez la Ligne verte 147, qui est la ligne prévue pour prendre en charge ce genre de crise",
-    "Vous ne le laissez pas seul, écartez médicaments et toxiques, et l'accompagnez le jour même aux urgences",
+    "Vous ne le laissez pas seul, écartez médicaments et toxiques, et l'accompagnez chez un soignant le jour même",
     "Vous changez de sujet pour ne pas lui mettre d'idées en tête, et vous y revenez dans quelques jours",
     "Vous attendez le rendez-vous prévu avec l'école la semaine prochaine, pour traiter d'abord la cause"
    ],
    "a": 1,
    "why": [
     "Non : le 147 signale les violences et oriente ; ce n'est pas une ligne de crise et il ne remplace pas un recours médical.",
-    "Oui : ne pas le laisser seul, écarter les moyens à portée, l'accompagner le jour même, dans cet ordre et sans attendre.",
+    "Oui : ne pas le laisser seul, écarter les moyens à portée, l'accompagner vers un soignant sans attendre, le jour même. En cas de projet, de moment prévu, de blessure, d'ingestion ou de simple doute : urgences ou hôpital tout de suite.",
     "Non : éviter le sujet ne protège personne ; poser la question calmement n'augmente pas le risque.",
     "Non : traiter d'abord la cause scolaire fait attendre une semaine alors que la conduite à tenir est immédiate."
    ],
-   "x": "Interroger un adolescent harcelé sur ses idées noires n'est pas exagéré : dans seize études africaines portant sur 34 007 participants, la victimation est associée à une probabilité d'idées suicidaires environ 1,7 fois plus élevée : une association, pas une causalité démontrée <a class=\"cite\" data-ref=\"bezie2025\"></a>. Le délai, lui, pèse lourd : une étude menée sur dix ans dans un hôpital d'Antananarivo associe un délai de plus de quatre heures avant la prise en charge à une mortalité multipliée par 2,4 <a class=\"cite\" data-ref=\"rafamatanantsoa2023\"></a>. La Ligne verte 147 reste utile pour signaler une violence et orienter, mais elle ne remplace pas l'urgence médicale <a class=\"cite\" data-ref=\"arozaza147\"></a>. La conduite détaillée est dans le module Demander de l'aide.",
+   "x": "Interroger un adolescent harcelé sur ses idées noires n'est pas exagéré : dans seize études africaines portant sur 34 007 participants, la victimation est associée à une probabilité d'idées suicidaires environ 1,7 fois plus élevée : une association, pas une causalité démontrée <a class=\"cite\" data-ref=\"bezie2025\"></a>. Le délai, lui, pèse lourd : une étude menée sur dix ans dans un hôpital d'Antananarivo associe un délai de plus de quatre heures avant la prise en charge à une mortalité multipliée par 2,4 <a class=\"cite\" data-ref=\"rafamatanantsoa2023\"></a>. La Ligne verte 147 reste utile pour signaler une violence et orienter, mais elle ne remplace pas l'urgence médicale <a class=\"cite\" data-ref=\"arozaza147\"></a>. En urgence médicale à Madagascar, appelez le 124. Il sert surtout les grandes villes. Sinon, allez à l'hôpital le plus proche. En cas de projet, de moment prévu, de blessure, d'ingestion ou de simple doute, allez aux urgences ou à l'hôpital tout de suite. La conduite détaillée est dans le module Demander de l'aide.",
    "kind": "trancher",
    "section": "tenir-h"
   }

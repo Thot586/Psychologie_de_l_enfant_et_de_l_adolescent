@@ -93,7 +93,7 @@
     "Non : c'est une façon de disqualifier la parole des jeunes, alors que ce sont eux qu'on a interrogés.",
     "Non : la surveillance ne comble pas un écart de parole, elle a plutôt tendance à le creuser."
    ],
-   "x": "Le chiffre vient de l'enquête nationale menée auprès de 2 440 élèves de 13 à 17 ans <a class=\"cite\" data-ref=\"who2025\"></a> et mesure ce que les adolescents disent de leurs parents, pas l'affection de ceux-ci. Il se lit à côté d'un autre constat malagasy : en 2018, environ la moitié des personnels scolaires interrogés considéraient la violence physique entre élèves comme un jeu <a class=\"cite\" data-ref=\"ibcr2018\"></a>. Tant qu'aucun adulte ne prend au sérieux ce que vit l'enfant, celui-ci n'a personne à qui parler.",
+   "x": "Le chiffre vient de l'enquête nationale menée auprès de 2 440 élèves de 13 à 17 ans <a class=\"cite\" data-ref=\"who2025\"></a> et mesure ce que les adolescents disent de leurs parents, pas l'affection de ceux-ci. Il se lit à côté d'un autre constat malagasy : une étude qualitative de 2018 rapporte que des adultes de l'école banalisent la violence physique entre élèves <a class=\"cite\" data-ref=\"ibcr2018\"></a>. Tant qu'aucun adulte ne prend au sérieux ce que vit l'enfant, celui-ci n'a personne à qui parler.",
    "kind": "appliquer",
    "section": "chiffres-h"
   },
@@ -139,18 +139,18 @@
    "q": "Un adolescent harcelé depuis des mois vous dit à voix basse qu'il pense à mourir. Quelle est la conduite immédiate ?",
    "o": [
     "Attendre quelques jours pour vérifier que ce n'était pas une parole dite sous le coup de l'émotion.",
-    "Ne pas le laisser seul, écarter les moyens dangereux, l'accompagner vers un service d'urgence.",
+    "Ne pas le laisser seul, écarter les moyens dangereux, l'accompagner vers un soignant le jour même.",
     "Appeler la ligne 147 et s'en tenir à l'orientation qui vous sera indiquée par téléphone.",
     "Lui promettre que vous n'en parlerez à personne, pour qu'il continue de se confier à vous."
    ],
    "a": 1,
    "why": [
     "Non : attendre pour voir laisse l'adolescent seul au moment précis où la présence d'un adulte compte le plus.",
-    "Oui : ce sont les trois gestes, dans cet ordre, et ils ne demandent aucune compétence spécialisée.",
+    "Oui : ce sont les trois gestes, et ils ne demandent aucune compétence spécialisée. En urgence médicale à Madagascar, le 124 sert surtout les grandes villes, sinon allez à l'hôpital le plus proche.",
     "Non : le 147 est une ligne de signalement des violences et d'orientation, ce n'est pas une ligne de crise suicidaire.",
     "Non : promettre le secret est une promesse qu'on ne pourra pas tenir et qui empêche d'aller chercher de l'aide."
    ],
-   "x": "La conduite tient en trois gestes : rester avec lui, retirer les moyens dangereux, accompagner sans attendre vers un service d'urgence ou de psychiatrie. Il n'existe pas à Madagascar de ligne nationale de crise ; la Ligne Verte 147 est une ligne de signalement des violences et d'orientation, gratuite et joignable en permanence <a class=\"cite\" data-ref=\"moov2026ligne147\"></a>. Le harcèlement subi augmente le risque d'idées suicidaires, ce qui est une raison d'agir tôt et non une fatalité <a class=\"cite\" data-ref=\"vangeel2022,bezie2025\"></a>.",
+   "x": "La conduite tient en trois gestes : rester avec lui, retirer les moyens dangereux, l'accompagner vers un soignant sans attendre, le jour même. En cas de projet, de moment prévu, de blessure, d'ingestion ou de simple doute : urgences ou hôpital tout de suite. Aucune ligne nationale de crise n'a été trouvée à Madagascar. En urgence médicale, appelez le 124, qui sert surtout les grandes villes, sinon allez à l'hôpital le plus proche. La Ligne Verte 147 est une ligne de signalement des violences et d'orientation, gratuite et joignable en permanence <a class=\"cite\" data-ref=\"moov2026ligne147\"></a>. Le harcèlement subi augmente le risque d'idées suicidaires, ce qui est une raison d'agir tôt et non une fatalité <a class=\"cite\" data-ref=\"vangeel2022,bezie2025\"></a>.",
    "kind": "trancher",
    "section": "dix-phrases-h"
   },
@@ -207,7 +207,7 @@
     "Non : c'est l'excès inverse, les programmes complets ont bien démontré des effets, modestes mais réels.",
     "Oui : c'est l'ordre de grandeur mesuré, et la condition posée est ce qui rend l'annonce crédible."
    ],
-   "x": "Les programmes complets réduisent d'environ 15 à 16 % le fait d'être victime et de 18 à 19 % le fait de harceler <a class=\"cite\" data-ref=\"gaffney2021a\"></a> ; ce qui compte le plus, ce sont des adultes formés, des règles travaillées et une durée suffisante <a class=\"cite\" data-ref=\"gaffney2021b\"></a>. Une intervention unique garde sa valeur comme porte d'entrée vers un partenariat avec l'école et comme occasion de repérage. Dire cela devant un directeur est la position la plus honnête, et aussi la plus solide.",
+   "x": "Les programmes complets réduisent d'environ 15 à 16 % le fait d'être victime et de 18 à 19 % le fait de harceler <a class=\"cite\" data-ref=\"gaffney2021a\"></a> ; les meilleurs résultats sont associés à une approche dans toute l'école, à des règles de classe et à l'information des parents <a class=\"cite\" data-ref=\"gaffney2021b\"></a>. Une intervention unique garde sa valeur comme porte d'entrée vers un partenariat avec l'école et comme occasion de repérage. Dire cela devant un directeur est la position la plus honnête, et aussi la plus solide.",
    "kind": "trancher",
    "section": "parcours-h"
   },
@@ -283,7 +283,7 @@
     "Non : relire est un projet de lecture, pas un changement dans la façon de faire avec un enfant.",
     "Oui : petit, concret, daté et vérifiable dans les quinze jours, c'est exactement le format demandé."
    ],
-   "x": "Ce qui fait la différence n'est pas la quantité d'information transmise mais le fait que des adultes changent quelque chose dans leur pratique quotidienne <a class=\"cite\" data-ref=\"gaffney2021b\"></a>. Un engagement se rédige donc petit, concret et vérifiable dans les quinze jours : demander comment s'est passée la récréation plutôt que si les devoirs sont faits, ou noter et dater ce qu'un enfant a confié. Les intentions vastes rassurent sur le moment et ne survivent pas à la semaine suivante ; la section <a href=\"#engagement-h\">mon engagement</a> propose d'en écrire deux, pas dix.",
+   "x": "Les programmes efficaces demandent aux adultes de changer des pratiques, comme les règles de classe ou le travail avec les parents <a class=\"cite\" data-ref=\"gaffney2021b\"></a>. Un engagement se rédige donc petit, concret et vérifiable dans les quinze jours : demander comment s'est passée la récréation plutôt que si les devoirs sont faits, ou noter et dater ce qu'un enfant a confié. Les intentions vastes rassurent sur le moment et ne survivent pas à la semaine suivante ; la section <a href=\"#engagement-h\">mon engagement</a> propose d'en écrire deux, pas dix.",
    "kind": "trancher",
    "section": "engagement-h"
   }

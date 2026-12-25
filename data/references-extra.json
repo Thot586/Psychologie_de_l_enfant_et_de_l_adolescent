@@ -1119,5 +1119,280 @@
   "discipline": "",
   "what_it_teaches": "",
   "evidence_level": ""
+ },
+ {
+  "key": "usdos2026madagascar",
+  "apa7": "U.S. Department of State. (s. d.). <i>Madagascar travel advisory</i>. Consulté le 25 décembre 2026.",
+  "doi_or_url": "https://travel.state.gov/en/international-travel/travel-advisories/madagascar.html",
+  "year": "",
+  "type": "page web",
+  "language": "en",
+  "open_access": true,
+  "how_found": "relecture scientifique, 25 décembre 2026",
+  "verification_notes": "Ambulance 124 ; les ambulances manquent ou sont peu fiables hors des grandes zones urbaines.",
+  "origins": [
+   "relecture_2026_12"
+  ],
+  "modules_cibles": [
+   "13-mon-enfant-est-concerne",
+   "14-demander-de-l-aide",
+   "17-ressources"
+  ],
+  "discipline": "",
+  "what_it_teaches": "",
+  "evidence_level": ""
+ },
+ {
+  "key": "oms2026qasuicide",
+  "apa7": "World Health Organization. (s. d.). <i>Suicide: Questions and answers</i>. Consulté le 25 décembre 2026.",
+  "doi_or_url": "https://www.who.int/news-room/questions-and-answers/item/suicide",
+  "year": "",
+  "type": "page web",
+  "language": "en",
+  "open_access": true,
+  "how_found": "relecture scientifique, 25 décembre 2026",
+  "verification_notes": "Poser la question du suicide ne fait pas passer à l'acte ; danger immédiat : ne pas laisser seul.",
+  "origins": [
+   "relecture_2026_12"
+  ],
+  "modules_cibles": [
+   "13-mon-enfant-est-concerne",
+   "14-demander-de-l-aide"
+  ],
+  "discipline": "",
+  "what_it_teaches": "",
+  "evidence_level": ""
+ },
+ {
+  "key": "birmaher1999",
+  "apa7": "Birmaher, B., Brent, D. A., Chiappetta, L., Bridge, J., Monga, S. et Baugher, M. (1999). Psychometric properties of the Screen for Child Anxiety Related Emotional Disorders (SCARED): A replication study. <i>Journal of the American Academy of Child and Adolescent Psychiatry, 38</i>(10), 1230-1236.",
+  "doi_or_url": "https://doi.org/10.1097/00004583-199910000-00011",
+  "year": "1999",
+  "type": "article",
+  "language": "en",
+  "open_access": false,
+  "how_found": "relecture scientifique, 25 décembre 2026",
+  "verification_notes": "Version en 41 items, enfant et parent, 190 patients en consultation.",
+  "origins": [
+   "relecture_2026_12"
+  ],
+  "modules_cibles": [
+   "14-demander-de-l-aide",
+   "17-ressources"
+  ],
+  "discipline": "",
+  "what_it_teaches": "",
+  "evidence_level": ""
+ },
+ {
+  "key": "tanner2025",
+  "apa7": "Tanner, M. R., O'Shea, J. G., Byrd, K. M., Johnston, M., Dumitru, G. G., Le, J. N., Lale, A., Byrd, K. K., Cholli, P., Kamitani, E., Zhu, W., Hoover, K. W. et Kourtis, A. P. (2025). Antiretroviral postexposure prophylaxis after sexual, injection drug use, or other nonoccupational exposure to HIV: CDC recommendations, United States, 2025. <i>MMWR Recommendations and Reports, 74</i>(1), 1-56.",
+  "doi_or_url": "https://doi.org/10.15585/mmwr.rr7401a1",
+  "year": "2025",
+  "type": "article",
+  "language": "en",
+  "open_access": false,
+  "how_found": "relecture scientifique, 25 décembre 2026",
+  "verification_notes": "Traitement préventif du VIH au plus tard 72 heures après l'exposition, idéalement avant 24 heures.",
+  "origins": [
+   "relecture_2026_12"
+  ],
+  "modules_cibles": [
+   "14-demander-de-l-aide"
+  ],
+  "discipline": "",
+  "what_it_teaches": "",
+  "evidence_level": ""
+ },
+ {
+  "key": "upadhya2019",
+  "apa7": "Upadhya, K. K. et Committee on Adolescence. (2019). Emergency contraception. <i>Pediatrics, 144</i>(6).",
+  "doi_or_url": "https://doi.org/10.1542/peds.2019-3149",
+  "year": "2019",
+  "type": "article",
+  "language": "en",
+  "open_access": false,
+  "how_found": "relecture scientifique, 25 décembre 2026",
+  "verification_notes": "La contraception d'urgence peut réduire le risque de grossesse jusqu'à 120 heures.",
+  "origins": [
+   "relecture_2026_12"
+  ],
+  "modules_cibles": [
+   "14-demander-de-l-aide"
+  ],
+  "discipline": "",
+  "what_it_teaches": "",
+  "evidence_level": ""
+ },
+ {
+  "key": "letudiant2023numero",
+  "apa7": "L'Étudiant. (2023, 28 septembre). <i>Numéro unique, téléphones confisqués : les principales mesures du plan de lutte contre le harcèlement scolaire</i>.",
+  "doi_or_url": "https://www.letudiant.fr/college/numero-unique-telephones-confisques-les-principales-mesures-du-plan-de-lutte-contre-le-harcelement-scolaire.html",
+  "year": "2023",
+  "type": "page web",
+  "language": "fr",
+  "open_access": true,
+  "how_found": "relecture scientifique, 25 décembre 2026",
+  "verification_notes": "Le 3018 devient le numéro unique ; le 3020 disparaît.",
+  "origins": [
+   "relecture_2026_12"
+  ],
+  "modules_cibles": [
+   "13-mon-enfant-est-concerne"
+  ],
+  "discipline": "",
+  "what_it_teaches": "",
+  "evidence_level": ""
+ },
+ {
+  "key": "ray2025",
+  "apa7": "Ray, A. et Henry, N. (2025). Sextortion: A scoping review. <i>Trauma, Violence, & Abuse, 26</i>(1), 138-155.",
+  "doi_or_url": "https://doi.org/10.1177/15248380241277271",
+  "year": "2025",
+  "type": "article",
+  "language": "en",
+  "open_access": false,
+  "how_found": "relecture scientifique, 25 décembre 2026",
+  "verification_notes": "Résumé PubMed lu (PMID 39323232) : 24 études ; les auteurs sont plus souvent des partenaires ou des personnes connues que des inconnus.",
+  "origins": [
+   "relecture_2026_12"
+  ],
+  "modules_cibles": [
+   "10-ecrans-et-vie-en-ligne"
+  ],
+  "discipline": "",
+  "what_it_teaches": "",
+  "evidence_level": ""
+ },
+ {
+  "key": "dazzi2014",
+  "apa7": "Dazzi, T., Gribble, R., Wessely, S. et Fear, N. T. (2014). Does asking about suicide and related behaviours induce suicidal ideation? What is the evidence? <i>Psychological Medicine, 44</i>(16), 3361-3363.",
+  "doi_or_url": "https://doi.org/10.1017/S0033291714001299",
+  "year": "2014",
+  "type": "revue",
+  "language": "en",
+  "open_access": false,
+  "how_found": "relecture scientifique, 25 décembre 2026",
+  "verification_notes": "Résumé lu sur PubMed (PMID 24998511) le 25 décembre 2026.",
+  "origins": [
+   "relecture_2026_12"
+  ],
+  "modules_cibles": [
+   "12"
+  ],
+  "discipline": "",
+  "what_it_teaches": "",
+  "evidence_level": ""
+ },
+ {
+  "key": "alisic2014",
+  "apa7": "Alisic, E., Zalta, A. K., van Wesel, F., Larsen, S. E., Hafstad, G. S., Hassanpour, K., & Smid, G. E. (2014). Rates of post-traumatic stress disorder in trauma-exposed children and adolescents: Meta-analysis. British Journal of Psychiatry, 204, 335-340.",
+  "doi_or_url": "https://doi.org/10.1192/bjp.bp.113.131227",
+  "year": "2014",
+  "type": "article",
+  "language": "en",
+  "open_access": false,
+  "how_found": "relecture scientifique, 25 décembre 2026",
+  "verification_notes": "Résumé lu (PubMed).",
+  "origins": [
+   "relecture_2026_12"
+  ],
+  "modules_cibles": [
+   "03-traumatisme-et-resilience"
+  ],
+  "discipline": "",
+  "what_it_teaches": "Environ 16 % des enfants exposés à un traumatisme développent un trouble de stress post-traumatique.",
+  "evidence_level": ""
+ },
+ {
+  "key": "hensums2023",
+  "apa7": "Hensums, M., de Mooij, B., Kuijper, S. C., Fekkes, M., & Overbeek, G. (2023). What works for whom in school-based anti-bullying interventions? An individual participant data meta-analysis. Prevention Science, 24(8), 1435-1446.",
+  "doi_or_url": "https://doi.org/10.1007/s11121-022-01387-z",
+  "year": "2023",
+  "type": "article",
+  "language": "en",
+  "open_access": false,
+  "how_found": "relecture scientifique, 25 décembre 2026",
+  "verification_notes": "Résumé lu (PubMed).",
+  "origins": [
+   "relecture_2026_12"
+  ],
+  "modules_cibles": [
+   "06-selon-l-age"
+  ],
+  "discipline": "",
+  "what_it_teaches": "La baisse des actes de harcèlement est plus forte chez les moins de 12 ans.",
+  "evidence_level": ""
+ },
+ {
+  "key": "meehan2026",
+  "apa7": "Meehan, Z. M., & Hubbard, J. A. (2026). A meta-analysis of susceptibility to peer influence effects in adolescence: The role of method of influence and type of behavior. Journal of Adolescence, 98(7), 2163-2179.",
+  "doi_or_url": "https://doi.org/10.1002/jad.70214",
+  "year": "2026",
+  "type": "article",
+  "language": "en",
+  "open_access": false,
+  "how_found": "relecture scientifique, 25 décembre 2026",
+  "verification_notes": "Résumé lu (PubMed).",
+  "origins": [
+   "relecture_2026_12"
+  ],
+  "modules_cibles": [
+   "01-grandir"
+  ],
+  "discipline": "",
+  "what_it_teaches": "Les pairs influencent les conduites des adolescents en situation expérimentale.",
+  "evidence_level": ""
+ },
+ {
+  "key": "romer2017",
+  "apa7": "Romer, D., Reyna, V. F., & Satterthwaite, T. D. (2017). Beyond stereotypes of adolescent risk taking: Placing the adolescent brain in developmental context. Developmental Cognitive Neuroscience, 27, 19-34.",
+  "doi_or_url": "https://doi.org/10.1016/j.dcn.2017.07.007",
+  "year": "2017",
+  "type": "article",
+  "language": "en",
+  "open_access": false,
+  "how_found": "relecture scientifique, 25 décembre 2026",
+  "verification_notes": "Résumé lu (PubMed).",
+  "origins": [
+   "relecture_2026_12"
+  ],
+  "modules_cibles": [
+   "01-grandir"
+  ],
+  "discipline": "",
+  "what_it_teaches": "Critique du modèle à deux systèmes du cerveau adolescent.",
+  "evidence_level": ""
+ },
+ {
+  "key": "yoo2022",
+  "apa7": "Yoo, H. N., & Smetana, J. G. (2022). Distinctions between moral and conventional judgments from early to middle childhood: A meta-analysis of social domain theory research. Developmental Psychology, 58(5), 874-889.",
+  "doi_or_url": "https://doi.org/10.1037/dev0001330",
+  "year": "2022",
+  "type": "article",
+  "language": "en",
+  "open_access": false,
+  "how_found": "relecture scientifique, 25 décembre 2026",
+  "verification_notes": "Résumé lu (PubMed).",
+  "origins": [
+   "relecture_2026_12"
+  ],
+  "modules_cibles": [
+   "01-grandir",
+   "06-selon-l-age"
+  ],
+  "discipline": "",
+  "what_it_teaches": "Les enfants distinguent tôt une faute morale d'une simple règle.",
+  "evidence_level": ""
+ },
+ {
+  "key": "lexpress2026cyber",
+  "apa7": "L'Express de Madagascar. (2026, décembre). <i>Technologie : la loi sur la cybercriminalité validée</i>.",
+  "doi_or_url": "https://www.lexpress.mg/2026/12/technologie-la-loi-sur-la.html",
+  "year": "2026",
+  "type": "presse",
+  "language": "fr",
+  "open_access": true,
+  "how_found": "Article lu le 25 décembre 2026 : refonte adoptée par l'Assemblée nationale, décision de la Haute Cour constitutionnelle attendue. Ni numéro, ni peines, ni promulgation."
  }
 ]
