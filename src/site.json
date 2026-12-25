@@ -2,7 +2,7 @@
  "site": {
   "title": "Psychologie de l'enfant et de l'adolescent",
   "short_title": "Psy enfant-ado",
-  "description": "Comprendre les enfants et les adolescents, et savoir quoi faire quand quelque chose ne va pas. Sessions à lire, glossaire, bibliographie, lecture hors ligne.",
+  "description": "Comprendre les enfants et les adolescents, et savoir quoi faire quand quelque chose ne va pas. Trois cours à lire, glossaire, bibliographie, lecture hors ligne.",
   "lang": "fr",
   "base_path": "/Psychologie_de_l_enfant_et_de_l_adolescent/",
   "base_url": "https://thot586.github.io/Psychologie_de_l_enfant_et_de_l_adolescent",
@@ -29,71 +29,49 @@
    "out": "glossaire.html",
    "type": "glossaire",
    "title": "Glossaire",
-   "description": "Définitions sourcées des termes techniques utilisés dans les sessions, avec liens vers Wikipédia ou les définitions officielles."
+   "description": "Définitions sourcées des termes techniques utilisés dans les cours, avec liens vers Wikipédia ou les définitions officielles."
   },
   {
    "slug": "references",
    "out": "references.html",
    "type": "references",
    "title": "Bibliographie",
-   "description": "Toutes les références citées dans les sessions, avec leur DOI ou leur URL."
+   "description": "Toutes les références citées dans les cours, avec leur DOI ou leur URL."
   }
  ],
  "sessions": [
   {
-   "slug": "harcelement-scolaire",
-   "title": "Comprendre et agir face au harcèlement scolaire",
-   "short_title": "Harcèlement scolaire",
+   "slug": "comprendre",
+   "title": "Comprendre l'enfant et l'adolescent",
+   "short_title": "Comprendre l'enfant",
    "date": "2026-09-05",
-   "date_label": "Session du 5 septembre 2026",
-   "description": "Comprendre l'enfant et l'adolescent, reconnaître le harcèlement, savoir quoi faire et comment en parler, à Madagascar.",
+   "date_label": "Publié le 5 septembre 2026",
+   "description": "Grandir, lire les comportements, encadrer, parler, se reconstruire.",
+   "card": "Comment un enfant grandit, ce que disent ses comportements, et comment l'accompagner.",
+   "vignette": "vignette-comprendre",
    "steps": [
     {
      "key": "A",
-     "title": "Comprendre l'enfant",
+     "title": "Grandir",
      "modules": [
-      "01-grandir",
-      "02-besoins-emotions-corps",
-      "03-traumatisme-et-resilience"
+      "grandir",
+      "besoins-et-emotions",
+      "adolescence-corps-sommeil-ecrans"
      ]
     },
     {
      "key": "B",
-     "title": "Comprendre le harcèlement",
+     "title": "Accompagner",
      "modules": [
-      "04-harcelement-ou-conflit",
-      "05-nommer-la-violence-madagascar",
-      "06-selon-l-age",
-      "07-chiffres-et-solidite"
+      "encadrer-sans-violence",
+      "parler-et-ecouter"
      ]
     },
     {
      "key": "C",
-     "title": "Ce que ça fait, qui est exposé",
+     "title": "Quand ça blesse",
      "modules": [
-      "08-consequences",
-      "09-qui-est-expose",
-      "10-ecrans-et-vie-en-ligne"
-     ]
-    },
-    {
-     "key": "D",
-     "title": "Agir",
-     "modules": [
-      "11-reperer",
-      "12-parler-et-ecouter",
-      "13-mon-enfant-est-concerne",
-      "14-demander-de-l-aide"
-     ]
-    },
-    {
-     "key": "E",
-     "title": "Transmettre",
-     "modules": [
-      "15-prevenir-ce-qui-marche",
-      "16-kit-de-sensibilisation",
-      "17-ressources",
-      "18-consolider"
+      "traumatisme-et-resilience"
      ]
     }
    ],
@@ -101,14 +79,12 @@
     {
      "slug": "index",
      "type": "session-index",
-     "title": "Comprendre et agir face au harcèlement scolaire",
-     "description": "Sommaire de la session : à qui s'adresse cet outil, par où commencer selon votre situation, les cinq étapes, comment lire."
+     "title": "Comprendre l'enfant et l'adolescent",
+     "description": "Sommaire du cours : à qui il s'adresse, les étapes et les modules."
     },
     {
-     "slug": "01-grandir",
+     "slug": "grandir",
      "type": "module",
-     "num": 1,
-     "step": "A",
      "title": "Grandir, comment ça marche",
      "short": "Grandir",
      "description": "Les repères du développement de 0 à 18 ans : corps, langage, pensée, émotions, vie sociale ; ce qui est normal et ce qui doit alerter.",
@@ -117,118 +93,38 @@
      ]
     },
     {
-     "slug": "02-besoins-emotions-corps",
+     "slug": "besoins-et-emotions",
      "type": "module",
-     "num": 2,
-     "step": "A",
      "title": "Derrière un comportement, un besoin",
-     "short": "Besoins, émotions, corps",
-     "description": "Lire les comportements difficiles comme l'expression d'un besoin ou d'une émotion ; le corps qui change ; encadrer sans violence.",
+     "short": "Besoins et émotions",
+     "description": "Lire les comportements difficiles comme l'expression d'un besoin ou d'une émotion ; l'entourage.",
      "research_plans": [
       "developpement"
      ]
     },
     {
-     "slug": "03-traumatisme-et-resilience",
+     "slug": "adolescence-corps-sommeil-ecrans",
      "type": "module",
-     "num": 3,
-     "step": "A",
-     "title": "Quand ça blesse en profondeur : traumatisme et résilience",
-     "short": "Traumatisme et résilience",
-     "description": "Ce qu'est un traumatisme chez l'enfant, comment il se manifeste selon l'âge, ce qui soutient la reconstruction, quand orienter.",
+     "title": "Adolescence : le corps, le sommeil et les écrans",
+     "short": "Adolescence",
+     "description": "La puberté et le regard des autres, le sommeil, ce que les preuves disent des écrans et de l'usage problématique.",
      "research_plans": [
-      "traumatisme"
-     ],
-     "sensitive": true
-    },
-    {
-     "slug": "04-harcelement-ou-conflit",
-     "type": "module",
-     "num": 4,
-     "step": "B",
-     "title": "Harcèlement ou conflit ? La question centrale",
-     "short": "Harcèlement ou conflit",
-     "description": "Trois critères, quatre formes, quatre rôles ; distinguer harcèlement, conflit, agression isolée, châtiment et discipline.",
-     "research_plans": []
-    },
-    {
-     "slug": "05-nommer-la-violence-madagascar",
-     "type": "module",
-     "num": 5,
-     "step": "B",
-     "title": "Nommer la violence à Madagascar",
-     "short": "Nommer la violence",
-     "description": "Le mot manque, les concepts ne voyagent pas seuls : parler du harcèlement dans le contexte malagasy.",
-     "research_plans": []
-    },
-    {
-     "slug": "06-selon-l-age",
-     "type": "module",
-     "num": 6,
-     "step": "B",
-     "title": "Ça ne se passe pas pareil à 7 ans et à 17 ans",
-     "short": "Selon l'âge",
-     "description": "Par tranche d'âge : développement, formes de harcèlement, signaux d'alerte, leviers et mots à employer.",
-     "research_plans": []
-    },
-    {
-     "slug": "07-chiffres-et-solidite",
-     "type": "module",
-     "num": 7,
-     "step": "B",
-     "title": "Les chiffres, et comment savoir s'ils tiennent",
-     "short": "Chiffres",
-     "description": "Monde, Afrique subsaharienne, Madagascar : les chiffres de référence, comment juger leur solidité, ce que l'on ne sait pas.",
-     "research_plans": []
-    },
-    {
-     "slug": "08-consequences",
-     "type": "module",
-     "num": 8,
-     "step": "C",
-     "title": "Ce que ça laisse",
-     "short": "Conséquences",
-     "description": "Conséquences à court et long terme, idées suicidaires et automutilation, ce que prouvent vraiment les études.",
-     "research_plans": [],
-     "sensitive": true
-    },
-    {
-     "slug": "09-qui-est-expose",
-     "type": "module",
-     "num": 9,
-     "step": "C",
-     "title": "Qui est le plus exposé, et pourquoi",
-     "short": "Qui est exposé",
-     "description": "Une lecture systémique : l'enfant, la famille, l'école, la société ; les stigmatisations propres à Madagascar ; le genre.",
-     "research_plans": []
-    },
-    {
-     "slug": "10-ecrans-et-vie-en-ligne",
-     "type": "module",
-     "num": 10,
-     "step": "C",
-     "title": "Écrans, sommeil et vie en ligne",
-     "short": "Écrans et vie en ligne",
-     "description": "Adolescence et numérique : ce que disent les preuves, le cyberharcèlement, la sextorsion, préserver une preuve, signaler.",
-     "research_plans": [
-      "adolescence_numerique"
+      "developpement"
      ]
     },
     {
-     "slug": "11-reperer",
+     "slug": "encadrer-sans-violence",
      "type": "module",
-     "num": 11,
-     "step": "D",
-     "title": "Repérer : ce qui doit vous alerter",
-     "short": "Repérer",
-     "description": "Les 3 R, les signaux par âge et par lieu, croiser les sources, observer sans conclure ; l'assistant de repérage.",
-     "research_plans": []
+     "title": "Encadrer sans violence",
+     "short": "Encadrer sans violence",
+     "description": "Colères et opposition, ce que dit la recherche sur la punition physique, la discipline positive, encadrer un groupe.",
+     "research_plans": [
+      "developpement"
+     ]
     },
     {
-     "slug": "12-parler-et-ecouter",
+     "slug": "parler-et-ecouter",
      "type": "module",
-     "num": 12,
-     "step": "D",
      "title": "Parler à un enfant, écouter sans juger",
      "short": "Parler et écouter",
      "description": "Préparer, ouvrir, écouter, ne pas promettre l'impossible, aborder les idées noires, adapter selon l'âge.",
@@ -237,10 +133,142 @@
      ]
     },
     {
-     "slug": "13-mon-enfant-est-concerne",
+     "slug": "traumatisme-et-resilience",
      "type": "module",
-     "num": 13,
-     "step": "D",
+     "title": "Quand ça blesse en profondeur : traumatisme et résilience",
+     "short": "Traumatisme et résilience",
+     "description": "Ce qu'est un traumatisme chez l'enfant, comment il se manifeste selon l'âge, ce qui soutient la reconstruction, quand orienter.",
+     "research_plans": [
+      "traumatisme"
+     ],
+     "sensitive": true
+    }
+   ]
+  },
+  {
+   "slug": "harcelement-scolaire",
+   "title": "Comprendre et agir face au harcèlement scolaire",
+   "short_title": "Harcèlement scolaire",
+   "date": "2026-09-05",
+   "date_label": "Publié le 5 septembre 2026",
+   "description": "Reconnaître le harcèlement, savoir quoi faire et comment en parler, à Madagascar.",
+   "card": "Le reconnaître, agir avec l'enfant et l'école, le prévenir à Madagascar.",
+   "vignette": "vignette-harcelement",
+   "steps": [
+    {
+     "key": "A",
+     "title": "Reconnaître",
+     "modules": [
+      "harcelement-ou-conflit",
+      "nommer-la-violence-madagascar",
+      "selon-l-age"
+     ]
+    },
+    {
+     "key": "B",
+     "title": "Mesurer et comprendre",
+     "modules": [
+      "chiffres-et-solidite",
+      "consequences",
+      "qui-est-expose",
+      "cyberharcelement"
+     ]
+    },
+    {
+     "key": "C",
+     "title": "Agir",
+     "modules": [
+      "reperer",
+      "mon-enfant-est-concerne"
+     ]
+    },
+    {
+     "key": "D",
+     "title": "Transmettre",
+     "modules": [
+      "prevenir-ce-qui-marche",
+      "kit-de-sensibilisation",
+      "consolider"
+     ]
+    }
+   ],
+   "pages": [
+    {
+     "slug": "index",
+     "type": "session-index",
+     "title": "Comprendre et agir face au harcèlement scolaire",
+     "description": "Sommaire du cours : à qui il s'adresse, par où commencer selon votre situation, les étapes et les modules."
+    },
+    {
+     "slug": "harcelement-ou-conflit",
+     "type": "module",
+     "title": "Harcèlement ou conflit ? La question centrale",
+     "short": "Harcèlement ou conflit",
+     "description": "Trois critères, quatre formes, quatre rôles ; distinguer harcèlement, conflit, agression isolée, châtiment et discipline.",
+     "research_plans": []
+    },
+    {
+     "slug": "nommer-la-violence-madagascar",
+     "type": "module",
+     "title": "Nommer la violence à Madagascar",
+     "short": "Nommer la violence",
+     "description": "Le mot manque, les concepts ne voyagent pas seuls : parler du harcèlement dans le contexte malagasy.",
+     "research_plans": []
+    },
+    {
+     "slug": "selon-l-age",
+     "type": "module",
+     "title": "Ça ne se passe pas pareil à 7 ans et à 17 ans",
+     "short": "Selon l'âge",
+     "description": "Par tranche d'âge : développement, formes de harcèlement, signaux d'alerte, leviers et mots à employer.",
+     "research_plans": []
+    },
+    {
+     "slug": "chiffres-et-solidite",
+     "type": "module",
+     "title": "Les chiffres, et comment savoir s'ils tiennent",
+     "short": "Chiffres",
+     "description": "Monde, Afrique subsaharienne, Madagascar : les chiffres de référence, comment juger leur solidité, ce que l'on ne sait pas.",
+     "research_plans": []
+    },
+    {
+     "slug": "consequences",
+     "type": "module",
+     "title": "Ce que ça laisse",
+     "short": "Conséquences",
+     "description": "Conséquences à court et long terme, idées suicidaires et automutilation, ce que prouvent vraiment les études.",
+     "research_plans": [],
+     "sensitive": true
+    },
+    {
+     "slug": "qui-est-expose",
+     "type": "module",
+     "title": "Qui est le plus exposé, et pourquoi",
+     "short": "Qui est exposé",
+     "description": "Une lecture systémique : l'enfant, la famille, l'école, la société ; les stigmatisations propres à Madagascar ; le genre.",
+     "research_plans": []
+    },
+    {
+     "slug": "cyberharcelement",
+     "type": "module",
+     "title": "Cyberharcèlement et vie en ligne",
+     "short": "Cyberharcèlement",
+     "description": "Le numérique à Madagascar, ce que le cyberharcèlement ajoute, la sextorsion, garder une preuve et signaler.",
+     "research_plans": [
+      "adolescence_numerique"
+     ]
+    },
+    {
+     "slug": "reperer",
+     "type": "module",
+     "title": "Repérer : ce qui doit vous alerter",
+     "short": "Repérer",
+     "description": "Les 3 R, les signaux par âge et par lieu, croiser les sources, observer sans conclure ; l'assistant de repérage.",
+     "research_plans": []
+    },
+    {
+     "slug": "mon-enfant-est-concerne",
+     "type": "module",
      "title": "Mon enfant est harcelé, harcèle, est témoin, ou j'encadre un groupe",
      "short": "Mon enfant est concerné",
      "description": "Six chemins selon votre position, une règle commune : protéger d'abord, qualifier ensuite ; coopérer avec l'école.",
@@ -249,32 +277,16 @@
      ]
     },
     {
-     "slug": "14-demander-de-l-aide",
+     "slug": "prevenir-ce-qui-marche",
      "type": "module",
-     "num": 14,
-     "step": "D",
-     "title": "Quand et à qui demander de l'aide",
-     "short": "Demander de l'aide",
-     "description": "Reconnaître l'urgence, connaître les dispositifs malagasy, savoir ce que dit la loi, savoir quoi faire si personne ne répond.",
-     "research_plans": [
-      "ressources"
-     ]
-    },
-    {
-     "slug": "15-prevenir-ce-qui-marche",
-     "type": "module",
-     "num": 15,
-     "step": "E",
      "title": "Prévenir : ce qui marche vraiment, et où",
      "short": "Prévenir",
      "description": "Ce qui a des preuves, où elles ont été produites, ce qui reste à tester à Madagascar ; adapter, pas copier.",
      "research_plans": []
     },
     {
-     "slug": "16-kit-de-sensibilisation",
+     "slug": "kit-de-sensibilisation",
      "type": "module",
-     "num": 16,
-     "step": "E",
      "title": "Sensibiliser : le kit pour votre association",
      "short": "Kit de sensibilisation",
      "description": "Cadre, messages clés sourcés, activités par âge, réponses aux objections, protocole si un enfant se confie.",
@@ -283,26 +295,60 @@
      ]
     },
     {
-     "slug": "17-ressources",
+     "slug": "consolider",
      "type": "module",
-     "num": 17,
-     "step": "E",
+     "title": "Consolider : ce que vous savez maintenant",
+     "short": "Consolider",
+     "description": "Récapitulatif des quatre étapes, auto-évaluation finale, dix phrases à retenir, un engagement.",
+     "research_plans": []
+    }
+   ]
+  },
+  {
+   "slug": "aide",
+   "title": "Trouver de l'aide",
+   "short_title": "Trouver de l'aide",
+   "date": "2026-09-05",
+   "date_label": "Publié le 5 septembre 2026",
+   "description": "Quand et à qui demander de l'aide, avec les contacts à Madagascar.",
+   "card": "Savoir quand et à qui s'adresser, avec les contacts à Madagascar.",
+   "vignette": "vignette-aide",
+   "steps": [
+    {
+     "key": "A",
+     "title": "Demander et trouver",
+     "modules": [
+      "demander-de-l-aide",
+      "ressources"
+     ]
+    }
+   ],
+   "pages": [
+    {
+     "slug": "index",
+     "type": "session-index",
+     "title": "Trouver de l'aide",
+     "description": "Sommaire : à qui s'adresser, quand, et les contacts à Madagascar."
+    },
+    {
+     "slug": "demander-de-l-aide",
+     "type": "module",
+     "title": "Quand et à qui demander de l'aide",
+     "short": "Demander de l'aide",
+     "description": "Reconnaître l'urgence, connaître les dispositifs malagasy, savoir ce que dit la loi, savoir quoi faire si personne ne répond.",
+     "research_plans": [
+      "ressources"
+     ]
+    },
+    {
+     "slug": "ressources",
+     "type": "module",
      "title": "Ressources et contacts",
      "short": "Ressources",
      "description": "Urgence et signalement, structures de soins, organisations, ressources en ligne fiables, lectures, outils d'évaluation.",
      "research_plans": [
       "ressources"
      ]
-    },
-    {
-     "slug": "18-consolider",
-     "type": "module",
-     "num": 18,
-     "step": "E",
-     "title": "Consolider : ce que vous savez maintenant",
-     "short": "Consolider",
-     "description": "Récapitulatif des cinq étapes, auto-évaluation finale, dix phrases à retenir, un engagement.",
-     "research_plans": []
     },
     {
      "slug": "methode-et-limites",
@@ -318,5 +364,82 @@
     }
    ]
   }
- ]
+ ],
+ "redirections": {
+  "harcelement-scolaire/01-grandir.html": {
+   "vers": "comprendre/grandir.html",
+   "ancres": {
+    "conduites-h": "comprendre/encadrer-sans-violence.html",
+    "besoins-h": "comprendre/besoins-et-emotions.html"
+   }
+  },
+  "harcelement-scolaire/02-besoins-emotions-corps.html": {
+   "vers": "comprendre/besoins-et-emotions.html",
+   "ancres": {
+    "corps-h": "comprendre/adolescence-corps-sommeil-ecrans.html",
+    "sans-violence-h": "comprendre/encadrer-sans-violence.html",
+    "groupe-h": "comprendre/encadrer-sans-violence.html"
+   }
+  },
+  "harcelement-scolaire/03-traumatisme-et-resilience.html": {
+   "vers": "comprendre/traumatisme-et-resilience.html"
+  },
+  "harcelement-scolaire/04-harcelement-ou-conflit.html": {
+   "vers": "harcelement-scolaire/harcelement-ou-conflit.html"
+  },
+  "harcelement-scolaire/05-nommer-la-violence-madagascar.html": {
+   "vers": "harcelement-scolaire/nommer-la-violence-madagascar.html"
+  },
+  "harcelement-scolaire/06-selon-l-age.html": {
+   "vers": "harcelement-scolaire/selon-l-age.html"
+  },
+  "harcelement-scolaire/07-chiffres-et-solidite.html": {
+   "vers": "harcelement-scolaire/chiffres-et-solidite.html"
+  },
+  "harcelement-scolaire/08-consequences.html": {
+   "vers": "harcelement-scolaire/consequences.html"
+  },
+  "harcelement-scolaire/09-qui-est-expose.html": {
+   "vers": "harcelement-scolaire/qui-est-expose.html"
+  },
+  "harcelement-scolaire/10-ecrans-et-vie-en-ligne.html": {
+   "vers": "comprendre/adolescence-corps-sommeil-ecrans.html",
+   "ancres": {
+    "numerique-madagascar-h": "harcelement-scolaire/cyberharcelement.html",
+    "cyberharcelement-h": "harcelement-scolaire/cyberharcelement.html",
+    "sextorsion-h": "harcelement-scolaire/cyberharcelement.html",
+    "preuve-signaler-h": "harcelement-scolaire/cyberharcelement.html"
+   }
+  },
+  "harcelement-scolaire/11-reperer.html": {
+   "vers": "harcelement-scolaire/reperer.html"
+  },
+  "harcelement-scolaire/12-parler-et-ecouter.html": {
+   "vers": "comprendre/parler-et-ecouter.html"
+  },
+  "harcelement-scolaire/13-mon-enfant-est-concerne.html": {
+   "vers": "harcelement-scolaire/mon-enfant-est-concerne.html"
+  },
+  "harcelement-scolaire/14-demander-de-l-aide.html": {
+   "vers": "aide/demander-de-l-aide.html"
+  },
+  "harcelement-scolaire/15-prevenir-ce-qui-marche.html": {
+   "vers": "harcelement-scolaire/prevenir-ce-qui-marche.html"
+  },
+  "harcelement-scolaire/16-kit-de-sensibilisation.html": {
+   "vers": "harcelement-scolaire/kit-de-sensibilisation.html"
+  },
+  "harcelement-scolaire/17-ressources.html": {
+   "vers": "aide/ressources.html"
+  },
+  "harcelement-scolaire/18-consolider.html": {
+   "vers": "harcelement-scolaire/consolider.html"
+  },
+  "harcelement-scolaire/methode-et-limites.html": {
+   "vers": "aide/methode-et-limites.html"
+  },
+  "harcelement-scolaire/ethique-et-confidentialite.html": {
+   "vers": "aide/ethique-et-confidentialite.html"
+  }
+ }
 }

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url={{url}}">
+<title>Cette page a changé d'adresse · {{site_title}}</title>
+<link rel="canonical" href="{{canonical}}">
+<link rel="icon" href="{{root}}assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{root}}assets/css/page-simple.css?v={{build_id}}">
+<script src="{{root}}assets/js/boot.js?v={{build_id}}"></script>
+<!-- généré par scripts/build.py : ne pas éditer, modifier « redirections » dans src/site.json -->
+</head>
+<body>
+<main class="card">
+  <h1>Cette page a changé d'adresse</h1>
+  <p>La nouvelle page s'ouvre toute seule. Sinon, suivez le lien.</p>
+  <div class="links">
+    <a id="redir" href="{{url}}" data-ancres="{{ancres}}">{{titre}}</a>{{autres}}
+  </div>
+</main>
+<script src="{{root}}assets/js/redirection.js?v={{build_id}}"></script>
+</body>
+</html>

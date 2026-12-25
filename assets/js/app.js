@@ -187,6 +187,47 @@ scrim && scrim.addEventListener('click', () => { closeRail(); document.dispatchE
 window.addEventListener('popstate', () => { if (rail && rail.classList.contains('open')) { railPushed = false; closeRail(true); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeRail(); closeSettings(); } });
 
+/* ---------- reprise : la progression d'avant les 3 cours, reportée sous les nouveaux noms ----------
+   Les anciens noms portent un numéro (« harcelement-scolaire/01-grandir.html », « quiz:01-grandir »).
+   Une fois reportés ils disparaissent : la reprise ne se fait qu'une fois. */
+function reprendreAncienneProgression() {
+  const ANCIENNE = /^harcelement-scolaire\/(\d\d)-/;
+  const avant = store.get('visited:harcelement-scolaire', []);
+  const vus = new Set(avant.map((p) => (ANCIENNE.exec(p) || [])[1]).filter(Boolean));
+  if (vus.size) {
+    // nouveau module : consulté seulement si tous les anciens modules dont il vient l'ont été
+    const sources = {
+      'comprendre/grandir': '01', 'comprendre/besoins-et-emotions': '02', 'comprendre/adolescence-corps-sommeil-ecrans': '02 10',
+      'comprendre/encadrer-sans-violence': '01 02', 'comprendre/parler-et-ecouter': '12', 'comprendre/traumatisme-et-resilience': '03',
+      'harcelement-scolaire/harcelement-ou-conflit': '04', 'harcelement-scolaire/nommer-la-violence-madagascar': '05',
+      'harcelement-scolaire/selon-l-age': '06', 'harcelement-scolaire/chiffres-et-solidite': '07', 'harcelement-scolaire/consequences': '08',
+      'harcelement-scolaire/qui-est-expose': '09', 'harcelement-scolaire/cyberharcelement': '10', 'harcelement-scolaire/reperer': '11',
+      'harcelement-scolaire/mon-enfant-est-concerne': '13', 'harcelement-scolaire/prevenir-ce-qui-marche': '15',
+      'harcelement-scolaire/kit-de-sensibilisation': '16', 'harcelement-scolaire/consolider': '18',
+      'aide/demander-de-l-aide': '14', 'aide/ressources': '17',
+    };
+    const listes = { 'harcelement-scolaire': avant.filter((p) => !ANCIENNE.test(p)) };
+    Object.entries(sources).forEach(([page, anciens]) => {
+      if (!anciens.split(' ').every((n) => vus.has(n))) return;
+      const cours = page.split('/')[0];
+      listes[cours] = listes[cours] || store.get('visited:' + cours, []);
+      if (!listes[cours].includes(page + '.html')) listes[cours].push(page + '.html');
+    });
+    Object.entries(listes).forEach(([cours, liste]) => store.set('visited:' + cours, liste));
+  }
+  // quiz : un module resté entier garde ses réponses ; un module découpé repart de zéro
+  ['03-traumatisme-et-resilience', '04-harcelement-ou-conflit', '05-nommer-la-violence-madagascar', '06-selon-l-age', '07-chiffres-et-solidite',
+    '08-consequences', '09-qui-est-expose', '11-reperer', '12-parler-et-ecouter', '13-mon-enfant-est-concerne', '14-demander-de-l-aide',
+    '15-prevenir-ce-qui-marche', '16-kit-de-sensibilisation', '17-ressources', '18-consolider'].forEach((ancien) => {
+    const etat = store.get('quiz:' + ancien);
+    if (!etat) return;
+    if (!store.get('quiz:' + ancien.slice(3))) store.set('quiz:' + ancien.slice(3), etat);
+    store.del('quiz:' + ancien);
+  });
+  ['01-grandir', '02-besoins-emotions-corps', '10-ecrans-et-vie-en-ligne'].forEach((ancien) => store.del('quiz:' + ancien));
+}
+reprendreAncienneProgression();
+
 /* ---------- progression ---------- */
 const VISITED_KEY = 'visited:' + SESSION;
 function paintProgress() {

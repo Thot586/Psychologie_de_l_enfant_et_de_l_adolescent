@@ -1,0 +1,82 @@
+{
+ "title": "Savoir quoi répondre, à la maison comme en réunion de parents",
+ "intro": "Quatre situations. Répondez avant de lire la correction : se souvenir activement ancre mieux que relire.",
+ "questions": [
+  {
+   "q": "Rentrée des classes. Six enfants sur quarante n'ont ni chaussures correctes ni goûter, et cela se voit. Vous avez trois minutes avant de commencer l'activité. Quelle conduite protège le mieux ces six-là ?",
+   "o": [
+    "Régler chaque situation à part, plus tard et à voix basse, avec l'enfant ou sa famille.",
+    "Demander à voix haute qui n'a rien apporté, afin d'organiser un partage équitable.",
+    "Expliquer au groupe que la pauvreté n'est pas une honte, en prenant ces enfants en exemple.",
+    "Annoncer devant tous qu'aucune moquerie sur les chaussures ne sera tolérée aujourd'hui."
+   ],
+   "a": 0,
+   "why": [
+    "Oui : ne jamais faire de l'objet manquant un sujet public est la règle qui coûte le moins et protège le plus.",
+    "Non : l'appel à voix haute désigne exactement les six enfants qu'il fallait ne pas désigner, malgré l'intention généreuse du partage.",
+    "Non : le propos est juste mais l'exemple est une exposition ; on parle de dignité en fabriquant une humiliation publique.",
+    "Non : interdire la moquerie en nommant son motif attire l'attention sur les chaussures et indique au groupe où frapper."
+   ],
+   "x": "La pauvreté qui se voit (uniforme trop court, chaussures trouées, pas de goûter) devient un signe que les autres enfants lisent immédiatement. Faim, stigmatisation et harcèlement peuvent se cumuler : chez 1 025 adolescents d'Afrique du Sud, chacun augmentait le risque de trouble psychologique, et certains cumuls le faisaient monter très fort <a class=\"cite\" data-ref=\"cluver2009\"></a>. La règle pratique tient en une phrase : on règle cela à part, à voix basse, plus tard (voir <a href=\"#corps-h\">Le corps qui change</a>).",
+   "kind": "appliquer",
+   "section": "corps-h"
+  },
+  {
+   "q": "Un père vous dit que son fils de 15 ans « fait exprès » de ne pas dormir : il est encore éveillé à 23 heures tous les soirs. Que lui répondez-vous d'abord ?",
+   "o": [
+    "Qu'un adolescent n'a en réalité besoin que de six à sept heures de sommeil, et que ce n'est donc pas très grave",
+    "Qu'il faut confisquer le téléphone chaque soir sans prévenir, jusqu'à ce que l'heure du coucher redevienne raisonnable",
+    "Qu'à la puberté l'heure d'endormissement recule biologiquement, et qu'il faut viser 8 à 10 heures de sommeil par nuit",
+    "Que ce retard vient des réseaux sociaux du soir, et qu'il suffira donc de supprimer les applications du téléphone"
+   ],
+   "a": 2,
+   "why": [
+    "Non : le besoin de sommeil entre 13 et 18 ans reste de 8 à 10 heures ; six ou sept heures, c'est déjà une dette installée.",
+    "Non : la confiscation par surprise fait surtout apparaître un second téléphone caché, et transforme le coucher en terrain de conflit.",
+    "Oui : on nomme le décalage biologique de l'endormissement avant de parler de règles, et on garde le repère des 8 à 10 heures.",
+    "Non : l'usage du soir pèse réellement sur le sommeil, mais tout lui attribuer fait oublier le retard d'horloge interne, qui, lui, ne se supprime pas."
+   ],
+   "x": "Entre 13 et 18 ans le besoin est de 8 à 10 heures par nuit, et la puberté retarde biologiquement l'heure d'endormissement <a class=\"cite\" data-ref=\"paruthi2016,crowley2018\"></a>. À Madagascar, 54,6 % des élèves de 13 à 17 ans dorment moins de huit heures <a class=\"cite\" data-ref=\"who2025\"></a>. Le levier concret n'est pas un discours sur les dangers d'internet mais un lieu de recharge unique hors des chambres, décidé ensemble et valable aussi pour les adultes (voir <a href=\"#sommeil-h\">Le sommeil</a>).",
+   "kind": "comprendre",
+   "section": "sommeil-h"
+  },
+  {
+   "q": "En réunion de parents, une mère brandit un article de journal : « Les réseaux sociaux rendent les jeunes dépressifs. » Quelle réponse est à la fois exacte et crédible ?",
+   "o": [
+    "Le lien existe mais il est très faible, et il va parfois dans les deux sens : un jeune qui va mal peut aussi se réfugier en ligne",
+    "Que rien n'est démontré : les études ne trouvent aucun lien, il s'agit d'une inquiétude d'adultes sur une génération",
+    "C'est exact, et c'est précisément pourquoi il faut supprimer les applications avant que le mal ne soit fait chez son enfant",
+    "Tout dépend du nombre d'heures : au-delà de deux heures d'écran par jour, le risque de dépression augmente nettement"
+   ],
+   "a": 0,
+   "why": [
+    "Oui : des liens petits, parfois dans les deux sens, c'est la formulation qui résistera à l'article contraire que cette mère lira le mois prochain.",
+    "Non : nier tout lien est aussi faux que l'alarmisme ; la relation existe bel et bien, elle est simplement très faible.",
+    "Non : c'est la position alarmiste, celle qui fait perdre toute crédibilité au formateur dès qu'un parent trouve une étude rassurante.",
+    "Non : ce seuil de deux heures n'existe pas dans les données ; le contenu, le contexte et la vulnérabilité préalable semblent compter davantage."
+   ],
+   "x": "Dans les grandes bases de données, le temps d'écran explique moins de 1 % des différences de bien-être <a class=\"cite\" data-ref=\"orben2019\"></a>. Les synthèses qui rassemblent les revues déjà publiées concluent à des liens petits, parfois dans les deux sens, qui semblent dépendre du contenu, du contexte et de la fragilité préalable <a class=\"cite\" data-ref=\"sanders2024,valkenburg2022,odgers2020\"></a>. Dire « les effets moyens sont petits, mais certaines situations sont graves, et voici lesquelles » garde le public et va à l'essentiel (voir <a href=\"#preuves-reseaux-h\">Ce que disent vraiment les preuves</a>).",
+   "kind": "comprendre",
+   "section": "preuves-reseaux-h"
+  },
+  {
+   "q": "Deux jeunes de votre groupe passent chacun trois heures par jour sur leur téléphone. Qu'est-ce qui vous ferait parler d'usage problématique chez l'un d'eux ?",
+   "o": [
+    "Rien de plus : trois heures par jour est déjà le seuil au-delà duquel l'usage devient problématique",
+    "Qu'il consacre ces trois heures aux jeux vidéo, car le jeu rend dépendant bien plus vite que les réseaux sociaux",
+    "Qu'il utilise des applications que ses parents ne connaissent pas, ce qui montre qu'il a des choses à cacher",
+    "Qu'il mente sur son temps passé, s'énerve dès qu'il ne peut pas se connecter et ait laissé tomber le football"
+   ],
+   "a": 3,
+   "why": [
+    "Non : aucun seuil horaire ne fait basculer dans le pathologique, et un usage intensif peut rester parfaitement maîtrisé.",
+    "Non : le jeu vidéo problématique existe, mais c'est la perte de contrôle qui alerte, pas le support choisi par le jeune.",
+    "Non : une application inconnue des parents signale surtout leur méconnaissance des plateformes, pas un usage problématique.",
+    "Oui : mensonges sur le temps passé, irritabilité quand la connexion manque et abandon des autres activités sont trois des cinq signes."
+   ],
+   "x": "Le signal utile n'est pas la durée mais l'usage problématique : perte de contrôle, irritabilité quand on ne peut pas se connecter, mensonges, abandon des autres activités, conflits répétés <a class=\"cite\" data-ref=\"hbsc2024-adolesce,who2024teens,hcsp2021\"></a>. Ces cinq signes se repèrent sans aucun outil, en quelques questions posées calmement. Il n'existe pas de diagnostic scientifiquement reconnu d'« addiction aux écrans », et transformer un adolescent passionné en malade ferme la discussion (voir <a href=\"#usage-problematique-h\">Usage problématique</a>).",
+   "kind": "appliquer",
+   "section": "usage-problematique-h"
+  }
+ ]
+}

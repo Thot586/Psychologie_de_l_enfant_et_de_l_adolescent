@@ -36,9 +36,8 @@ BASE_PATH = json.loads((ROOT / 'src' / 'site.json').read_text(encoding='utf-8'))
 BASE = (sys.argv[1].rstrip('/') + '/') if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else f'http://localhost:{SERVE_PORT}{BASE_PATH}'
 TOUT = '--tout' in sys.argv
 
-PAGES = ['index.html', 'harcelement-scolaire/index.html', 'harcelement-scolaire/04-harcelement-ou-conflit.html',
-         'harcelement-scolaire/07-chiffres-et-solidite.html', 'harcelement-scolaire/14-demander-de-l-aide.html',
-         'harcelement-scolaire/17-ressources.html', 'harcelement-scolaire/methode-et-limites.html',
+PAGES = ['index.html', 'comprendre/index.html', 'harcelement-scolaire/index.html', 'aide/index.html', 'harcelement-scolaire/harcelement-ou-conflit.html',
+         'harcelement-scolaire/chiffres-et-solidite.html', 'aide/demander-de-l-aide.html', 'aide/ressources.html', 'aide/methode-et-limites.html',
          'glossaire.html', 'references.html']
 
 # Mesure exécutée dans la page. Retourne un échec par signature (rôle, couleur, fond), pas par élément.
