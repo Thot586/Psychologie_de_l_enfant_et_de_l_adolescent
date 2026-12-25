@@ -11,7 +11,7 @@
     {
       "sit": "Une fille de 11 ans a mal au ventre chaque dimanche soir depuis six semaines, et seulement le dimanche soir.",
       "a": 1,
-      "why": "La régularité et le lien avec le retour à l'école font de cette plainte physique un signal, pas une maladie. Un seul indice ne conclut à rien : il faut croiser avec ce que disent l'école, la fratrie et l'enfant lui-même.",
+      "why": "La régularité et le lien avec le retour à l'école font de cette plainte physique un signal. Un soignant vérifie aussi qu'il n'y a pas de maladie. Un seul indice ne conclut à rien : il faut croiser avec ce que disent l'école, la fratrie et l'enfant lui-même.",
       "crit": { "rep": true, "pow": false, "ret": true }
     },
     {
@@ -29,7 +29,7 @@
     {
       "sit": "Un garçon de 14 ans dit à son entraîneur qu'il « n'a plus envie de rien » et qu'il « ne servirait à personne de toute façon ».",
       "a": 2,
-      "why": "Ces mots expriment une souffrance qui peut aller jusqu'aux idées suicidaires : on ne remet pas cette conversation à plus tard. On reste avec lui, on lui demande simplement et directement ce qu'il pense faire, et on l'accompagne le jour même vers un adulte responsable et vers des soins.",
+      "why": "Ces mots expriment une souffrance qui peut aller jusqu'aux idées suicidaires : on ne remet pas cette conversation à plus tard. On reste avec lui, on lui demande simplement et directement ce qu'il pense faire, et on l'accompagne sans attendre, le jour même, vers un adulte responsable et un soignant. Projet, moment prévu, blessure, ingestion ou simple doute : urgences ou hôpital tout de suite.",
       "crit": { "rep": false, "pow": false, "ret": true }
     },
     {
@@ -41,7 +41,7 @@
     {
       "sit": "Une élève de 16 ans découvre qu'une photo intime d'elle circule dans un groupe de discussion de la classe.",
       "a": 2,
-      "why": "La diffusion d'une image intime d'une mineure est une infraction et le retentissement peut être immédiat. On protège d'abord : on ne rediffuse pas l'image, on conserve les traces de la conversation sans conserver l'image, on prévient l'établissement et on signale.",
+      "why": "La diffusion d'une image intime d'une mineure est une infraction et le retentissement peut être immédiat. On protège d'abord : on ne rediffuse pas l'image, on conserve les traces de la conversation sans conserver l'image, on prévient l'établissement et on signale. Si elle parle de mourir, on ne la laisse pas seule et on l'accompagne vers un soignant sans attendre, le jour même.",
       "crit": { "rep": false, "pow": true, "ret": true }
     },
     {

@@ -137,7 +137,7 @@
  "cerveau-deux-vitesses": {
   "type": "curves",
   "title": "Les deux vitesses du cerveau adolescent (schéma qualitatif)",
-  "desc": "Deux courbes sans unité sur un axe des âges de 10 à 25 ans : la sensibilité à la récompense et au regard des pairs monte vite dès la puberté, culmine vers 15-17 ans puis redescend lentement ; le contrôle de soi monte lentement et régulièrement jusque vers 20-25 ans. L'écart entre les deux, entre 13 et 20 ans, est étiqueté écart de maturité. Schéma qualitatif d'après le modèle à deux systèmes (Shulman et al., 2016 ; Icenogle et al., 2019) : il explique une vulnérabilité et un besoin de cadre, il ne déresponsabilise personne.",
+  "desc": "Deux courbes sans unité sur un axe des âges de 10 à 25 ans : la sensibilité à la récompense et au regard des pairs monte vite dès la puberté, culmine vers 15-17 ans puis redescend lentement ; le contrôle de soi monte lentement et régulièrement jusque vers 20-25 ans. L'écart entre les deux, entre 13 et 20 ans, est étiqueté écart de maturité. Schéma qualitatif d'après le modèle à deux systèmes, débattu (Shulman et al., 2016 ; Icenogle et al., 2019 ; Romer et al., 2017) : il explique une vulnérabilité et un besoin de cadre, il ne déresponsabilise personne.",
   "x": {
    "start": 10,
    "end": 25,
@@ -237,12 +237,12 @@
     ]
    }
   ],
-  "note": "Schéma qualitatif, pas des mesures. Vers 16 ans, les capacités de raisonnement approchent celles de l'adulte ; la maturité psychosociale progresse encore entre 18 et 21 ans (Icenogle et al., 2019). Il explique une vulnérabilité et un besoin de cadre ; il ne déresponsabilise personne."
+  "note": "Schéma qualitatif, pas des mesures, d'après un modèle débattu (Romer et al., 2017). Vers 16 ans, les capacités de raisonnement approchent celles de l'adulte ; la maturité psychosociale progresse encore entre 18 et 21 ans (Icenogle et al., 2019). Il explique une vulnérabilité et un besoin de cadre ; il ne déresponsabilise personne."
  },
  "normal-vs-alerte": {
   "type": "grid",
   "title": "Comportement attendu ou signal d'alerte : ce n'est pas le comportement qui alerte, c'est la trajectoire",
-  "desc": "Grille par tranche d'âge : comportements attendus à 2-5 ans (colères, morsures, peurs du noir), 6-8 ans (mensonges, disputes, peur de l'école les premiers jours), 9-12 ans (souci de l'apparence, secrets, contestation des règles), 13-18 ans (opposition, besoin d'intimité, coucher tardif). Pour tous les âges, trois critères d'alerte communs : cela dure dans le temps, l'enfant perd des acquis déjà installés, le sommeil, l'école, les repas ou les relations en souffrent. Règle d'orientation : des signes dans au moins deux domaines de vie, qui durent, justifient un avis (HAS, 2020).",
+  "desc": "Grille par tranche d'âge : comportements attendus à 2-5 ans (colères, morsures, peurs du noir), 6-8 ans (mensonges, disputes, peur de l'école les premiers jours), 9-12 ans (souci de l'apparence, secrets, contestation des règles), 13-18 ans (opposition, besoin d'intimité, coucher tardif). Pour tous les âges, trois critères d'alerte communs : cela dure dans le temps, l'enfant perd des acquis déjà installés, le sommeil, l'école, les repas ou les relations en souffrent. Un seul de ces trois signes justifie de demander un avis ; une perte d'acquis demande un examen sans attendre (HAS, 2020).",
   "cols": [
    "Comportements attendus à cet âge"
   ],
@@ -272,7 +272,7 @@
     ]
    }
   ],
-  "note": "Le comportement seul n'alerte pas ; sa durée, la perte d'acquis et le retentissement sur la vie quotidienne, oui (HAS, 2020 ; OMS, 2025). Des signes dans au moins deux domaines de vie, qui durent : demander un avis",
+  "note": "Le comportement seul n'alerte pas ; sa durée, la perte d'acquis et le retentissement sur la vie quotidienne, oui (HAS, 2020 ; OMS, 2025). Un seul de ces signes suffit pour demander un avis ; une perte d'acquis demande un examen sans attendre",
   "aside": {
    "title": "Ce qui doit alerter, à tout âge",
    "lines": [
@@ -358,7 +358,7 @@
  "calendrier-puberte": {
   "type": "timeline",
   "title": "La puberté n'arrive pas au même moment pour tout le monde",
-  "desc": "Deux bandes sur un axe de 7 à 18 ans : chez les filles, le début de la puberté se situe en moyenne entre 8 et 13 ans ; chez les garçons, entre 9 et 14 ans ; le processus se poursuit plusieurs années. Dans une même classe de 11 ans, certains ont déjà terminé leur poussée, d'autres n'ont pas commencé. Être en avance ou en retard sur son groupe expose davantage aux moqueries, à un regard sexualisé et aux difficultés psychologiques (Patton et Viner, 2007 ; Sawyer et al., 2018).",
+  "desc": "Deux bandes sur un axe de 7 à 18 ans : chez les filles, le début de la puberté se situe le plus souvent entre 8 et 13 ans ; chez les garçons, entre 9 et 14 ans ; le processus se poursuit plusieurs années. Dans une même classe de 11 ans, certains ont déjà terminé leur poussée, d'autres n'ont pas commencé. Être en avance ou en retard sur son groupe peut exposer davantage aux moqueries, à un regard sexualisé et aux difficultés psychologiques (Patton et Viner, 2007 ; Sawyer et al., 2018).",
   "axis": {
    "start": 7,
    "end": 18,
@@ -416,13 +416,13 @@
     "tone": "b"
    }
   ],
-  "note": "Être en avance ou en retard sur son groupe expose davantage aux moqueries, à un regard sexualisé et aux difficultés psychologiques.",
+  "note": "Être en avance ou en retard sur son groupe peut exposer davantage aux moqueries, à un regard sexualisé et aux difficultés psychologiques.",
   "source": "Patton et Viner, 2007 ; Sawyer et al., 2018"
  },
  "fourche-comportement": {
   "type": "fork",
   "title": "Deux lectures du même comportement, deux résultats",
-  "desc": "Un élève de 9 ans refuse de rendre son cahier et répond mal. Lecture par le caractère : je vois un enfant insolent, je punis physiquement ou j'humilie devant la classe, il obéit sur l'instant ; à moyen terme, plus d'agressivité et de troubles du comportement, aucun gain durable d'obéissance, et l'enfant apprend que le plus fort a le droit de faire mal (Gershoff et Grogan-Kaylor, 2016 ; Heilmann et al., 2021). Lecture par le besoin : je vois un enfant qui ne veut pas montrer un cahier vide, je l'écarte du regard du groupe, je nomme l'émotion, je demande ce qui bloque, je pose une règle annoncée et une réparation ; à moyen terme, la règle tient, l'enfant sait quoi refaire, le lien est préservé (Jeong et al., 2021).",
+  "desc": "Un élève de 9 ans refuse de rendre son cahier et répond mal. Lecture par le caractère : je vois un enfant insolent, je punis physiquement ou j'humilie devant la classe, il n'obéit pas mieux pour autant ; à moyen terme, plus d'agressivité et de troubles du comportement, aucun gain durable d'obéissance, et l'enfant apprend que le plus fort a le droit de faire mal (Gershoff et Grogan-Kaylor, 2016 ; Heilmann et al., 2021). Lecture par le besoin : je vois un enfant qui ne veut pas montrer un cahier vide, je l'écarte du regard du groupe, je nomme l'émotion, je demande ce qui bloque, je pose une règle annoncée et une réparation ; à moyen terme, la règle tient, l'enfant sait quoi refaire, le lien est préservé (Jeong et al., 2021).",
   "root": {
    "title": "Un élève de 9 ans refuse de rendre son cahier et répond mal",
    "lines": [],
@@ -433,7 +433,7 @@
     "title": "Lecture par le caractère",
     "tone": "",
     "lines": [
-     "Je vois un enfant insolent → je punis physiquement ou j'humilie devant la classe → il obéit sur l'instant.",
+     "Je vois un enfant insolent → je punis physiquement ou j'humilie devant la classe → il n'obéit pas mieux pour autant.",
      "À moyen terme : plus d'agressivité, aucun gain durable, et l'enfant apprend que le plus fort a le droit de faire mal (Gershoff et Grogan-Kaylor, 2016 ; Heilmann et al., 2021)."
     ]
    },
@@ -452,7 +452,7 @@
  "stress-tampon": {
   "type": "columns",
   "title": "Stress positif, stress tolérable, stress toxique : ce qui change, c'est la protection",
-  "desc": "Trois colonnes. Stress positif : brève difficulté surmontée, montée modérée de l'activation et retour rapide au calme, un adulte présent. Stress tolérable : événement grave amorti par des adultes soutenants, montée forte, retour plus lent mais complet. Stress toxique : adversité prolongée sans protection relationnelle, activation qui ne redescend pas, place de l'adulte vide. Ce n'est pas l'événement seul, c'est l'événement moins la protection relationnelle (Harvard Center on the Developing Child ; Masten et Barnes, 2018 ; Bethell et al., 2019).",
+  "desc": "Trois colonnes. Stress positif : brève difficulté surmontée, montée modérée de l'activation et retour rapide au calme, un adulte présent. Stress tolérable : événement grave amorti par des adultes soutenants, montée forte, retour plus lent mais complet. Stress toxique : adversité prolongée sans protection relationnelle, activation qui ne redescend pas, place de l'adulte vide. L'événement ne décide pas de tout : la protection compte beaucoup (Harvard Center on the Developing Child ; Masten et Barnes, 2018 ; Bethell et al., 2019).",
   "columns": [
    {
     "title": "Stress positif",
@@ -482,7 +482,7 @@
     ]
    }
   ],
-  "note": "Ce n'est pas l'événement seul, c'est l'événement moins la protection relationnelle : un adulte fiable transforme un stress potentiellement toxique en stress tolérable.",
+  "note": "L'événement ne décide pas de tout. Un adulte fiable peut rendre tolérable un stress qui serait sinon toxique.",
   "source": "Harvard Center on the Developing Child ; Masten et Barnes, 2018"
  },
  "de-l-evenement-a-la-trace": {
@@ -563,7 +563,7 @@
  "cercles-resilience": {
   "type": "rings",
   "title": "Où se fabrique la résilience",
-  "desc": "Cinq cercles emboîtés, l'influence circulant dans les deux sens. Au centre, l'enfant : autorégulation, sentiment d'efficacité, sens donné à l'expérience. Puis la famille et la famille élargie ; l'école et les pairs, avec un enseignant de confiance et au moins un ami ; la communauté : voisinage, communauté religieuse, association ; le système : santé, protection de l'enfance. La résilience se fabrique surtout dans les cercles extérieurs, autour de l'enfant (Masten et Barnes, 2018 ; Ungar, 2011). À Madagascar, les ressources communautaires nommées relèvent de l'opinion d'expert : aucune étude locale ne les a mesurées.",
+  "desc": "Cinq cercles emboîtés, l'influence circulant dans les deux sens. Au centre, l'enfant : autorégulation, sentiment d'efficacité, sens donné à l'expérience. Puis la famille et la famille élargie ; l'école et les pairs, avec un enseignant de confiance et au moins un ami ; la communauté : voisinage, communauté religieuse, association ; le système : santé, protection de l'enfance. La résilience se fabrique aussi beaucoup dans les cercles extérieurs, autour de l'enfant (Masten et Barnes, 2018 ; Ungar, 2011). À Madagascar, les ressources communautaires nommées relèvent de l'opinion d'expert : aucune étude locale ne les a mesurées.",
   "rings": [
    {
     "title": "L'enfant",
@@ -601,12 +601,12 @@
     ]
    }
   ],
-  "note": "L'influence circule dans les deux sens ; la résilience se fabrique surtout autour de l'enfant (Masten et Barnes, 2018 ; Ungar, 2011). Ressources malagasy : opinion d'expert, non mesurées localement."
+  "note": "L'influence circule dans les deux sens ; la résilience se fabrique aussi beaucoup autour de l'enfant (Masten et Barnes, 2018 ; Ungar, 2011). Ressources malagasy : opinion d'expert, non mesurées localement."
  },
  "quand-orienter": {
   "type": "flow",
   "title": "Quand orienter, et vers quoi",
-  "desc": "Organigramme, dans l'ordre : la sécurité n'est pas assurée → arrêt immédiat de l'exposition avant toute autre démarche ; idées suicidaires ou automutilations → ne pas laisser seul, retirer les moyens de se blesser, accompagner sans attendre vers un service d'urgence ou de psychiatrie ; symptômes persistant au-delà d'un mois, déscolarisation, consommation de substances ou régression durable → orientation vers un professionnel formé à la psychothérapie centrée sur le trauma, ou à défaut vers un soignant formé au programme de l'OMS pour les non-spécialistes ; aucun de ces signes → surveillance active avec soutien de l'entourage et date de réévaluation (NICE, 2018 ; OMS mhGAP, 2023 ; Inserm, 2020).",
+  "desc": "Organigramme, dans l'ordre : la sécurité n'est pas assurée → arrêt immédiat de l'exposition avant toute autre démarche ; idées suicidaires ou automutilations → ne pas laisser seul, retirer les moyens de se blesser, accompagner vers un soignant le jour même ; projet, moment prévu, blessure, ingestion ou doute : urgences ou hôpital tout de suite ; symptômes persistant au-delà d'un mois, déscolarisation, consommation de substances ou régression durable → orientation vers un professionnel formé à la psychothérapie centrée sur le trauma, ou à défaut vers un soignant formé au programme de l'OMS pour les non-spécialistes ; aucun de ces signes → surveillance active avec soutien de l'entourage et date de réévaluation (NICE, 2018 ; OMS mhGAP, 2023 ; Inserm, 2020).",
   "steps": [
    {
     "title": "La sécurité est-elle assurée ?",
@@ -629,7 +629,7 @@
       "title": "Oui : ne pas laisser seul",
       "tone": "b",
       "lines": [
-       "retirer les moyens de se blesser, accompagner sans attendre vers un service d'urgence ou de psychiatrie"
+       "retirer les moyens de se blesser, voir un soignant le jour même ; projet, moment prévu, blessure, ingestion ou doute : urgences tout de suite"
       ]
      }
     ]
@@ -730,7 +730,7 @@
  "fratrie-refuge-venn": {
   "type": "venn2",
   "title": "Quand il n'y a plus de refuge",
-  "desc": "Deux disques qui se recouvrent : harcelé à l'école, et harcelé par un frère, une sœur ou un enfant de la maison. L'intersection : plus aucun lieu sûr, détresse émotionnelle nettement plus forte. Le harcèlement dans la fratrie augmente la probabilité d'être ensuite impliqué dans le harcèlement entre camarades (Wolke, Tippett et Dantchev, 2015 ; Dantchev et Wolke, 2019 : cohorte de 6 988 jeunes, rapports de cotes 1,74 pour les conduites antisociales et 3,05 pour le cumul maison et école). Ces résultats viennent de cohortes britanniques ; aucune donnée malagasy n'existe sur la fratrie.",
+  "desc": "Deux disques qui se recouvrent : harcelé à l'école, et harcelé par un frère, une sœur ou un enfant de la maison. L'intersection : plus aucun lieu sûr, détresse émotionnelle nettement plus forte. Le harcèlement dans la fratrie est lié à un risque plus élevé d'être ensuite impliqué entre camarades (Wolke, Tippett et Dantchev, 2015 ; Dantchev et Wolke, 2019 : cohorte de 6 988 jeunes, rapports de cotes 1,74 pour les conduites antisociales et 3,05 pour le cumul maison et école). Ces résultats viennent de cohortes britanniques ; aucune donnée malagasy n'existe sur la fratrie.",
   "sets": [
    {
     "label": "Harcelé à l'école",
@@ -749,7 +749,7 @@
     "label": "détresse émotionnelle nettement plus forte"
    }
   ],
-  "note": "Le harcèlement dans la fratrie augmente la probabilité d'être impliqué ensuite entre camarades (Wolke et al., 2015 ; Dantchev et Wolke, 2019, cohorte britannique de 6 988 jeunes). Lacune : aucune donnée malagasy sur la fratrie."
+  "note": "Le harcèlement dans la fratrie est lié à un risque plus élevé d'être impliqué ensuite entre camarades (Wolke et al., 2015 ; Dantchev et Wolke, 2019, cohorte britannique de 6 988 jeunes). Lacune : aucune donnée malagasy sur la fratrie."
  },
  "mots-et-criteres": {
   "type": "grid",
@@ -823,7 +823,7 @@
   "type": "timeline",
   "scroll": true,
   "title": "L'école malagasy et ses habitudes de discipline : deux siècles",
-  "desc": "Frise à jalons : 1810-1828, écoles des missions protestantes britanniques sous Radama Ier, naissance de l'école à Madagascar ; 1899, obligation scolaire proclamée par Gallieni, école coloniale formant des auxiliaires de l'administration, hiérarchies entre enseignants selon le sexe et l'origine ; années 1940, école missionnaire prise entre christianiser, franciser, malgachiser ; années 1970, malgachisation de l'enseignement ; 1996, arrêté ministériel 5246-96 MEN interdisant le châtiment corporel à l'école, complété par une note de 2017 ; 2018, étude nationale sur les violences envers les enfants ; 2025, première enquête GSHS. Le châtiment corporel reste licite au domicile (Rakotozafindrasambo, 2022 ; Duteil, 2011 ; Rosnes, 2017 ; Koerner, 1999 ; Randriamasinony, 2007 ; End Corporal Punishment, 2019 ; IBCR et UNICEF, 2018 ; OMS, 2025).",
+  "desc": "Frise à jalons : 1810-1828, écoles des missions protestantes britanniques sous Radama Ier, naissance de l'école à Madagascar ; 1899, obligation scolaire proclamée par Gallieni, école coloniale formant des auxiliaires de l'administration, hiérarchies entre enseignants selon le sexe et l'origine ; années 1940, école missionnaire prise entre christianiser, franciser, malgachiser ; années 1970, malgachisation de l'enseignement ; 1996, arrêté ministériel 5246-96 MEN sur le châtiment corporel à l'école, complété par une note de 2017, interdiction explicite à confirmer ; 2018, étude nationale sur les violences envers les enfants ; 2025, première enquête GSHS. Le châtiment corporel reste licite au domicile (Rakotozafindrasambo, 2022 ; Duteil, 2011 ; Rosnes, 2017 ; Koerner, 1999 ; Randriamasinony, 2007 ; End Corporal Punishment, 2019 ; IBCR et UNICEF, 2018 ; OMS, 2025).",
   "axis": {
    "start": 1800,
    "end": 2030,
@@ -863,7 +863,7 @@
    },
    {
     "at": 1996,
-    "label": "Arrêté 5246-96 : châtiment corporel interdit à l'école ; note de 2017",
+    "label": "Arrêté 5246-96 sur le châtiment corporel à l'école ; note de 2017",
     "tone": "p"
    },
    {
@@ -877,7 +877,7 @@
     "tone": "a"
    }
   ],
-  "note": "Le châtiment corporel reste licite au domicile. Sources : Rakotozafindrasambo (2022) ; Duteil (2011) ; Rosnes (2017) ; Koerner (1999) ; Randriamasinony (2007) ; End Corporal Punishment (2019) ; IBCR et UNICEF (2018) ; OMS (2025)."
+  "note": "Le châtiment corporel reste licite au domicile. Son interdiction explicite à l'école reste à confirmer. Sources : Rakotozafindrasambo (2022) ; Duteil (2011) ; Rosnes (2017) ; Koerner (1999) ; Randriamasinony (2007) ; End Corporal Punishment (2019) ; IBCR et UNICEF (2018) ; OMS (2025)."
  },
  "fihavanana-deux-effets": {
   "type": "fork",
@@ -957,7 +957,7 @@
     ]
    }
   ],
-  "note": "Un dispositif communautaire n'est pas automatiquement protecteur : un dina peut être capté par les puissants du lieu (Klein, 2024). On peut prier et consulter : ne demandez jamais à une famille de choisir (Bakohariliva et al., 2018). Le 147 signale et oriente ; ce n'est pas une ligne de crise."
+  "note": "Un dispositif communautaire n'est pas automatiquement protecteur : un dina peut être capté par les puissants du lieu (Klein, 2024). On peut prier et consulter : ne demandez jamais à une famille de choisir. Le 147 signale et oriente ; ce n'est pas une ligne de crise."
  },
  "etic-emic-croisement": {
   "type": "venn2",
@@ -989,7 +989,7 @@
  "courbes-victimisation-age": {
   "type": "curves",
   "title": "Ce qui baisse et ce qui ne baisse pas quand l'âge augmente (allure générale)",
-  "desc": "Deux courbes qualitatives de 11 à 15 ans, sans échelle chiffrée : déclarer être harcelé décroît avec l'âge ; déclarer harceler les autres reste stable ou augmente légèrement, surtout chez les garçons (Craig et al., 2009, enquêtes auprès d'élèves de 11, 13 et 15 ans dans une quarantaine de pays). Les formes changent : physique dominant chez les plus jeunes, indirect (rumeurs, mise à l'écart) au milieu, en ligne et à connotation sexuelle chez les plus âgés (López-Castro et al., 2023). Allure générale observée dans les enquêtes internationales ; pas de valeurs malagasy.",
+  "desc": "Deux courbes qualitatives de 11 à 15 ans, sans échelle chiffrée : déclarer être harcelé décroît avec l'âge ; déclarer harceler les autres reste stable ou augmente légèrement, surtout chez les garçons (Craig et al., 2009, enquêtes auprès d'élèves de 11, 13 et 15 ans dans une quarantaine de pays). Les formes changent : les coups sont plus visibles chez les plus jeunes, les formes indirectes et le numérique prennent plus de place ensuite ; les atteintes en ligne reculent moins avec l'âge (López-Castro et al., 2023). Allure générale observée dans les enquêtes internationales ; pas de valeurs malagasy.",
   "x": {
    "start": 11,
    "end": 15,
@@ -998,7 +998,7 @@
     13,
     15
    ],
-   "label": "âge (années) · formes : physique → indirect (rumeurs, mise à l'écart) → en ligne, sexuel"
+   "label": "âge (années) · formes : plus de coups au début, plus d'indirect et de numérique ensuite"
   },
   "y_label": "allure, sans échelle",
   "series": [
@@ -1099,7 +1099,7 @@
   "type": "columns",
   "arrows": false,
   "title": "Deux enfants qui harcèlent, deux réponses différentes",
-  "desc": "Deux colonnes. Profil 1 : comprend mal les intentions des autres, rejeté par les camarades, frappe et bouscule ; il a besoin d'apprendre à lire les autres et d'être réintégré dans un groupe (Zhou et al., 2024). Profil 2 : lit très bien les relations, choisit sa cible, son moment, ses alliés, organise l'exclusion et dirige les autres ; il a besoin d'un cadre, de conséquences et d'une réparation (Sutton et al., 1999). Comprendre autrui n'est pas être bienveillant.",
+  "desc": "Deux colonnes. Profil 1 : comprend mal les intentions des autres, rejeté par les camarades, frappe et bouscule ; il a besoin d'apprendre à lire les autres et d'être réintégré dans un groupe (Zhou et al., 2024, enfants d'âge préscolaire). Profil 2 : lit très bien les relations, choisit sa cible, son moment, ses alliés, organise l'exclusion et dirige les autres ; il a besoin d'un cadre, de conséquences et d'une réparation (Sutton et al., 1999). Comprendre autrui n'est pas être bienveillant.",
   "columns": [
    {
     "title": "Comprend mal les autres",
@@ -1108,7 +1108,7 @@
      "1. comprend mal les intentions des autres",
      "2. rejeté par les camarades",
      "3. frappe, bouscule",
-     "→ a besoin d'apprendre à lire les autres et d'être réintégré dans un groupe (Zhou et al., 2024)"
+     "→ a besoin d'apprendre à lire les autres et d'être réintégré dans un groupe (Zhou et al., 2024, enfants d'âge préscolaire)"
     ]
    },
    {
@@ -1123,7 +1123,7 @@
    }
   ],
   "note": "Comprendre autrui n'est pas être bienveillant : il n'existe pas un profil unique de harceleur.",
-  "source": "Sutton et al., 1999"
+  "source": "Zhou et al., 2024 ; Sutton et al., 1999"
  },
  "boucle-escalade-desescalade": {
   "type": "cycle",
@@ -1251,7 +1251,7 @@
   "type": "columns",
   "arrows": false,
   "title": "Le harcèlement est une scène avec un public",
-  "desc": "Quatre rôles autour de l'auteur et de la victime, d'après Salmivalli et al. (1996) : les assistants aident l'auteur ; les renforçateurs rient et encouragent ; les spectateurs passifs, dont le silence vaut permission ; les défenseurs protègent la victime. Faire basculer les témoins vers la défense est le levier central des programmes efficaces.",
+  "desc": "Quatre rôles autour de l'auteur et de la victime, d'après Salmivalli et al. (1996) : les assistants aident l'auteur ; les renforçateurs rient et encouragent ; les spectateurs passifs, dont le silence vaut permission ; les défenseurs protègent la victime. Amener les témoins à soutenir la victime est un levier que vise le programme KiVa.",
   "columns": [
    {
     "title": "Assistants",
@@ -1286,13 +1286,13 @@
     ]
    }
   ],
-  "note": "Au centre de la scène : la victime et l'auteur. Faire basculer les témoins vers la défense est le levier central.",
+  "note": "Au centre de la scène : la victime et l'auteur. Amener les témoins à soutenir la victime est un levier visé par KiVa.",
   "source": "Salmivalli et al., 1996 ; Kärnä et al., 2011"
  },
  "modele-ecologique": {
   "type": "rings",
   "title": "Quatre couches : l'enfant, la famille, l'école, la société",
-  "desc": "Quatre anneaux concentriques : l'enfant (tempérament, handicap, statut), la famille (soutien, violence, enfants confiés), l'école (surveillance, classes surchargées, adultes formés), la société (pauvreté, normes, lois). Les facteurs de l'enfant et de la famille sont documentés par des études solides ; ceux de l'école et de la société à Madagascar relèvent souvent de l'hypothèse.",
+  "desc": "Quatre anneaux concentriques : l'enfant (tempérament, handicap, statut), la famille (soutien, violence, enfants confiés), l'école (surveillance, classes surchargées, adultes formés), la société (pauvreté, normes, lois). Les facteurs de l'enfant et de la famille reposent sur des associations bien documentées, souvent modestes ; ceux de l'école et de la société à Madagascar relèvent souvent de l'hypothèse.",
   "rings": [
    {
     "title": "L'enfant",
@@ -1323,13 +1323,13 @@
     ]
    }
   ],
-  "note": "Niveau de preuve : données solides pour l'enfant et la famille ; hypothèses pour l'école et la société à Madagascar.",
+  "note": "Niveau de preuve : associations documentées pour l'enfant et la famille ; hypothèses pour l'école et la société à Madagascar.",
   "source": "Schéma construit pour ce site"
  },
  "triangle-3r": {
   "type": "triangle",
   "title": "Les 3 R : Répétition, Rapport de force, Retentissement",
-  "desc": "Triangle avec un R à chaque sommet et une question en langage courant : Répétition, est-ce que ça se reproduit ? Rapport de force, l'enfant peut-il se défendre à armes égales ? Retentissement, souffre-t-il, évite-t-il, ses résultats chutent-ils ? Au centre : harcèlement présumé si les trois sont présents.",
+  "desc": "Triangle avec un R à chaque sommet et une question en langage courant : Répétition, est-ce que ça se reproduit ? Rapport de force, l'enfant peut-il se défendre à armes égales ? Retentissement, souffre-t-il, évite-t-il, ses résultats chutent-ils ? Au centre : harcèlement probable si répétition et rapport de force sont réunis ; le retentissement dit l'urgence.",
   "vertices": [
    {
     "title": "Répétition",
@@ -1345,9 +1345,10 @@
    }
   ],
   "center": {
-   "title": "Harcèlement présumé",
+   "title": "Harcèlement probable",
    "lines": [
-    "si les trois sont présents"
+    "si répétition et",
+    "déséquilibre"
    ],
    "tone": "b"
   },
@@ -1357,7 +1358,7 @@
  "arbre-decisionnel": {
   "type": "flow",
   "title": "Du signal au signalement",
-  "desc": "Organigramme en six étapes : signal repéré ; entretien avec l'enfant, répétition, rapport de force et retentissement ? si non, conflit ou agression isolée : médiation éducative, suivi, réévaluation datée ; si oui, danger immédiat ? (idées suicidaires, violences sexuelles ou graves) si oui, urgence : ne pas laisser seul, mettre à l'abri, accompagner vers les soins, signaler ; sinon plan d'action coordonné (école, protection de la victime, travail avec l'auteur, témoins, parents) ; signalement selon le cas (Réseau de Protection de l'Enfant, 147, arozaza.mg si dimension en ligne ou sexuelle) ; suivi et réévaluation datés.",
+  "desc": "Organigramme en six étapes : signal repéré ; entretien avec l'enfant, répétition et rapport de force ? le retentissement dit l'urgence, son absence apparente n'écarte pas le harcèlement ; si non, conflit ou agression isolée : médiation éducative, suivi, réévaluation datée ; si oui, danger immédiat ? (idées suicidaires, violences sexuelles ou graves) si oui, urgence : ne pas laisser seul, mettre à l'abri, accompagner vers un soignant le jour même, signaler ; en cas de projet, de moment prévu, de blessure, d'ingestion ou de simple doute, urgences ou hôpital tout de suite ; urgence médicale au 124, sinon à l'hôpital le plus proche ; sinon plan d'action coordonné (école, protection de la victime, travail avec l'auteur, témoins, parents) ; signalement selon le cas (Réseau de Protection de l'Enfant, 147, police ou gendarmerie, Centre Vonjy si violence sexuelle, arozaza.mg à vérifier avant de le donner) ; suivi et réévaluation datés.",
   "steps": [
    {
     "title": "Signal repéré",
@@ -1367,9 +1368,11 @@
     ]
    },
    {
-    "title": "Entretien avec l'enfant : répétition, rapport de force, retentissement ?",
+    "title": "Entretien avec l'enfant : répétition et déséquilibre ?",
     "tone": "p",
-    "lines": [],
+    "lines": [
+     "le retentissement dit l'urgence"
+    ],
     "branches": [
      {
       "title": "Non : conflit ou agression isolée",
@@ -1403,7 +1406,9 @@
       "title": "Oui : urgence",
       "tone": "b",
       "lines": [
-       "ne pas laisser seul, mettre à l'abri, accompagner vers les soins, signaler"
+       "ne pas laisser seul, mettre à l'abri, voir un soignant le jour même, signaler",
+       "projet, moment prévu, blessure, ingestion ou doute : urgences tout de suite",
+       "urgence médicale : 124, sinon l'hôpital le plus proche"
       ]
      }
     ]
@@ -1419,7 +1424,8 @@
     "title": "Signalement selon le cas",
     "tone": "p",
     "lines": [
-     "Réseau de Protection de l'Enfant ; 147 ; arozaza.mg si dimension en ligne ou sexuelle"
+     "Réseau de Protection de l'Enfant ; 147 ; police ou gendarmerie",
+     "Centre Vonjy si violence sexuelle ; arozaza.mg, à vérifier avant de le donner"
     ]
    },
    {
@@ -1430,7 +1436,7 @@
     ]
    }
   ],
-  "note": "Le 147 signale et oriente ; en cas d'idées suicidaires, la conduite est d'accompagner l'enfant vers un service d'urgence ou de psychiatrie.",
+  "note": "Idées suicidaires : un soignant le jour même. Projet, moment prévu, blessure, ingestion ou doute : urgences tout de suite. Le 147 signale et oriente.",
   "source": "Schéma construit pour ce site"
  },
  "cinq-questions-chiffre": {
@@ -1682,7 +1688,7 @@
  "jalons-sources-malagasy": {
   "type": "timeline",
   "title": "Ce dont on dispose à Madagascar, et depuis quand",
-  "desc": "Frise de 2010 à 2028 portant cinq sources malagasy, chacune avec sa date, ce qu'elle mesure et son niveau de preuve. 2012, enquête par grappes dans les régions du Sud : 64 % des enfants de 2 à 14 ans punis physiquement dans le mois et 84 % soumis à une punition physique ou psychologique, preuve établie (INSTAT et UNICEF, 2013 ; End Corporal Punishment, 2019). 2018, étude nationale sur les violences envers les enfants, 2 523 personnes et 701 jeunes sur 12 sites : plus d'un jeune sur deux déclare au moins une violence en milieu scolaire, preuve établie (IBCR et UNICEF, 2018). 2025, enquête scolaire nationale auprès de 2 440 élèves de 38 écoles : 27,2 % harcelés et 10,5 % cyberharcelés, preuve établie (OMS, 2025). 2026, enquête nationale auprès de 19 785 ménages dans les 23 régions : environ 85 % des enfants subissent une discipline violente, preuve établie (INSTAT et UNICEF, 2026). 2025, chiffre de presse de 58 %, méthode non publiée et aucun rapport primaire retrouvé, preuve faible (L'Express de Madagascar, 2025 ; Newsmada, 2024). Une bande traverse toute la frise : aucune publication scientifique malagasy sur le harcèlement entre élèves n'a pu être identifiée.",
+  "desc": "Frise de 2010 à 2028 portant cinq sources malagasy, chacune avec sa date, ce qu'elle mesure et son niveau de preuve. 2012, enquête par grappes dans les régions du Sud : 64 % des enfants de 2 à 14 ans punis physiquement dans le mois et 84 % soumis à une punition physique ou psychologique, preuve établie (INSTAT et UNICEF, 2013 ; End Corporal Punishment, 2019). 2018, étude nationale sur les violences envers les enfants, 2 523 personnes sur 12 sites, échantillon non représentatif : environ un jeune sur deux déclare des violences en milieu scolaire, preuve faible (IBCR et UNICEF, 2018). 2025, enquête scolaire nationale auprès de 2 440 élèves de 38 écoles : 27,2 % harcelés et 10,5 % cyberharcelés, preuve établie (OMS, 2025). 2026, enquête nationale auprès de 19 785 ménages dans les 23 régions : environ 85 % des enfants de 1 à 14 ans subissent une discipline violente, preuve établie (INSTAT et UNICEF, 2026). 2025, chiffre de presse de 58 %, méthode non publiée et aucun rapport primaire retrouvé, preuve faible (L'Express de Madagascar, 2025 ; Newsmada, 2024). Une bande traverse toute la frise : aucune publication scientifique malagasy sur le harcèlement entre élèves n'a pu être identifiée.",
   "axis": {
    "start": 2010,
    "end": 2028,
@@ -1714,12 +1720,12 @@
     ]
    },
    {
-    "title": "2018 · violences envers les enfants : plus d'un jeune sur deux à l'école",
+    "title": "2018 · violences envers les enfants : environ un jeune sur deux à l'école",
     "tone": "b",
     "events": [
      {
       "at": 2018,
-      "label": "preuve faible · 701 jeunes, 12 sites"
+      "label": "preuve faible · non représentative, 12 sites"
      }
     ]
    },
@@ -1760,7 +1766,7 @@
  "frise-consequences-temps": {
   "type": "chain",
   "title": "Ce qui est observé, et quand",
-  "desc": "Quatre blocs se succédant dans le temps, de gauche à droite. Semaines qui suivent : anxiété, sommeil difficile, maux de ventre et de tête, évitement de lieux et de moments, chute de la concentration (Moore et al., 2017, 165 études retenues sur 317 évaluées). Mois à 2 ans : symptômes dépressifs et anxieux encore mesurables entre jumeaux identiques dont un seul a été harcelé (Singham et al., 2017, cohorte TEDS, 11 108 jumeaux). Vers 5 ans : la plupart des écarts ne sont plus mesurables ; seules persistent la désorganisation cognitive et les pensées de type paranoïde. Début de l'âge adulte : dépression, anxiété, trouble panique, agoraphobie et idées suicidaires plus fréquents chez les anciennes victimes, dans trois cohortes suivies en Finlande, aux États-Unis et au Royaume-Uni (Arseneault, 2017 et 2018). Ce qui pèse le plus n'est pas d'avoir été harcelé une fois, mais de l'être longtemps (Bowes et al., 2013, cohorte E-Risk, 2 232 enfants). Repères de groupe, pas de pronostic individuel.",
+  "desc": "Quatre blocs se succédant dans le temps, de gauche à droite. Semaines qui suivent : anxiété, sommeil difficile, maux de ventre et de tête, évitement de lieux et de moments, chute de la concentration (Moore et al., 2017, 165 études retenues sur 317 évaluées). Mois à 2 ans : anxiété, pensées de type paranoïde et désorganisation encore mesurables entre jumeaux dont un seul a été harcelé (Singham et al., 2017, cohorte TEDS, 11 108 jumeaux). Vers 5 ans : la plupart des écarts ne sont plus mesurables ; seules persistent la désorganisation cognitive et les pensées de type paranoïde. Début de l'âge adulte : dépression, anxiété, trouble panique, agoraphobie et idées suicidaires plus fréquents chez les anciennes victimes, dans trois cohortes suivies en Finlande, aux États-Unis et au Royaume-Uni (Arseneault, 2017 et 2018). Ce qui pèse le plus n'est pas d'avoir été harcelé une fois, mais de l'être longtemps (Bowes et al., 2013, cohorte E-Risk, 2 232 enfants). Repères de groupe, pas de pronostic individuel.",
   "steps": [
    {
     "title": "Semaines qui suivent",
@@ -1776,7 +1782,7 @@
     "title": "Mois à 2 ans",
     "tone": "a",
     "lines": [
-     "symptômes dépressifs et anxieux encore mesurables",
+     "anxiété, pensées paranoïdes, désorganisation encore là",
      "entre jumeaux dont un seul a été harcelé"
     ]
    },
@@ -1884,8 +1890,8 @@
  },
  "fourche-idees-noires": {
   "type": "flow",
-  "title": "Ce soir : de la parole de l'enfant à la mise en sécurité",
-  "desc": "Organigramme vertical à lire de haut en bas, en une seule colonne. Point de départ : un enfant dit qu'il pense à mourir, ou je le soupçonne. 1. Rester avec l'enfant : ne pas le laisser seul, même quelques minutes ; si je dois m'absenter, faire venir un autre adulte de confiance. 2. Écouter sans corriger : ne pas discuter ses raisons, ne pas faire promettre, reformuler pour qu'il sache que j'ai entendu. 3. Mettre calmement hors de portée ce qui peut servir à se faire du mal, sans commenter ce geste. 4. Évaluer l'urgence, avec deux sorties : s'il n'y a pas de danger immédiat, consultation rapide avec un adulte présent et contact tous les jours ; si l'inquiétude est forte ou si l'enfant ne peut pas s'engager sur la suite, l'accompagner le soir même vers un service d'urgence ou de psychiatrie, sans l'y envoyer seul. 5. Dans les deux cas, prévenir les personnes qui peuvent protéger : les parents ou tuteurs, et l'établissement pour ce qui se passe en classe. Le 147 signale les violences faites aux enfants et oriente ; ce n'est pas une ligne de crise suicidaire. Conduite fondée sur les recommandations de l'Organisation mondiale de la santé (mhGAP, 2023 ; premiers secours psychologiques, 2011). Aucun moyen et aucun lieu ne sont nommés.",
+  "title": "De la parole de l'enfant à la mise en sécurité",
+  "desc": "Organigramme vertical à lire de haut en bas, en une seule colonne. Point de départ : un enfant dit qu'il pense à mourir, ou je le soupçonne. 1. Rester avec l'enfant : ne pas le laisser seul, même quelques minutes ; si je dois m'absenter, faire venir un autre adulte de confiance. 2. Écouter sans corriger : ne pas discuter ses raisons, ne pas faire promettre, reformuler pour qu'il sache que j'ai entendu. 3. Mettre calmement hors de portée ce qui peut servir à se faire du mal, sans commenter ce geste. 4. Évaluer l'urgence, avec deux sorties : en cas de projet, de moment prévu, de blessure, d'ingestion ou de simple doute, aller aux urgences ou à l'hôpital tout de suite ; sinon, voir un soignant sans attendre, le jour même, puis rester en contact chaque jour. Dans les deux cas, ne pas envoyer l'enfant seul. 5. Dans les deux cas, prévenir les personnes qui peuvent protéger : les parents ou tuteurs, et l'établissement pour ce qui se passe en classe. Le 147 signale les violences faites aux enfants et oriente ; ce n'est pas une ligne de crise suicidaire. Conduite fondée sur les recommandations de l'Organisation mondiale de la santé (mhGAP, 2023 ; premiers secours psychologiques, 2011). Aucun moyen et aucun lieu ne sont nommés.",
   "steps": [
    {
     "title": "Rester avec l'enfant",
@@ -1911,23 +1917,23 @@
     ]
    },
    {
-    "title": "Évaluer l'urgence, ce soir",
+    "title": "Évaluer l'urgence tout de suite",
     "tone": "p",
     "lines": [],
     "branches": [
      {
-      "title": "Pas de danger immédiat",
+      "title": "Aucun de ces signes de danger",
       "tone": "s",
       "lines": [
-       "consultation rapide, un adulte présent",
-       "on reste en contact tous les jours"
+       "voir un soignant sans attendre, le jour même",
+       "puis rester en contact chaque jour"
       ]
      },
      {
-      "title": "Inquiétude forte, ou il ne peut pas s'engager sur la suite",
+      "title": "Projet, moment prévu, blessure, ingestion ou simple doute",
       "tone": "b",
       "lines": [
-       "accompagner le soir même vers un service d'urgence ou de psychiatrie",
+       "urgences ou hôpital tout de suite",
        "ne pas l'y envoyer seul"
       ]
      }
@@ -1999,7 +2005,7 @@
  "angles-morts-reperage": {
   "type": "iceberg",
   "title": "Les enfants que les enquêtes ne comptent pas",
-  "desc": "Iceberg. Au-dessus de la ligne d'eau, la partie mesurée : les élèves présents à l'école le jour de l'enquête, dont 27,2 % déclarent avoir été harcelés à l'école dans l'année (OMS, 2025). En dessous, la partie non mesurée, plus grande : les enfants absents le jour de l'enquête, sachant que 24,6 % des élèves déclarent avoir manqué l'école sans permission (OMS, 2025) ; les enfants qui travaillent, dont la scolarisation est inférieure de trente points à celle des autres enfants (INSTAT, 2008) ; les enfants confiés récemment arrivés ; les filles mariées ou en union avant 18 ans ; les enfants jamais scolarisés ; les enfants en situation de handicap non scolarisés. Ne pas être à l'école est en soi un facteur d'exposition (Morano, 2022), et ces groupes sont nommés officiellement sans être mesurés (Comité des droits de l'enfant, 2022). Les prévalences publiées sont donc probablement des sous-estimations, sans qu'on sache de combien.",
+  "desc": "Iceberg. Au-dessus de la ligne d'eau, la partie mesurée : les élèves présents à l'école le jour de l'enquête, dont 27,2 % déclarent avoir été harcelés à l'école dans l'année (OMS, 2025). En dessous, la partie non mesurée, de taille inconnue : les enfants absents le jour de l'enquête, sachant que 24,6 % des élèves déclarent avoir manqué l'école sans permission (OMS, 2025) ; les enfants qui travaillent, dont la scolarisation est inférieure de trente points à celle des autres enfants (INSTAT, 2008) ; les enfants confiés récemment arrivés ; les filles mariées ou en union avant 18 ans ; les enfants jamais scolarisés ; les enfants en situation de handicap non scolarisés. Ne pas être à l'école est en soi un facteur d'exposition (Morano, 2022), et ces groupes sont nommés officiellement sans être mesurés (Comité des droits de l'enfant, 2022). Les prévalences publiées sont donc probablement des sous-estimations, sans qu'on sache de combien.",
   "above_label": "Ce que les enquêtes comptent",
   "below_label": "Ce qu'elles ne comptent pas",
   "above": [
@@ -2023,7 +2029,7 @@
   "type": "columns",
   "arrows": false,
   "title": "Filles et garçons : même fréquence, formes différentes",
-  "desc": "Trois colonnes. À gauche, les garçons : 26,3 % harcelés à l'école dans l'année, davantage de violences physiques, et l'injonction à se défendre seul, qui freine le signalement. Au centre, ce qui est commun : 27,2 % des élèves harcelés dans l'année, garçons et filles ensemble, donc une fréquence quasi identique, et un signalement rare des deux côtés pour des raisons différentes. À droite, les filles : 28,1 % harcelées à l'école dans l'année, des pressions à caractère sexuel très majoritairement subies par elles, et un retrait des rôles de responsabilité par crainte des représailles. Chiffres malagasy : OMS, 2025. Repères venus d'ailleurs : au Sénégal, 9,6 % de 2 707 collégiens et lycéens déclarent avoir été importunés pour des motifs sexuels, dont 62 % de filles (Coulibaly, 2013) ; en Afrique australe et orientale, deux directeurs d'école primaire sur cinq reconnaissent du harcèlement sexuel entre élèves (UNESCO, 2016 ; Sikhakhane et Muthukrishna, 2018) ; dans douze écoles primaires de six régions malagasy, filles et garçons ne reçoivent pas le même traitement (Gastineau, 2011) ; formes différenciées décrites au Cameroun (Ébonguè, 2025). Les données sénégalaises, camerounaises et régionales ne décrivent pas Madagascar.",
+  "desc": "Trois colonnes. À gauche, les garçons : 26,3 % harcelés à l'école dans l'année, davantage de violences physiques, et l'injonction à se défendre seul, qui freine le signalement. Au centre, ce qui est commun : 27,2 % des élèves harcelés dans l'année, garçons et filles ensemble, donc une fréquence quasi identique, et un signalement difficile des deux côtés pour des raisons différentes. À droite, les filles : 28,1 % harcelées à l'école dans l'année, des pressions à caractère sexuel très majoritairement subies par elles, et un retrait des rôles de responsabilité par crainte des représailles. Chiffres malagasy : OMS, 2025. Repères venus d'ailleurs : au Sénégal, 9,6 % de 2 707 collégiens et lycéens déclarent avoir été importunés pour des motifs sexuels, dont 62 % de filles (Coulibaly, 2013) ; en Afrique australe et orientale, deux directeurs d'école primaire sur cinq reconnaissent du harcèlement sexuel entre élèves (UNESCO, 2016 ; Sikhakhane et Muthukrishna, 2018) ; dans douze écoles primaires de six régions malagasy, filles et garçons ne reçoivent pas le même traitement (Gastineau, 2011) ; formes différenciées décrites au Cameroun (Ébonguè, 2025). Les données sénégalaises, camerounaises et régionales ne décrivent pas Madagascar.",
   "columns": [
    {
     "title": "Garçons",
@@ -2041,7 +2047,7 @@
     "items": [
      "27,2 % harcelés dans l'année, filles et garçons ensemble",
      "même fréquence, formes différentes",
-     "les deux signalent peu, pour des raisons différentes"
+     "signaler est difficile pour les deux, pour des raisons différentes"
     ]
    },
    {
@@ -2137,7 +2143,7 @@
  "recouvrement-cyber-face-a-face": {
   "type": "venn2",
   "title": "Harcèlement en face à face et cyberharcèlement",
-  "desc": "Deux disques qui se recouvrent largement. À gauche, le harcèlement en face à face, nettement plus fréquent ; à droite, le cyberharcèlement, plus rare. La large intersection signifie que la majorité des enfants cyberharcelés sont aussi harcelés à l'école (Modecki et al., 2014). Trois aggravants sont propres au numérique : l'anonymat possible, la persistance des contenus et une audience potentiellement illimitée (Kowalski et al., 2014). Repères malagasy, élèves de 13 à 17 ans : 27,2 % harcelés à l'école dans l'année et 10,5 % cyberharcelés (OMS, 2025). Les tailles des disques sont schématiques et ne représentent pas une mesure exacte. Traiter l'écran sans traiter la cour et la classe est inefficace.",
+  "desc": "Deux disques qui se recouvrent largement. À gauche, le harcèlement en face à face, nettement plus fréquent ; à droite, le cyberharcèlement, plus rare. La large intersection signifie que les deux vont souvent ensemble (Modecki et al., 2014). Trois aggravants sont propres au numérique : l'anonymat possible, la persistance des contenus et une audience potentiellement illimitée (Kowalski et al., 2014). Repères malagasy, élèves de 13 à 17 ans : 27,2 % harcelés à l'école dans l'année et 10,5 % cyberharcelés (OMS, 2025). Les tailles des disques sont schématiques et ne représentent pas une mesure exacte. Traiter l'écran sans traiter la cour et la classe risque de ne pas suffire.",
   "sets": [
    {
     "label": "Harcèlement en face à face",
@@ -2146,7 +2152,7 @@
    },
    {
     "label": "Cyberharcèlement",
-    "note": "10,5 % des élèves ; plus rare, jamais isolé",
+    "note": "10,5 % des élèves ; plus rare, souvent associé",
     "tone": "a"
    }
   ],
@@ -2155,7 +2161,7 @@
    {
     "x": 320,
     "y": 250,
-    "label": "la majorité des enfants cyberharcelés sont aussi harcelés à l'école (Modecki et al., 2014)"
+    "label": "les deux vont souvent ensemble (Modecki et al., 2014)"
    },
    {
     "x": 320,
@@ -2168,13 +2174,13 @@
     "label": "Madagascar, 13-17 ans : 27,2 % harcelés à l'école, 10,5 % cyberharcelés dans l'année (OMS, 2025)"
    }
   ],
-  "note": "Proportions schématiques, pas une mesure. Traiter l'écran sans traiter la cour et la classe est inefficace.",
+  "note": "Proportions schématiques, pas une mesure. Traiter l'écran sans traiter la cour et la classe risque de ne pas suffire.",
   "source": "OMS, 2025"
  },
  "spirale-sextorsion": {
   "type": "flow",
   "title": "La spirale de la sextorsion et ses six sorties de secours",
-  "desc": "Cinq étapes en cascade, chacune accompagnée d'une sortie de secours. Étape 1, un inconnu entre en contact et flatte ; sortie : ne pas répondre à un inconnu. Étape 2, mise en confiance rapide et passage en message privé ; sortie : en parler à un adulte de confiance. Étape 3, demande d'une image intime ; sortie : ne jamais envoyer d'image. Étape 4, menace de diffusion ; deux sorties : capturer les preuves, c'est-à-dire les messages, le pseudonyme, la date et l'adresse de la page, jamais l'image, puis bloquer et signaler. Étape 5, demande d'argent qui se répète sans fin ; sortie : arrêter de payer, car payer ne fait pas cesser la demande. Le scénario peut passer du premier message à la menace en quelques heures et vise surtout des garçons adolescents (WeProtect Global Alliance, 2023). Au Kenya, 5 à 13 % des enfants internautes de 12 à 17 ans ont subi une exploitation ou un abus sexuel en ligne dans l'année, 7 % ont vu des images sexuelles d'eux partagées sans consentement et 4 % ont subi des menaces ou du chantage (INTERPOL, 2021 ; ECPAT International, 2021). Les signalements de sextorsion financière ont augmenté de 7 200 % entre 2021 et 2022 : c'est une hausse de signalements, pas une mesure de prévalence (WeProtect Global Alliance, 2023). L'enfant n'est jamais le coupable. Trois voies de signalement à Madagascar : la ligne verte 147, arozaza.mg et report.iwf.org.uk/mg (Internet Watch Foundation, 2020 ; Arozaza.mg).",
+  "desc": "Cinq étapes de la sextorsion pour de l'argent, menée par un inconnu, chacune accompagnée d'une sortie de secours. La sextorsion vient aussi souvent d'une personne connue (Ray et Henry, 2025). Étape 1, un inconnu entre en contact et flatte ; sortie : ne pas répondre à un inconnu. Étape 2, mise en confiance rapide et passage en message privé ; sortie : en parler à un adulte de confiance. Étape 3, demande d'une image intime ; sortie : ne jamais envoyer d'image. Étape 4, menace de diffusion ; deux sorties : capturer les preuves, c'est-à-dire les messages, le pseudonyme, la date et l'adresse de la page, jamais l'image, puis bloquer et signaler. Étape 5, demande d'argent qui se répète sans fin ; sortie : arrêter de payer, car payer ne fait pas cesser la demande. Le scénario peut aller très vite et vise surtout des garçons adolescents (WeProtect Global Alliance, 2023). Au Kenya, 5 à 13 % des enfants internautes de 12 à 17 ans ont subi une exploitation ou un abus sexuel en ligne dans l'année, 7 % ont vu des images sexuelles d'eux partagées sans consentement et 4 % ont subi des menaces ou du chantage (INTERPOL, 2021 ; ECPAT International, 2021). Les signalements de sextorsion financière ont augmenté de 7 200 % entre 2021 et 2022 : c'est une hausse de signalements, pas une mesure de prévalence (WeProtect Global Alliance, 2023). L'enfant n'est jamais le coupable. Voies de signalement à Madagascar : la ligne verte 147 et report.iwf.org.uk/mg ; le portail arozaza.mg ne répondait plus le 5 septembre 2026 (Internet Watch Foundation, 2020 ; Arozaza.mg).",
   "steps": [
    {
     "title": "Un inconnu entre en contact et flatte",
@@ -2185,7 +2191,7 @@
       "title": "Sortie : ne pas répondre à un inconnu",
       "tone": "s",
       "lines": [
-       "la plupart des approches passent par un message privé d'inconnu"
+       "dans cette forme, souvent un message privé d'inconnu"
       ]
      }
     ]
@@ -2232,7 +2238,7 @@
       "title": "Sortie : bloquer et signaler",
       "tone": "s",
       "lines": [
-       "plateforme, 147, arozaza.mg, report.iwf.org.uk/mg"
+       "plateforme, 147, report.iwf.org.uk/mg"
       ]
      }
     ]
@@ -2252,7 +2258,7 @@
     ]
    }
   ],
-  "note": "L'enfant n'est jamais le coupable. Signaler à Madagascar : ligne verte 147, arozaza.mg, report.iwf.org.uk/mg.",
+  "note": "L'enfant n'est jamais le coupable. Signaler à Madagascar : ligne verte 147, report.iwf.org.uk/mg.",
   "source": "WeProtect Global Alliance, 2023 ; Internet Watch Foundation, 2020 ; Arozaza.mg"
  },
  "carte-lieux-invisibles": {
@@ -2309,7 +2315,7 @@
  "fourche-un-indice-ou-un-faisceau": {
   "type": "flow",
   "title": "Un seul indice, ou un faisceau ?",
-  "desc": "Organigramme de raisonnement en quatre étapes. Départ : je remarque quelque chose chez un enfant, je note par écrit ce que j'ai vu et entendu, avec la date. Premier embranchement : un seul signe et une seule source ? Si oui, je note, je reste attentif et je reviens voir dans quelques jours. Si non, plusieurs signes ou plusieurs sources, je passe aux trois R. Second embranchement : les trois R sont-ils réunis, répétition, rapport de force, retentissement ? Si non, conflit ou situation à surveiller, avec suivi et réévaluation à une date fixée. Si oui, harcèlement probable : protéger, transmettre à la personne responsable, vérifier à une date fixée. Branche prioritaire, valable à tout moment du raisonnement : idées de mort, blessures auto-infligées, violence sexuelle ou danger immédiat, ne pas laisser l'enfant seul, écarter les moyens, accompagner le jour même vers un service d'urgence ou de psychiatrie. Schéma de raisonnement sans donnée chiffrée : opinion d'expert et recommandations officielles (NASEM, 2016 ; OMS, 2019 ; Défenseur des droits, 2023), branche d'urgence d'après le guide mhGAP (2023).",
+  "desc": "Organigramme de raisonnement en quatre étapes. Départ : je remarque quelque chose chez un enfant, je note par écrit ce que j'ai vu et entendu, avec la date. Premier embranchement : un seul signe et une seule source ? Si oui, je note, je reste attentif et je reviens voir dans quelques jours. Si non, plusieurs signes ou plusieurs sources, je passe aux trois R. Second embranchement : répétition et rapport de force sont-ils réunis ? Le retentissement dit l'urgence ; son absence apparente n'écarte pas le harcèlement. Si non, conflit ou situation à surveiller, avec suivi et réévaluation à une date fixée. Si oui, harcèlement probable : protéger, transmettre à la personne responsable, vérifier à une date fixée. Branche prioritaire, valable à tout moment. L'enfant parle de mourir : ne pas le laisser seul, écarter les moyens et l'accompagner vers un soignant sans attendre, le jour même. Projet, moment prévu, blessure, ingestion ou simple doute : urgences ou hôpital tout de suite. Violence sexuelle ou danger immédiat : protéger et consulter tout de suite. Schéma de raisonnement sans donnée chiffrée : opinion d'expert et recommandations officielles (NASEM, 2016 ; OMS, 2019 ; Défenseur des droits, 2023), branche d'urgence d'après le guide mhGAP (2023).",
   "steps": [
    {
     "title": "Je remarque quelque chose chez un enfant",
@@ -2340,10 +2346,10 @@
     ]
    },
    {
-    "title": "Les trois R sont-ils réunis ?",
+    "title": "Répétition et déséquilibre ?",
     "tone": "p",
     "lines": [
-     "répétition, rapport de force, retentissement"
+     "le retentissement dit l'urgence"
     ],
     "branches": [
      {
@@ -2366,8 +2372,9 @@
     "title": "À tout moment, priorité sur le reste",
     "tone": "b",
     "lines": [
-     "idées de mort, blessures auto-infligées, violence sexuelle ou danger immédiat",
-     "ne pas laisser seul, écarter les moyens, accompagner le jour même vers un service d'urgence ou de psychiatrie"
+     "il parle de mourir : ne pas laisser seul, écarter les moyens, voir un soignant sans attendre, le jour même",
+     "projet, moment prévu, blessure, ingestion ou doute : urgences ou hôpital tout de suite",
+     "violence sexuelle ou danger immédiat : protéger et consulter tout de suite"
     ]
    }
   ],
@@ -2377,7 +2384,7 @@
  "frise-signaux-age": {
   "type": "timeline",
   "title": "Ce qui se voit, selon l'âge (6 à 18 ans)",
-  "desc": "Frise horizontale de 6 à 18 ans en quatre blocs, avec deux lignes superposées. Ligne du haut, formes dominantes : de 6 à 10 ans, physique et exclusion simple ; de 10 à 12 ans, relationnel et physique, début des atteintes en ligne ; de 12 à 15 ans, formes indirectes, en ligne, sur l'apparence et le genre ; de 15 à 18 ans, indirect, en ligne, à connotation sexuelle. Ligne du bas, signaux à repérer : de 6 à 10 ans, maux de ventre ou de tête les matins d'école, affaires abîmées ou perdues, régressions, chute des résultats ; de 10 à 12 ans, isolement nouveau, perte du groupe d'amis, évitement de lieux et d'horaires, demandes d'argent inhabituelles ; de 12 à 15 ans, absences, chute des notes, repli, changements brusques d'humeur, réactions vives au téléphone, blessures auto-infligées ; de 15 à 18 ans, découragement installé, désinvestissement scolaire, conduites à risque, propos sur la mort. La victimisation déclarée diminue avec l'âge alors que la perpétration reste stable ou augmente (Craig et al., 2009 ; López-Castro et al., 2023) ; les formes se déplacent du physique vers l'indirect et le numérique (López-Castro et al., 2023 ; Modecki et al., 2014) ; la transition d'établissement est un moment de vulnérabilité (Bowes et al., 2013) ; un noyau reste concerné en fin de secondaire, avec davantage de conduites auto-agressives (Barker et al., 2008 ; Wilson et al., 2023). Les listes de signaux relèvent de l'opinion d'expert (Catheline, 2023 ; HAS, 2017).",
+  "desc": "Frise horizontale de 6 à 18 ans en quatre blocs, avec deux lignes superposées. Ligne du haut, formes à surveiller : de 6 à 10 ans, physique et exclusion simple ; de 10 à 12 ans, relationnel et physique, début des atteintes en ligne ; de 12 à 15 ans, formes indirectes, en ligne, sur l'apparence et le genre ; de 15 à 18 ans, indirect, en ligne, à connotation sexuelle. Ligne du bas, signaux à repérer : de 6 à 10 ans, maux de ventre ou de tête les matins d'école, affaires abîmées ou perdues, régressions, chute des résultats ; de 10 à 12 ans, isolement nouveau, perte du groupe d'amis, évitement de lieux et d'horaires, demandes d'argent inhabituelles ; de 12 à 15 ans, absences, chute des notes, repli, changements brusques d'humeur, réactions vives au téléphone, blessures auto-infligées ; de 15 à 18 ans, découragement installé, désinvestissement scolaire, conduites à risque, propos sur la mort. La victimisation déclarée diminue avec l'âge alors que la perpétration reste stable ou augmente (Craig et al., 2009 ; López-Castro et al., 2023) ; avec l'âge, les coups deviennent plus rares et les attaques en ligne reculent moins (Craig et al., 2009 ; López-Castro et al., 2023) ; la transition d'établissement est un moment de vulnérabilité (Bowes et al., 2013) ; certains élèves restent concernés pendant des années et vont souvent plus mal (Bowes et al., 2013 ; Barker et al., 2008). Les listes de signaux relèvent de l'opinion d'expert (Catheline, 2023 ; HAS, 2017).",
   "axis": {
    "start": 6,
    "end": 18,
@@ -2419,7 +2426,7 @@
   "lane_height": 78,
   "lanes": [
    {
-    "title": "Formes dominantes",
+    "title": "Formes à surveiller",
     "tone": "",
     "events": [
      {
@@ -2450,7 +2457,7 @@
      },
      {
       "at": 11,
-      "label": "isolement, lieux évités"
+      "label": "isolement"
      },
      {
       "at": 13.5,
@@ -2596,7 +2603,7 @@
  "premiers-gestes-frise": {
   "type": "flow",
   "title": "Mon enfant me dit qu'il est harcelé : les six premiers gestes",
-  "desc": "Six étapes numérotées en colonne unique. 1. Écouter et croire : dire « je te crois », « ce n'est pas ta faute », « tu as bien fait de m'en parler ». 2. Ne pas agir à chaud : ne pas contacter l'enfant auteur ni ses parents, pas de confrontation, pas de retrait de l'école en première intention. 3. Consigner les faits : dates, lieux, personnes présentes, mots exacts, captures d'écran, photos des affaires abîmées. 4. Saisir l'école par écrit : rendez-vous avec la direction, demander explicitement quelles mesures de protection sont prises, confirmer par un écrit daté. 5. Vérifier après huit à quinze jours : ce qui a changé pour l'enfant, et écrire au niveau supérieur si rien n'a bougé. 6. Demander de l'aide extérieure : à Madagascar la ligne verte 147, gratuite, 24 heures sur 24 et 7 jours sur 7 ; en France le 3020 pour le harcèlement scolaire et le 3018 pour le cyberharcèlement. Les étapes 1 à 4 relèvent de la première semaine, les étapes 5 et 6 de la suite. Aucune durée chiffrée en dehors du délai de vérification (Défenseur des droits, 2023 ; NASEM, 2016 ; e-Enfance et 3018 ; Arozaza et ligne 147).",
+  "desc": "Six étapes numérotées en colonne unique. 1. Écouter et croire : dire « je te crois », « ce n'est pas ta faute », « tu as bien fait de m'en parler ». 2. Ne pas agir à chaud : ne pas contacter l'enfant auteur ni ses parents, pas de confrontation, pas de retrait de l'école en première intention. 3. Consigner les faits : dates, lieux, personnes présentes, mots exacts, captures d'écran, photos des affaires abîmées. 4. Saisir l'école par écrit : rendez-vous avec la direction, demander explicitement quelles mesures de protection sont prises, confirmer par un écrit daté. 5. Vérifier après huit à quinze jours : ce qui a changé pour l'enfant, et écrire au niveau supérieur si rien n'a bougé. 6. Demander de l'aide extérieure : à Madagascar la ligne verte 147, gratuite, 24 heures sur 24 et 7 jours sur 7 ; urgence médicale au 124, qui sert surtout les grandes villes, sinon à l'hôpital le plus proche ; en France le 3018 pour le harcèlement et le cyberharcèlement. Les étapes 1 à 4 relèvent de la première semaine, les étapes 5 et 6 de la suite. Aucune durée chiffrée en dehors du délai de vérification (Défenseur des droits, 2023 ; NASEM, 2016 ; e-Enfance et 3018 ; L'Étudiant, 2023 ; Arozaza et ligne 147 ; Mada360, 2026).",
   "steps": [
    {
     "title": "Écouter et croire",
@@ -2642,18 +2649,19 @@
     "tone": "a",
     "lines": [
      "Madagascar : ligne verte 147, gratuite, 24 heures sur 24, 7 jours sur 7",
-     "France : 3020 pour le harcèlement scolaire, 3018 pour le cyberharcèlement"
+     "urgence médicale : 124, surtout les grandes villes ; sinon l'hôpital le plus proche",
+     "France : 3018 pour le harcèlement et le cyberharcèlement"
     ]
    }
   ],
-  "note": "Étapes 1 à 4 : la première semaine. Étapes 5 et 6 : la suite. Aucune durée chiffrée en dehors du délai de vérification.",
-  "source": "Défenseur des droits, 2023 ; NASEM, 2016 ; e-Enfance et 3018 ; Arozaza et ligne 147"
+  "note": "Étapes 1 à 4 : la première semaine. Étapes 5 et 6 : la suite. En cas de danger, ne pas attendre ces étapes. Idées de mourir : un soignant le jour même. Au moindre doute, urgences ou hôpital.",
+  "source": "Défenseur des droits, 2023 ; NASEM, 2016 ; e-Enfance et 3018 ; L'Étudiant, 2023 ; Mada360, 2026 ; Arozaza et ligne 147"
  },
  "protege-aggrave": {
   "type": "columns",
   "arrows": false,
   "title": "Ce qui protège, ce qui aggrave : l'influence réelle des parents",
-  "desc": "Deux colonnes de coefficients de corrélation r entre pratiques parentales et victimation de l'enfant par ses pairs, toutes de petite taille. Côté protecteur, valeurs négatives : soutien à l'autonomie r = -0,16 ; chaleur parentale r = -0,14 ; style parental démocratique r = -0,10 ; supervision r = -0,06. Côté risque, valeurs positives : hostilité ou aversivité r = +0,20 ; sur-implication ou surprotection r = +0,17 ; style autoritaire r = +0,14 ; style permissif r = +0,12. Toutes ces associations sont de petite taille et vont dans les deux sens : les parents ont une influence réelle mais partielle, et le comportement de l'enfant modifie aussi celui du parent. Sources : méta-analyse des facteurs parentaux de la victimation (Grama et al., 2024) et bidirectionnalité de la relation parent-enfant (Pinquart, 2017).",
+  "desc": "Deux colonnes de coefficients de corrélation r entre pratiques parentales et victimation de l'enfant par ses pairs, toutes de petite taille. Côté protecteur, valeurs négatives : soutien à l'autonomie r = -0,16 ; chaleur parentale r = -0,14 ; style parental démocratique r = -0,10 ; supervision r = -0,06. Côté risque, valeurs positives : hostilité ou aversivité r = +0,20 ; sur-implication ou surprotection r = +0,17 ; style autoritaire r = +0,14 ; style permissif r = +0,12. Toutes ces associations sont de petite taille. Elles peuvent aller dans les deux sens : le comportement de l'enfant modifie aussi celui du parent. Sources : méta-analyse des facteurs parentaux de la victimation (Grama et al., 2024) ; le double sens est montré pour les troubles du comportement (Pinquart, 2017).",
   "columns": [
    {
     "title": "Ce qui protège",
@@ -2676,7 +2684,7 @@
     ]
    }
   ],
-  "note": "Toutes ces associations sont de petite taille et vont dans les deux sens : les parents ont une influence réelle mais partielle.",
+  "note": "Toutes ces associations sont de petite taille et peuvent aller dans les deux sens. Les parents ont une influence réelle mais partielle.",
   "source": "Grama et al., 2024 ; Pinquart, 2017"
  },
  "quatre-reflexes": {
@@ -2751,7 +2759,7 @@
   "type": "columns",
   "arrows": false,
   "title": "Les signaux d'alerte se lisent différemment selon l'âge",
-  "desc": "Trois blocs d'âge, quatre signaux chacun. De 6 à 10 ans : maux de ventre ou de tête le matin ; refus d'aller à l'école ; régressions du sommeil, de la propreté ou du langage ; affaires perdues ou abîmées. De 11 à 14 ans : repli sur soi ; chute des résultats scolaires ; perte du groupe d'amis ; irritabilité. De 15 à 18 ans : retrait des réseaux ou au contraire surveillance permanente du téléphone ; troubles du sommeil ; conduites à risque ; idées noires. Aucun de ces signes n'est spécifique : c'est le changement par rapport à l'enfant habituel qui alerte. Signaux d'urgence, à tout âge : blessures que l'enfant s'inflige, propos de mort, refus scolaire durable, perte de poids, et il faut alors demander de l'aide sans attendre. Sources : NASEM (2016), Catheline (2023), HBSC (2024), Défenseur des droits (2023).",
+  "desc": "Trois blocs d'âge, quatre signaux chacun. De 6 à 10 ans : maux de ventre ou de tête le matin ; refus d'aller à l'école ; régressions du sommeil, de la propreté ou du langage ; affaires perdues ou abîmées. De 11 à 14 ans : repli sur soi ; chute des résultats scolaires ; perte du groupe d'amis ; irritabilité. De 15 à 18 ans : retrait des réseaux ou au contraire surveillance permanente du téléphone ; troubles du sommeil ; conduites à risque ; idées noires. Aucun de ces signes n'est spécifique : c'est le changement par rapport à l'enfant habituel qui alerte. Signaux d'urgence, à tout âge : blessures que l'enfant s'inflige, propos de mort, refus scolaire durable, perte de poids, et il faut alors demander de l'aide sans attendre. En cas de danger, appeler le 124, qui sert surtout les grandes villes, ou aller à l'hôpital le plus proche. Sources : NASEM (2016), Catheline (2023), HBSC (2024), Défenseur des droits (2023).",
   "columns": [
    {
     "title": "6-10 ans",
@@ -2784,13 +2792,13 @@
     ]
    }
   ],
-  "note": "Aucun de ces signes n'est spécifique : c'est le changement par rapport à l'enfant habituel qui alerte. Signaux d'urgence à tout âge : blessures que l'enfant s'inflige, propos de mort, refus scolaire durable, perte de poids ; demander de l'aide sans attendre.",
+  "note": "Aucun de ces signes n'est spécifique : c'est le changement par rapport à l'enfant habituel qui alerte. Signaux d'urgence à tout âge : blessures que l'enfant s'inflige, propos de mort, refus scolaire durable, perte de poids ; demander de l'aide sans attendre. En cas de danger, appeler le 124, qui sert surtout les grandes villes, ou aller à l'hôpital le plus proche.",
   "source": "NASEM, 2016 ; Catheline, 2023 ; HBSC, 2024 ; Défenseur des droits, 2023"
  },
  "triangle-sources": {
   "type": "venn3",
   "title": "Croiser trois sources avant de conclure",
-  "desc": "Trois disques qui se recouvrent. L'enfant lui-même : il connaît les faits, minimise souvent, manque de mots. Les autres enfants : ils savent presque toujours, ne dénoncent pas volontiers, mais répondent aux questions sur les lieux et les moments. Les adultes qui le côtoient, enseignant, voisin, entraîneur, personne qui l'accueille après l'école : chacun voit un morceau. La zone centrale de recouvrement est le faisceau d'indices : c'est là que l'on peut parler de harcèlement probable. Une source seule ne suffit pas, et les auteurs en particulier se déclarent peu. La triangulation entre l'élève, ses camarades et l'enseignant est une recommandation officielle (OMS, 2019 ; NASEM, 2016).(IBCR et UNICEF, 2018).",
+  "desc": "Trois disques qui se recouvrent. L'enfant lui-même : il connaît les faits, minimise souvent, manque de mots. Les autres enfants : ils savent souvent, ne dénoncent pas volontiers, mais répondent aux questions sur les lieux et les moments. Les adultes qui le côtoient, enseignant, voisin, entraîneur, personne qui l'accueille après l'école : chacun voit un morceau. La zone centrale de recouvrement est le faisceau d'indices : c'est là que l'on peut parler de harcèlement probable. Une source seule ne suffit pas, et les auteurs en particulier se déclarent peu. Croiser l'élève, ses camarades et les adultes est conseillé par les guides (OMS, 2019 ; NASEM, 2016).",
   "sets": [
    {
     "label": "L'enfant lui-même",
@@ -2799,7 +2807,7 @@
    },
    {
     "label": "Les autres enfants",
-    "note": "savent presque toujours, dénoncent peu, répondent sur les lieux et les moments",
+    "note": "savent souvent, dénoncent peu, répondent sur les lieux et les moments",
     "tone": "a"
    },
    {
@@ -2809,7 +2817,7 @@
   ],
   "center": "Faisceau d'indices : harcèlement probable",
   "note": "Les autres adultes qui le côtoient (enseignant, voisin, entraîneur, personne qui l'accueille après l'école) voient chacun un morceau. Une source seule ne suffit pas ; les auteurs, en particulier, se déclarent peu.",
-  "source": "IBCR et UNICEF, 2018"
+  "source": "OMS, 2019 ; NASEM, 2016"
  },
  "trois-enfants-trois-reponses": {
   "type": "columns",
@@ -2904,12 +2912,14 @@
  "arbre-decision-adulte": {
   "type": "fork",
   "title": "Je m'inquiète pour un enfant : par où commencer",
-  "desc": "Arbre de décision à une entrée et trois branches. Bandeau commun, valable avant tout le reste : devant des idées suicidaires, ne pas laisser l'enfant seul, écarter les moyens de se faire du mal, l'accompagner le jour même vers un service d'urgence ou de psychiatrie. Entrée : je m'inquiète pour un enfant. Première branche, danger immédiat (coups, menaces graves, enfant seul et en danger) : appeler le 147, et la police au 17 ou la gendarmerie au 119 ; saisir la brigade spécialisée si l'enfant est victime d'une infraction. Deuxième branche, suspicion de violence sexuelle : 147, puis le Centre Vonjy le plus proche, gratuit, où médecin, travailleur social et policier travaillent au même endroit. Troisième branche, souffrance sans danger immédiat : écouter en privé sans promettre le secret, écrire les faits, saisir l'école par écrit, prévenir le Réseau de Protection de l'Enfant, proposer une consultation. Schéma de conduite à tenir ; appuis : le 147 signale et oriente (Moov.mg, 2026), le Centre Vonjy est un guichet unique gratuit (Nations Unies à Madagascar, 2020), le Réseau de Protection de l'Enfant coordonne à l'échelle régionale (Madagascar Tribune, 2016), police 117 et gendarmerie 119 (Consulat général de France à Antananarivo). Les questionnaires SDQ, SCARED et ADRS sont des outils de repérage et non de diagnostic (Goodman, 1997 ; Birmaher et al., 1997).",
+  "desc": "Arbre de décision à une entrée et trois branches. Bandeau commun, valable avant tout le reste : devant des idées suicidaires, ne pas laisser l'enfant seul, écarter les moyens de se faire du mal, l'accompagner vers un soignant sans attendre, le jour même. En cas de projet, de moment prévu, de blessure, d'ingestion ou de simple doute : urgences ou hôpital tout de suite. Urgence médicale : appeler le 124, qui sert surtout les grandes villes, sinon aller à l'hôpital le plus proche. Entrée : je m'inquiète pour un enfant. Première branche, danger immédiat (coups, menaces graves, enfant seul et en danger) : appeler le 147, et la police au 117 ou la gendarmerie au 119 ; si aucun numéro ne répond, aller au commissariat ou à la gendarmerie ; saisir la brigade spécialisée si l'enfant est victime d'une infraction. Deuxième branche, suspicion de violence sexuelle : 147, puis le Centre Vonjy le plus proche, gratuit, où médecin, travailleur social et policier travaillent au même endroit ; sans Centre Vonjy à portée, aller à l'hôpital le plus proche sans attendre. Troisième branche, souffrance sans danger immédiat : écouter en privé sans promettre le secret, écrire les faits, saisir l'école par écrit, prévenir le Réseau de Protection de l'Enfant, proposer une consultation. Schéma de conduite à tenir ; appuis : le 147 signale et oriente (Moov.mg, 2026), le Centre Vonjy est un guichet unique gratuit (Nations Unies à Madagascar, 2020), le Réseau de Protection de l'Enfant coordonne à l'échelle régionale (Madagascar Tribune, 2016), urgence médicale 124 et police 117 (Mada360, 2026), gendarmerie 119 (Consulat général de France à Antananarivo). Les questionnaires SDQ, SCARED et ADRS sont des outils de repérage et non de diagnostic (Goodman, 1997 ; Birmaher et al., 1997).",
   "common": {
    "title": "Idées suicidaires : avant tout le reste",
    "lines": [
     "ne pas laisser seul, écarter les moyens de se faire du mal",
-    "accompagner le jour même vers un service d'urgence ou de psychiatrie"
+    "accompagner vers un soignant le jour même",
+   "projet, moment prévu, blessure, ingestion ou doute : urgences tout de suite",
+    "urgence médicale : 124, surtout les grandes villes ; sinon l'hôpital le plus proche"
    ],
    "tone": "b"
   },
@@ -2925,7 +2935,8 @@
     "lines": [
      "coups, menaces graves, enfant seul et en danger",
      "appeler le 147, et la police 117 ou la gendarmerie 119",
-     "brigade spécialisée si l'enfant est victime d'une infraction"
+     "brigade spécialisée si l'enfant est victime d'une infraction",
+     "si aucun numéro ne répond : aller au commissariat ou à la gendarmerie"
     ]
    },
    {
@@ -2933,7 +2944,8 @@
     "tone": "a",
     "lines": [
      "147, puis le Centre Vonjy le plus proche, gratuit",
-     "médecin, travailleur social et policier au même endroit"
+     "médecin, travailleur social et policier au même endroit",
+     "sans Centre Vonjy à portée : l'hôpital le plus proche, sans attendre"
     ]
    },
    {
@@ -2946,12 +2958,12 @@
     ]
    }
   ],
-  "note": "Outils de repérage, pas de diagnostic : SDQ, SCARED, ADRS ; jamais en passation collective (Goodman, 1997 ; Birmaher et al., 1997). Appuis : Moov.mg (2026) ; Nations Unies à Madagascar (2020) ; Madagascar Tribune (2016) ; Consulat général de France à Antananarivo. Opinion d'expert : cette conduite est recommandée, elle n'a pas été comparée à une autre dans un essai."
+  "note": "Outils de repérage, pas de diagnostic : SDQ, SCARED, ADRS ; jamais en passation collective (Goodman, 1997 ; Birmaher et al., 1997). Appuis : Mada360 (2026) ; Moov.mg (2026) ; Nations Unies à Madagascar (2020) ; Madagascar Tribune (2016) ; Consulat général de France à Antananarivo. Opinion d'expert : cette conduite est recommandée, elle n'a pas été comparée à une autre dans un essai."
  },
  "ou-appeler-madagascar": {
   "type": "fork",
   "title": "Où appeler, où aller à Madagascar",
-  "desc": "Schéma-annuaire : d'un point de départ, un enfant a besoin d'aide, partent quatre recours. Ligne Verte 147 : gratuite, jour et nuit, depuis les réseaux des trois opérateurs ; elle signale et oriente, ce n'est pas une ligne de crise suicidaire (Moov.mg, 2026 ; Arozaza.mg). Réseau de Protection de l'Enfant de votre région : environ 765 structures recensées en 2016, sous la tutelle du ministère chargé de la population (Madagascar Tribune, 2016). Centre Vonjy le plus proche : gratuit, soins médicaux, accompagnement psychosocial et démarche judiciaire au même endroit ; six centres, Antananarivo en 2015, Toamasina en 2016, Mahajanga et Nosy Be en 2017, Toliara et Tolagnaro en 2020 (Nations Unies à Madagascar, 2020). Forces de l'ordre et soins : police 117, gendarmerie 119, sapeurs-pompiers 118 depuis un téléphone mobile (Consulat général de France à Antananarivo) ; brigades spécialisées formées à l'audition de l'enfant victime avec l'appui de l'Organisation internationale de la Francophonie et de Francopol depuis 2019 (Organisation internationale de la Francophonie, 2022 ; Nations Unies Madagascar, 2017) ; soins psychiatriques, ordre de grandeur de 11 centres dont 6 dans la capitale et 4 avec hospitalisation, environ 26 psychiatres (Centre ressource de réhabilitation psychosociale, 2022 ; Raobelle et al., 2017). Coordonnées relevées en septembre 2026 ; adresses et lignes directes à confirmer localement.",
+  "desc": "Schéma-annuaire : d'un point de départ, un enfant a besoin d'aide, partent quatre recours. Ligne Verte 147 : gratuite, jour et nuit, depuis les réseaux des trois opérateurs ; elle signale et oriente, ce n'est pas une ligne de crise suicidaire (Moov.mg, 2026 ; Arozaza.mg). Réseau de Protection de l'Enfant de votre région : environ 765 structures recensées en 2016, sous la tutelle du ministère chargé de la population (Madagascar Tribune, 2016). Centre Vonjy le plus proche : gratuit, soins médicaux, accompagnement psychosocial et démarche judiciaire au même endroit ; six centres, Antananarivo en 2015, Toamasina en 2016, Mahajanga et Nosy Be en 2017, Toliara et Tolagnaro en 2020 (Nations Unies à Madagascar, 2020). Urgences : urgence médicale 124, qui sert surtout les grandes villes, sinon l'hôpital le plus proche ; police 117, gendarmerie 119, sapeurs-pompiers 118 (Mada360, 2026 ; Consulat général de France à Antananarivo) ; si aucun numéro ne répond, aller sur place ; brigades spécialisées formées à l'audition de l'enfant victime avec l'appui de l'Organisation internationale de la Francophonie et de Francopol depuis 2019 (Organisation internationale de la Francophonie, 2022 ; Nations Unies Madagascar, 2017) ; soins psychiatriques, ordre de grandeur de 11 centres dont 6 dans la capitale et 4 avec hospitalisation, environ 26 psychiatres (Centre ressource de réhabilitation psychosociale, 2022 ; Raobelle et al., 2017). Coordonnées relevées en septembre 2026 ; adresses et lignes directes à confirmer localement.",
   "root": {
    "title": "Un enfant a besoin d'aide",
    "lines": [],
@@ -2983,21 +2995,23 @@
     ]
    },
    {
-    "title": "Police 117, gendarmerie 119, pompiers 118 depuis un mobile",
+    "title": "Urgences : santé 124, police 117, gendarmerie 119, pompiers 118",
     "tone": "a",
     "lines": [
+     "urgence médicale : 124, surtout les grandes villes ; sinon l'hôpital le plus proche",
+     "si aucun numéro ne répond : aller sur place, demander l'aide d'un voisin",
      "brigades spécialisées formées à l'audition de l'enfant victime",
      "soins psychiatriques : ordre de grandeur de 11 centres, dont 6 dans la capitale et 4 avec hospitalisation"
     ]
    }
   ],
-  "note": "Coordonnées relevées en septembre 2026 ; adresses et lignes directes des services locaux à confirmer avant diffusion. Sources : Moov.mg (2026) ; Arozaza.mg ; Madagascar Tribune (2016) ; Nations Unies à Madagascar (2020) ; Consulat général de France à Antananarivo ; Organisation internationale de la Francophonie (2022) ; Centre ressource de réhabilitation psychosociale (2022) ; Raobelle et al. (2017). Les chiffres de l'offre psychiatrique sont un ordre de grandeur de plaidoyer, sans méthode publiée."
+  "note": "Coordonnées relevées en septembre 2026 ; adresses et lignes directes des services locaux à confirmer avant diffusion. Sources : Mada360 (2026) ; Moov.mg (2026) ; Arozaza.mg ; Madagascar Tribune (2016) ; Nations Unies à Madagascar (2020) ; Consulat général de France à Antananarivo ; Organisation internationale de la Francophonie (2022) ; Centre ressource de réhabilitation psychosociale (2022) ; Raobelle et al. (2017). Les chiffres de l'offre psychiatrique sont un ordre de grandeur de plaidoyer, sans méthode publiée."
  },
  "ce-qui-marche": {
   "type": "columns",
   "arrows": false,
   "title": "Ce qui marche, ce qui ne marche pas ou nuit",
-  "desc": "Deux colonnes. À gauche, associé à une baisse, chaque ligne précédée d'un signe plus : formation des adultes de l'école ; travail avec les parents ; règles de classe et gestion de classe ; discipline ferme mais non punitive ; vidéos et jeux de rôle ; plus d'une vingtaine d'heures étalées sur l'année scolaire ; procédure écrite de suivi des cas. À droite, sans effet ou nuisible, chaque ligne précédée d'un signe moins : rencontre unique d'information ; témoignage choc ou récit dramatique ; regroupement des élèves dits à problèmes ; médiation entre élèves sans adulte ; apport d'information seul. Un programme complet obtient environ 18 à 19 % de faits en moins et 15 à 16 % de victimes en moins, sur une centaine d'évaluations (Gaffney et al., 2021a ; composantes : Gaffney et al., 2021b ; Ttofi et Farrington, 2011). À droite : les programmes de type Scared Straight ont un effet nul ou négatif et augmentent les comportements visés (Petrosino et al., 2013) ; regrouper des jeunes en difficulté produit une contagion déviante (Dishion et McCord, 1999) ; le travail par les pairs non encadré est associé à une hausse de la victimisation (Ttofi et Farrington, 2011). Les signes plus et moins permettent de lire la figure sans couleur.",
+  "desc": "Deux colonnes. À gauche, associé à une baisse, chaque ligne précédée d'un signe plus : formation des adultes de l'école ; travail avec les parents ; règles de classe et gestion de classe ; discipline ferme ; surveillance des cours de récréation ; programme long et intense ; travail direct avec les victimes. À droite, non démontré ou nuisible, chaque ligne précédée d'un signe moins : rencontre unique d'information ; témoignage choc ou récit dramatique ; regroupement des élèves dits à problèmes ; médiation entre élèves sans adulte ; apport d'information seul. Un programme complet obtient environ 18 à 19 % de faits en moins et 15 à 16 % de victimes en moins, sur une centaine d'évaluations (Gaffney et al., 2021a ; composantes : Gaffney et al., 2021b ; Ttofi et Farrington, 2011). À droite : les programmes de type Scared Straight ont un effet nul ou négatif et augmentent les comportements visés (Petrosino et al., 2013) ; regrouper des jeunes en difficulté produit une contagion déviante (Dishion et McCord, 1999) ; le travail confié aux pairs est associé à une hausse de la victimisation (Ttofi et Farrington, 2011). Les signes plus et moins permettent de lire la figure sans couleur.",
   "columns": [
    {
     "title": "Associé à une baisse",
@@ -3006,32 +3020,32 @@
      "+ formation des adultes de l'école",
      "+ travail avec les parents",
      "+ règles de classe et gestion de classe",
-     "+ discipline ferme mais non punitive",
-     "+ vidéos et jeux de rôle",
-     "+ plus d'une vingtaine d'heures étalées sur l'année",
-     "+ procédure écrite de suivi des cas"
+     "+ discipline ferme",
+     "+ surveillance des cours de récréation",
+     "+ programme long et intense",
+     "+ travail direct avec les victimes"
     ]
    },
    {
-    "title": "Sans effet ou nuisible",
+    "title": "Non démontré ou nuisible",
     "tone": "b",
     "items": [
      "− rencontre unique d'information",
      "− témoignage choc ou récit dramatique",
-     "− regroupement des « élèves à problèmes »",
+     "− regroupement des élèves dits à problèmes",
      "− médiation entre élèves sans adulte",
      "− apport d'information seul"
     ]
    }
   ],
-  "note": "Programme complet : environ 18-19 % de faits en moins et 15-16 % de victimes en moins, sur une centaine d'évaluations. Effet nul ou négatif des programmes de type Scared Straight (Petrosino et al., 2013) ; contagion déviante quand on regroupe les jeunes en difficulté (Dishion et McCord, 1999) ; hausse de la victimisation avec le travail par les pairs non encadré.",
+  "note": "Programme complet : environ 18-19 % de faits en moins et 15-16 % de victimes en moins, sur une centaine d'évaluations. Effet nul ou négatif des programmes de type Scared Straight (Petrosino et al., 2013) ; contagion déviante quand on regroupe les jeunes en difficulté (Dishion et McCord, 1999) ; hausse de la victimisation avec le travail confié aux pairs.",
   "source": "Gaffney et al., 2021a ; Gaffney et al., 2021b ; Ttofi et Farrington, 2011"
  },
  "composants-efficaces": {
   "type": "columns",
   "arrows": false,
   "title": "Les ingrédients qui marchent, ceux qui peuvent nuire",
-  "desc": "Deux colonnes contrastées. À gauche, associé à de meilleurs résultats : approche mobilisant tout l'établissement ; politique anti-harcèlement écrite ; règles de classe ; information des parents ; implication informelle des camarades ; travail direct avec les victimes (Gaffney et al., 2021b) ; réunions de parents ; formation des enseignants ; durée et intensité plus élevées (Ttofi et Farrington, 2011). À droite, déconseillé ou potentiellement nuisible : médiation entre victime et auteur ; tolérance zéro et exclusions automatiques (National Academies of Sciences, 2016) ; travail confié aux pairs sans encadrement, associé à une augmentation de la victimisation (Ttofi et Farrington, 2011) ; regroupement des élèves dits difficiles (Dishion et McCord, 1999) ; séance choc unique fondée sur la peur (Petrosino et al., 2013). Résultat central : le nombre de composants ne prédit pas l'efficacité (Gaffney et al., 2021b) : empiler les activités ne sert à rien, mieux vaut trois éléments tenus toute l'année.",
+  "desc": "Deux colonnes contrastées. À gauche, associé à de meilleurs résultats : approche mobilisant tout l'établissement ; politique anti-harcèlement écrite ; règles de classe ; information des parents ; implication informelle des camarades ; travail direct avec les victimes (Gaffney et al., 2021b) ; réunions de parents ; formation des enseignants ; durée et intensité plus élevées (Ttofi et Farrington, 2011). À droite, déconseillé ou potentiellement nuisible : médiation entre victime et auteur ; tolérance zéro et exclusions automatiques (National Academies of Sciences, 2016) ; travail confié aux pairs sans encadrement, associé à une augmentation de la victimisation (Ttofi et Farrington, 2011) ; regroupement des élèves dits difficiles (Dishion et McCord, 1999) ; séance choc unique fondée sur la peur (Petrosino et al., 2013). Résultat central : le nombre de composants ne prédit pas l'efficacité (Gaffney et al., 2021b).",
   "columns": [
    {
     "title": "Associé à de meilleurs résultats",
@@ -3066,7 +3080,7 @@
   "type": "columns",
   "arrows": true,
   "title": "Le même programme, trois pays, trois résultats",
-  "desc": "Trois colonnes lues de gauche à droite, du résultat nul aux effets nets. Pays de Galles : 22 écoles, 3 214 élèves de 7 à 11 ans, aucun effet statistiquement significatif sur la victimation, dans un contexte où les élèves ont reçu moins de leçons que ce que le programme prévoit (Axford et al., 2020). Chili : 39 écoles socialement vulnérables de Santiago, seule la version sans jeu en ligne réduit le fait d'être harcelé, taille d'effet -0,13 (Valenzuela et al., 2022). Finlande : 78 écoles, 8 237 élèves de 10 à 12 ans, neuf mois de suivi, effets bénéfiques sur 7 des 11 mesures suivies (Kärnä et al., 2011). Lecture : la fidélité de mise en œuvre et le contexte décident du résultat. Le résultat gallois ne dit rien du pays : il dit la dose de leçons réellement reçue.",
+  "desc": "Trois colonnes lues de gauche à droite, du résultat nul aux effets nets. Pays de Galles : 22 écoles, 3 214 élèves de 7 à 11 ans, aucun effet statistiquement significatif sur la victimation, dans un contexte où les leçons étaient plus courtes que prévu (Axford et al., 2020). Chili : 39 écoles socialement vulnérables de Santiago, seule la version sans jeu en ligne réduit le fait d'être harcelé, taille d'effet -0,13 (Valenzuela et al., 2022). Finlande : 78 écoles, 8 237 élèves de 10 à 12 ans, neuf mois de suivi, effets bénéfiques sur 7 des 11 mesures suivies (Kärnä et al., 2011). Lecture : la mise en œuvre et le contexte peuvent expliquer les écarts, sans que ce soit démontré.",
   "columns": [
    {
     "title": "Pays de Galles : aucun effet",
@@ -3074,7 +3088,7 @@
     "items": [
      "22 écoles, 3 214 élèves de 7-11 ans",
      "aucun effet statistiquement significatif",
-     "exposition aux leçons inférieure à la dose prévue"
+     "leçons plus courtes que prévu"
     ]
    },
    {
@@ -3096,7 +3110,7 @@
     ]
    }
   ],
-  "note": "La fidélité de mise en œuvre et le contexte décident du résultat. Le résultat gallois désigne la dose reçue, pas le pays. Sources : Axford et al. (2020) ; Valenzuela et al. (2022) ; Kärnä et al. (2011)."
+  "note": "La mise en œuvre et le contexte peuvent expliquer les écarts, sans que ce soit démontré. Sources : Axford et al. (2020) ; Valenzuela et al. (2022) ; Kärnä et al. (2011)."
  },
  "inspire-sept-strategies": {
   "type": "columns",
@@ -3415,7 +3429,7 @@
  "entonnoir-sous-declaration": {
   "type": "grid",
   "title": "L'entonnoir de la sous-déclaration",
-  "desc": "Deux étages superposés, chacun comparant ce qui entre dans un dispositif et ce qui en ressort. Étage du haut, Ligne Verte 147 en 2025 : 405 471 appels reçus, 680 cas de violence confirmés et référés vers des structures compétentes (Moov.mg, 2026 ; 2424.mg, 2026). Étage du bas, région Atsimo-Andrefana en 2019 : 375 mineurs victimes recensés par le Réseau de Protection de l'Enfant, 31 plaintes enregistrées par la police (Madagascar Tribune, 2020). Chaque rétrécissement est un enfant qui n'a pas été accompagné jusqu'au bout. Les deux étages ne mesurent pas la même chose : un appel n'est pas un cas, une plainte n'est pas une victime ; la sous-déclaration est la règle, pas l'exception.",
+  "desc": "Deux étages superposés, chacun comparant ce qui entre dans un dispositif et ce qui en ressort. Étage du haut, Ligne Verte 147 en 2025 : 405 471 appels reçus, 680 cas de violence confirmés et référés vers des structures compétentes (Moov.mg, 2026 ; 2424.mg, 2026). Étage du bas, région Atsimo-Andrefana en 2019 : 375 mineurs victimes recensés par le Réseau de Protection de l'Enfant, 31 plaintes enregistrées par la police (Madagascar Tribune, 2020). Les sources ne disent pas ce que sont devenues les autres situations. Les deux étages ne mesurent pas la même chose : un appel n'est pas un cas, une plainte n'est pas une victime.",
   "cols": [
    "Ce qui entre",
    "Ce qui ressort"
@@ -3442,7 +3456,7 @@
     ]
    }
   ],
-  "note": "Chaque rétrécissement est un enfant qui n'a pas été accompagné jusqu'au bout. Un appel n'est pas un cas, une plainte n'est pas une victime : les deux étages ne mesurent pas la même chose. Sources : Moov.mg (2026) et 2424.mg (2026) pour le 147 ; Madagascar Tribune (2020) pour Atsimo-Andrefana."
+  "note": "Les sources ne disent pas ce que sont devenues les autres situations. Un appel n'est pas un cas, une plainte n'est pas une victime : les deux étages ne mesurent pas la même chose. Sources : Moov.mg (2026) et 2424.mg (2026) pour le 147 ; Madagascar Tribune (2020) pour Atsimo-Andrefana."
  },
  "pyramide-preuve": {
   "type": "grid",
@@ -3537,7 +3551,7 @@
  "sait-ignore-madagascar": {
   "type": "grid",
   "title": "Ce que l'on sait, ce que l'on ignore à Madagascar",
-  "desc": "Quatre thèmes, deux colonnes : ce qui est établi, et la lacune correspondante, en gris. Combien : 27,2 % des élèves de 13 à 17 ans harcelés à l'école dans l'année et 10,5 % cyberharcelés (OMS, 2025) ; aucune donnée par région, par âge fin, ni hors du milieu scolaire. Conséquences : association durable avec des troubles anxieux et dépressifs, dans les données internationales (Arseneault, 2018 ; Moore et al., 2017) ; aucune étude de suivi malagasy. Ce qui marche : réduction d'environ 15 à 16 % de la victimation par des programmes complets, évalués surtout en Europe et en Amérique du Nord (Gaffney et al., 2021a), et 22 programmes de prévention des violences évalués en Afrique subsaharienne (Edwards et al., 2024) ; aucun programme anti-harcèlement évalué à Madagascar. Comment les enfants le disent : les enfants d'Afrique subsaharienne n'emploient presque jamais le mot violence et qualifient les actes à partir de leurs émotions (Turner et al., 2024) ; aucun outil de repérage traduit et validé en malagasy (Smith et al., 2016). Une case grise n'est pas une opinion prudente, c'est une absence de donnée : la combler par de l'intuition serait une faute.",
+  "desc": "Quatre thèmes, deux colonnes : ce qui est établi, et la lacune correspondante, en gris. Combien : 27,2 % des élèves de 13 à 17 ans harcelés à l'école dans l'année et 10,5 % cyberharcelés (OMS, 2025) ; aucune donnée par région, par âge fin, ni hors du milieu scolaire. Conséquences : association durable avec des troubles anxieux et dépressifs, dans les données internationales (Arseneault, 2018 ; Moore et al., 2017) ; aucune étude de suivi malagasy. Ce qui marche : réduction d'environ 15 à 16 % de la victimation par des programmes complets, évalués surtout en Europe et en Amérique du Nord (Gaffney et al., 2021a), et 22 programmes contre la violence envers les enfants évalués en Afrique subsaharienne (Edwards et al., 2024) ; aucun programme anti-harcèlement évalué à Madagascar. Comment les enfants le disent : les enfants d'Afrique subsaharienne emploient rarement le mot violence et qualifient les actes à partir de leurs émotions (Turner et al., 2024) ; aucun outil de repérage traduit et validé en malagasy (Smith et al., 2016). Une case grise n'est pas une opinion prudente, c'est une absence de donnée : la combler par de l'intuition serait une faute.",
   "cols": [
    "Établi",
    "Lacune"
@@ -3573,7 +3587,7 @@
     "label": "Ce qui marche",
     "cells": [
      {
-      "text": "environ 15-16 % de victimation en moins avec un programme complet ; 22 programmes évalués en Afrique subsaharienne",
+      "text": "environ 15-16 % de victimation en moins avec un programme complet ; 22 programmes contre la violence envers les enfants en Afrique subsaharienne",
       "tone": "s"
      },
      {
@@ -3586,7 +3600,7 @@
     "label": "Comment les enfants le disent",
     "cells": [
      {
-      "text": "les enfants d'Afrique subsaharienne n'emploient presque jamais le mot « violence » : ils décrivent leurs émotions",
+      "text": "les enfants d'Afrique subsaharienne emploient rarement le mot « violence » : ils décrivent leurs émotions",
       "tone": "s"
      },
      {
@@ -3601,7 +3615,7 @@
  "sources-madagascar": {
   "type": "grid",
   "title": "Ce que chaque source malagasy mesure, et ce qu'elle ne mesure pas",
-  "desc": "Quatre sources malagasy et le vide qui reste, décrits par qui a été interrogé, ce que la source mesure vraiment, ce qu'elle ne mesure pas et son niveau de preuve. Enquête scolaire nationale de 2025, menée par l'Organisation mondiale de la Santé : 2 440 élèves de 38 écoles, de la classe de septième à la terminale, 13 à 17 ans, taux de réponse 87,2 % ; elle mesure le harcèlement déclaré à l'école dans l'année, 27,2 %, dont 26,3 % des garçons et 28,1 % des filles, et le cyberharcèlement, 10,5 % ; elle ne mesure ni les enfants déscolarisés ni le devenir à long terme ; preuve établie (OMS, 2025). Étude nationale sur les violences envers les enfants de 2018 : 2 523 personnes pour le volet quantitatif, 701 jeunes pour le volet qualitatif, 12 sites ; elle mesure les violences subies en milieu scolaire et familial, plus de la moitié des jeunes déclarant au moins une violence en milieu scolaire ; elle ne mesure pas le harcèlement au sens des trois critères ; preuve faible (IBCR et UNICEF, 2018). Enquêtes par grappes à indicateurs multiples, cycle 2025 diffusé en 2026 et cycle 2018 : ménages, enfants de 1 à 14 ans ; elles mesurent la discipline violente exercée par les adultes ; elles ne mesurent pas les violences entre élèves ; preuve établie (INSTAT et UNICEF, 2026 et 2019). Enquête par grappes du Sud de 2012 : enfants de 2 à 14 ans des régions du Sud, dont 64 % punis physiquement dans le mois précédent et 20 % sous une forme sévère ; portée régionale et non nationale ; preuve établie (INSTAT et UNICEF, 2013 ; End Corporal Punishment, 2022). Le vide, enfin : aucune publication à comité de lecture ni thèse identifiée sur le harcèlement entre élèves à Madagascar, aucun programme évalué, aucune donnée de suivi à long terme ; lacune.",
+  "desc": "Quatre sources malagasy et le vide qui reste, décrits par qui a été interrogé, ce que la source mesure vraiment, ce qu'elle ne mesure pas et son niveau de preuve. Enquête scolaire nationale de 2025, menée par l'Organisation mondiale de la Santé : 2 440 élèves de 38 écoles, de la classe de septième à la terminale, 13 à 17 ans, taux de réponse 87,2 % ; elle mesure le harcèlement déclaré à l'école dans l'année, 27,2 %, dont 26,3 % des garçons et 28,1 % des filles, et le cyberharcèlement, 10,5 % ; elle ne mesure ni les enfants déscolarisés ni le devenir à long terme ; preuve établie (OMS, 2025). Étude nationale sur les violences envers les enfants de 2018 : plus de 2 500 personnes rencontrées sur 12 sites ; elle mesure les violences subies en milieu scolaire et familial, plus de la moitié des jeunes déclarant au moins une violence en milieu scolaire ; elle ne mesure pas le harcèlement au sens des trois critères ; preuve faible (IBCR et UNICEF, 2018). Enquêtes par grappes à indicateurs multiples, cycle 2025 diffusé en 2026 et cycle 2018 : ménages, enfants de 1 à 14 ans ; elles mesurent la discipline violente exercée par les adultes ; elles ne mesurent pas les violences entre élèves ; preuve établie (INSTAT et UNICEF, 2026 et 2019). Enquête par grappes du Sud de 2012 : enfants de 2 à 14 ans des régions du Sud, dont 64 % punis physiquement dans le mois précédent et 20 % sous une forme sévère ; portée régionale et non nationale ; chiffres non relus dans le rapport d'origine ; preuve faible (INSTAT et UNICEF, 2013 ; End Corporal Punishment, 2022). Le vide, enfin : aucune publication à comité de lecture ni thèse identifiée sur le harcèlement entre élèves à Madagascar, aucun programme évalué, aucune donnée de suivi à long terme ; lacune.",
   "cols": [
    "Qui a été interrogé",
    "Ce qu'elle mesure",
@@ -3624,7 +3638,7 @@
    {
     "label": "Étude nationale sur les violences 2018 (IBCR et UNICEF)",
     "cells": [
-     "2 523 personnes, 701 jeunes, 12 sites",
+     "plus de 2 500 personnes, 12 sites",
      "violences subies à l'école et en famille : plus de la moitié des jeunes en déclarent une",
      "le harcèlement au sens des trois critères",
      {
@@ -3652,8 +3666,8 @@
      "64 % punis physiquement dans le mois, dont 20 % sous forme sévère",
      "la moyenne du pays : portée régionale",
      {
-      "text": "Preuve établie",
-      "tone": "s"
+      "text": "Preuve faible",
+      "tone": "b"
      }
     ]
    },
@@ -3685,7 +3699,7 @@
   "type": "timeline",
   "scroll": true,
   "title": "Trente ans de construction des dispositifs malagasy",
-  "desc": "Frise chronologique à deux pistes. Piste protection de l'enfance : 1996, arrêté ministériel n° 5246-96 MEN interdisant les punitions physiques à l'école ; 2007, loi n° 2007-023 sur les droits et la protection des enfants ; 2012, création du comité national de protection de l'enfant ; 2015, premier Centre Vonjy à Antananarivo ; 2016, Centre Vonjy de Toamasina et environ 765 structures de Réseaux de protection de l'enfance recensées ; 2017, Centres Vonjy de Mahajanga et Nosy Be, note n° 234/MEN/SG rappelant l'interdiction scolaire et inauguration du service de protection de l'enfant et des mœurs de la gendarmerie ; 2020, Centres Vonjy de Toliara et Tolagnaro, 5 067 enfants pris en charge depuis 2015 ; 2022, aboutissement de la formation des brigades spécialisées engagée en 2019 avec l'appui de l'Organisation internationale de la Francophonie et de Francopol ; 2025, 405 471 appels reçus par la Ligne Verte 147. Piste santé mentale et société civile : 1987, arrivée d'une organisation internationale de solidarité intervenant sur le handicap et le soutien psychosocial ; 2025, première enquête scolaire nationale, 27,2 % d'élèves harcelés. Sources : End Corporal Punishment (2019) ; République de Madagascar (2007) ; Comité des droits de l'enfant (2022) ; Nations Unies à Madagascar (2020) ; Madagascar Tribune (2016) ; Nations Unies Madagascar (2017) ; Organisation internationale de la Francophonie (2022) ; Moov.mg (2026) ; Humanité et Inclusion ; OMS (2025). Photographie des sources disponibles en septembre 2026 ; certains dispositifs ont pu évoluer.",
+  "desc": "Frise chronologique à deux pistes. Piste protection de l'enfance : 1996, arrêté ministériel n° 5246-96 MEN, cité comme interdisant les punitions physiques à l'école ; 2007, loi n° 2007-023 sur les droits et la protection des enfants ; 2012, création du comité national de protection de l'enfant ; 2015, premier Centre Vonjy à Antananarivo ; 2016, Centre Vonjy de Toamasina et environ 765 structures de Réseaux de protection de l'enfance recensées ; 2017, Centres Vonjy de Mahajanga et Nosy Be, note n° 234/MEN/SG rappelant l'interdiction scolaire et inauguration du service de protection de l'enfant et des mœurs de la gendarmerie ; 2020, Centres Vonjy de Toliara et Tolagnaro, 5 067 enfants pris en charge depuis 2015 ; 2022, aboutissement de la formation des brigades spécialisées engagée en 2019 avec l'appui de l'Organisation internationale de la Francophonie et de Francopol ; 2025, 405 471 appels reçus par la Ligne Verte 147. Piste santé mentale et société civile : 1987, arrivée d'une organisation internationale de solidarité intervenant sur le handicap et le soutien psychosocial ; 2025, première enquête scolaire nationale, 27,2 % d'élèves harcelés. Sources : End Corporal Punishment (2019) ; République de Madagascar (2007) ; Comité des droits de l'enfant (2022) ; Nations Unies à Madagascar (2020) ; Madagascar Tribune (2016) ; Nations Unies Madagascar (2017) ; Organisation internationale de la Francophonie (2022) ; Moov.mg (2026) ; Humanité et Inclusion ; OMS (2025). Photographie des sources disponibles en septembre 2026 ; certains dispositifs ont pu évoluer.",
   "axis": {
    "start": 1985,
    "end": 2027,
@@ -3706,7 +3720,7 @@
     "events": [
      {
       "at": 1996,
-      "label": "punition interdite à l'école"
+      "label": "arrêté sur les punitions"
      },
      {
       "at": 2007,
@@ -3890,7 +3904,7 @@
  "fourche-avant-de-publier": {
   "type": "flow",
   "title": "Avant de publier quoi que ce soit",
-  "desc": "Six questions successives à partir de « j'ai envie de publier quelque chose sur cette situation ». Une image, une voix ou un nom d'enfant : ne pas publier, transmettre. Une capture d'écran de harcèlement : ne pas publier, la conserver datée dans le dossier et la remettre à l'école, à la police ou à la gendarmerie. Une image intime de mineur : ne jamais la transférer, noter où elle a été vue et signaler à la Ligne Verte 147 et au portail national de signalement. Nommer une personne, une famille, un enseignant ou une école : ne pas publier, l'injure et la diffamation restant des infractions au titre de la loi n° 2014-006 modifiée en 2016. Un habitant du quartier pourrait reconnaître l'enfant : ne pas publier. Situation en cours devant l'école, la protection de l'enfance ou la justice : attendre. Si aucune de ces conditions n'est remplie, la publication devient possible après accord écrit du parent, accord de l'enfant et vérification de l'anonymisation.",
+  "desc": "Six questions successives à partir de « j'ai envie de publier quelque chose sur cette situation ». Une image, une voix ou un nom d'enfant : ne pas publier, transmettre. Une capture d'écran de harcèlement : ne pas publier, la conserver datée dans le dossier et la remettre à l'école, à la police ou à la gendarmerie. Une image intime de mineur : ne jamais la transférer, noter où elle a été vue et signaler à la Ligne Verte 147, ou à la police ou à la gendarmerie si elle ne répond pas. Nommer une personne, une famille, un enseignant ou une école : ne pas publier, l'injure et la diffamation pouvant être poursuivies ; faire vérifier le texte en vigueur. Un habitant du quartier pourrait reconnaître l'enfant : ne pas publier. Situation en cours devant l'école, la protection de l'enfance ou la justice : attendre. Si aucune de ces conditions n'est remplie, la publication devient possible après accord écrit du parent, accord de l'enfant et vérification de l'anonymisation.",
   "steps": [
    {
     "title": "Une image, une voix ou un nom d'enfant ?",
@@ -3944,7 +3958,7 @@
       "title": "Oui : ne jamais la transférer",
       "tone": "b",
       "lines": [
-       "noter où elle a été vue et signaler : Ligne Verte 147, portail national de signalement"
+       "noter où elle a été vue, signaler au 147 ; sans réponse : police ou gendarmerie"
       ]
      }
     ]
@@ -3963,7 +3977,7 @@
       "title": "Oui : ne pas publier",
       "tone": "b",
       "lines": [
-       "injure et diffamation restent des infractions (loi n° 2014-006 modifiée en 2016)"
+       "l'injure et la diffamation peuvent être poursuivies ; faire vérifier le texte en vigueur"
       ]
      }
     ]
@@ -4011,7 +4025,7 @@
  "comparateur-convocation": {
   "type": "grid",
   "title": "Une convocation qui protège, une convocation qui abîme",
-  "desc": "Six critères comparant la forme acceptable et la forme à éviter d'une convocation ou d'un conseil de discipline. Qui est reçu : chacun individuellement, à des moments différents, plutôt que tout le monde dans la même pièce. Confrontation : aucune entre la victime et l'auteur, plutôt que faire répéter les faits devant l'auteur ou devant les familles. Présence d'un tiers : un deuxième adulte à chaque entretien, plutôt qu'un tête-à-tête sans témoin. Trace : un écrit daté et factuel avec copie remise à la famille, plutôt qu'un accord verbal sans date de revoyure. Information de l'enfant : il sait ce qui va être fait et il est prévenu du résultat, plutôt que des décisions prises entre adultes qu'il apprend par la rumeur. Sanction : ferme, éducative et réparatrice, sans humiliation, plutôt qu'une punition physique, une exposition publique ou l'affichage du nom de l'enfant auteur. D'après la méthode de la préoccupation partagée (Bellon et Gardette, 2021), les recommandations du Défenseur des droits (2023) et End Corporal Punishment (2019) pour l'interdiction du châtiment corporel à l'école à Madagascar.",
+  "desc": "Six critères comparant la forme acceptable et la forme à éviter d'une convocation ou d'un conseil de discipline. Qui est reçu : chacun individuellement, à des moments différents, plutôt que tout le monde dans la même pièce. Confrontation : aucune entre la victime et l'auteur, plutôt que faire répéter les faits devant l'auteur ou devant les familles. Présence d'un tiers : un deuxième adulte à chaque entretien, plutôt qu'un tête-à-tête sans témoin. Trace : un écrit daté et factuel avec copie remise à la famille, plutôt qu'un accord verbal sans date de revoyure. Information de l'enfant : il sait ce qui va être fait et il est prévenu du résultat, plutôt que des décisions prises entre adultes qu'il apprend par la rumeur. Sanction : ferme, éducative et réparatrice, sans humiliation, plutôt qu'une punition physique, une exposition publique ou l'affichage du nom de l'enfant auteur. D'après la méthode de la préoccupation partagée (Bellon et Gardette, 2021), les recommandations du Défenseur des droits (2023) et End Corporal Punishment (2019) sur le châtiment corporel à l'école à Madagascar.",
   "cols": [
    "Ce qui protège",
    "Ce qui abîme"
@@ -4096,7 +4110,7 @@
     ]
    }
   ],
-  "note": "Le châtiment corporel est interdit à l'école à Madagascar. Aucune de ces règles ne demande de moyens supplémentaires : elles demandent une méthode.",
-  "source": "2019"
+  "note": "Un arrêté de 1996 est cité comme interdisant le châtiment corporel à l'école. Aucune de ces règles ne demande de moyens supplémentaires : elles demandent une méthode.",
+  "source": "Bellon et Gardette, 2021 ; Défenseur des droits, 2023 ; End Corporal Punishment, 2019"
  }
 }

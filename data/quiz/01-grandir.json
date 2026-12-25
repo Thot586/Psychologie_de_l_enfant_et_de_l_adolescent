@@ -1,23 +1,23 @@
 {
  "title": "Vérifier que vous sauriez agir, pas seulement réciter",
- "intro": "Huit situations concrètes, comme celles que vous rencontrez. Répondez avant de lire la correction : se souvenir activement ancre mieux que relire. Chaque mauvaise option correspond à une erreur réellement commise sur le terrain, pas à une invention.",
+ "intro": "Huit situations concrètes, comme celles que vous rencontrez. Répondez avant de lire la correction : se souvenir activement ancre mieux que relire. Chaque mauvaise option reprend une erreur possible sur le terrain.",
  "questions": [
   {
    "q": "À une réunion de votre association, une mère s'inquiète : son fils de 3 ans parle beaucoup moins que la voisine du même âge, mais il court, grimpe et joue avec les autres enfants. Que lui répondre ?",
    "o": [
-    "Les âges des tableaux sont des moyennes : on regarde les cinq lignes ensemble avant de conclure, et on reste attentif au langage.",
+    "Les âges des tableaux sont des moyennes : on regarde les cinq lignes ensemble, et on parle du langage à un soignant sans rien conclure.",
     "Un avis vaut mieux qu'un retard : un décalage du langage à 3 ans justifie à lui seul d'orienter vers un spécialiste.",
     "Puisqu'il est en avance sur le corps, le langage rattrapera tout seul : il n'y a rien à surveiller de ce côté-là.",
     "Il faut mesurer son niveau par rapport aux autres enfants du quartier pour savoir s'il est bien dans la norme."
    ],
    "a": 0,
    "why": [
-    "Oui : les repères d'âge sont des moyennes, et les cinq lignes n'avancent pas au même rythme chez un même enfant, ce qui n'empêche pas de continuer à observer le langage.",
-    "Non : la crainte du retard ne remplace pas le critère ; c'est l'accumulation de signes dans plusieurs domaines, et non un signe isolé, qui conduit à demander un avis.",
+    "Oui : les repères d'âge sont des moyennes, et les cinq lignes n'avancent pas au même rythme chez un même enfant, et un doute sur le langage à 3 ans mérite d'être dit à un soignant sans attendre.",
+    "Non : pas besoin d'un spécialiste d'emblée. Un soignant de proximité peut d'abord examiner l'enfant.",
     "Non : l'avance sur une ligne ne garantit rien sur une autre, et se rassurer ainsi est la façon la plus courante de passer à côté d'une difficulté réelle.",
     "Non : comparer un enfant à ses voisins transforme une moyenne en note à obtenir, alors que ces tableaux ne sont pas des normes individuelles."
    ],
-   "x": "Chaque enfant suit la même grande séquence, mais à son rythme : les âges des tableaux de développement sont des moyennes, pas des normes à atteindre <a class=\"cite\" data-ref=\"piaget2012,barrouillet2015\"></a>. Regarder <a href=\"#cinq-lignes-h\">les cinq lignes à la fois</a> (corps, langage, pensée, émotions, vie avec les autres) évite les deux erreurs symétriques : s'affoler pour un retard isolé, ou se rassurer parce que l'enfant réussit ailleurs. Ce qui déclenche une demande d'avis, c'est l'accumulation de signes dans plusieurs domaines <a class=\"cite\" data-ref=\"has2020tnd\"></a>.",
+   "x": "Chaque enfant suit la même grande séquence, mais à son rythme : les âges des tableaux de développement sont des moyennes, pas des normes à atteindre <a class=\"cite\" data-ref=\"piaget2012,barrouillet2015\"></a>. Regarder <a href=\"#cinq-lignes-h\">les cinq lignes à la fois</a> (corps, langage, pensée, émotions, vie avec les autres) évite les deux erreurs symétriques : s'affoler pour un retard isolé, ou se rassurer parce que l'enfant réussit ailleurs. Une inquiétude sur un domaine suffit pour en parler à un soignant ; les seuils de plusieurs signes servent aux médecins pour orienter <a class=\"cite\" data-ref=\"has2020tnd\"></a>.",
    "kind": "comprendre",
    "section": "cinq-lignes-h"
   },
@@ -55,7 +55,7 @@
     "Oui : sécuriser d'abord, puis rester présent avec une phrase courte répétée calmement : votre calme apaise plus que vos arguments.",
     "Non : l'isolement seul ne lui apprend pas à se calmer, et il le prive de la présence adulte qui rend l'apaisement possible."
    ],
-   "x": "Entre 2 et 4 ans, la colère résulte mécaniquement de trois choses : l'enfant veut très fort, n'a pas encore les mots pour demander, et ne sait pas se calmer seul ; ce n'est ni un caprice ni un défi à votre autorité <a class=\"cite\" data-ref=\"rothbart2007\"></a>. L'ordre des gestes est décrit dans <a href=\"#conduites-h\">la section sur les colères</a> : sécuriser, rester à côté sans mots inutiles, nommer l'émotion et non le caractère, attendre la fin de la crise pour parler, faire réparer plutôt que punir. Le contrôle volontaire des réactions se construit surtout entre 3 et 7 ans, d'abord avec l'adulte <a class=\"cite\" data-ref=\"compas2017\"></a>.",
+   "x": "Entre 2 et 4 ans, la colère vient souvent de trois choses : l'enfant veut très fort, n'a pas encore les mots pour demander, et ne sait pas se calmer seul ; ce n'est ni un caprice ni un défi à votre autorité <a class=\"cite\" data-ref=\"rothbart2007\"></a>. L'ordre des gestes est décrit dans <a href=\"#conduites-h\">la section sur les colères</a> : sécuriser, rester à côté sans mots inutiles, nommer l'émotion et non le caractère, attendre la fin de la crise pour parler, faire réparer plutôt que punir. Le contrôle volontaire des réactions se construit surtout entre 3 et 7 ans, d'abord avec l'adulte <a class=\"cite\" data-ref=\"compas2017\"></a>.",
    "kind": "appliquer",
    "section": "conduites-h"
   },
@@ -65,16 +65,16 @@
     "Rien pour l'instant : les maux de ventre du matin sont fréquents à cet âge et cèdent le plus souvent seuls.",
     "Le fait que ses plaintes soient quotidiennes, visibles, et qu'elles perturbent le déroulement de la classe.",
     "Uniquement la chute des résultats scolaires, si elle finit par se produire au trimestre prochain.",
-    "Cela dure depuis six semaines, elle perd ce qu'elle savait faire, et sa vie quotidienne en souffre."
+    "Cela dure depuis six semaines, et sa vie en souffre : le matin, l'école, les amies."
    ],
    "a": 3,
    "why": [
     "Non : un mal de ventre isolé est banal, mais ici il dure et s'accompagne d'évitement du trajet et de perte d'amies.",
     "Non : c'est le critère de la gêne pour l'adulte, pas celui de la souffrance de l'enfant ; une enfant discrète passerait alors inaperçue.",
     "Non : attendre la chute des notes revient à laisser passer plusieurs mois alors que les signes sont déjà réunis.",
-    "Oui : c'est la réunion de la durée, de la perte d'acquis et du retentissement sur la vie quotidienne qui fait la différence."
+    "Oui : la durée et le retentissement sur la vie quotidienne suffisent à demander un avis. Un soignant vérifie aussi le mal de ventre."
    ],
-   "x": "Ce qui alerte, ce n'est pas le comportement en lui-même, mais trois choses réunies : il dure, l'enfant perd des acquis, et la vie quotidienne (sommeil, école, repas, relations) en souffre <a class=\"cite\" data-ref=\"has2020tnd,oms2025adosantementale\"></a>. Le principe utilisable par tous, tiré du <a href=\"#alerte-h\">tableau par âge</a>, est l'accumulation de signes dans plusieurs domaines à la fois, et non le signe isolé <a class=\"cite\" data-ref=\"has2020tnd\"></a>. Environ un adolescent sur sept présente un trouble mental et la plupart de ces troubles ne sont ni repérés ni traités <a class=\"cite\" data-ref=\"oms2025adosantementale\"></a> : demander un avis n'est pas un excès de zèle.",
+   "x": "Ce qui alerte : cela dure, la vie quotidienne en souffre (sommeil, école, repas, relations), ou l'enfant perd des acquis. Un seul de ces signes justifie de demander un avis ; une perte d'acquis demande un examen sans attendre <a class=\"cite\" data-ref=\"has2020tnd,oms2025adosantementale\"></a>. Les repères sont dans le <a href=\"#alerte-h\">tableau par âge</a>. Environ un adolescent sur sept présente un trouble mental et la plupart de ces troubles ne sont ni repérés ni traités <a class=\"cite\" data-ref=\"oms2025adosantementale\"></a> : demander un avis n'est pas un excès de zèle.",
    "kind": "appliquer",
    "section": "alerte-h"
   },
@@ -82,7 +82,7 @@
    "q": "Une enseignante vous assure qu'il n'y a pas de harcèlement dans sa classe d'élèves de 11 ans : « aucun n'a de bleus, je vérifie tous les jours ». Qu'est-ce qui manque à sa façon de regarder ?",
    "o": [
     "Rien de particulier : sans trace physique, il s'agit bien de simples conflits passagers entre camarades.",
-    "Après 10 ans, ce sont les formes indirectes (rumeurs, mise à l'écart organisée) qui prennent le relais du visible.",
+    "Après 10 ans, les formes indirectes (rumeurs, mise à l'écart organisée) prennent plus de place.",
     "La victimisation augmente régulièrement avec l'âge : les coups devraient donc être plus nombreux, et non moins.",
     "À cet âge, seuls les garçons sont réellement concernés : c'est du côté des bagarres de cour qu'il faut regarder."
    ],
@@ -93,7 +93,7 @@
     "Non : la victimisation déclarée diminue globalement avec l'âge ; ce sont ses formes qui changent, pas seulement son volume.",
     "Non : filles et garçons sont concernés, et se concentrer sur les bagarres fait manquer ce qui se joue dans le groupe."
    ],
-   "x": "Entre 6 et 10 ans, les violences entre enfants sont surtout directes et visibles ; ensuite la victimisation déclarée diminue globalement, tandis que les formes indirectes prennent le relais <a class=\"cite\" data-ref=\"craig2009\"></a>. Un adulte qui ne cherche que des bleus manquera l'essentiel après 10 ans, comme l'explique <a href=\"#six-douze-h\">la section sur les 6-12 ans</a>. C'est aussi l'âge où le statut dans le groupe devient central : une étude qui a suivi des élèves de 9 à 14 ans montre que la trajectoire de ce statut prédit le rôle occupé plus tard dans les situations de harcèlement <a class=\"cite\" data-ref=\"pouwels2018\"></a>.",
+   "x": "Entre 6 et 10 ans, les violences entre enfants sont surtout directes et visibles ; ensuite la victimisation déclarée diminue globalement, tandis que les formes indirectes prennent plus de place <a class=\"cite\" data-ref=\"craig2009\"></a>. Un adulte qui ne cherche que des bleus manquera l'essentiel après 10 ans, comme l'explique <a href=\"#six-douze-h\">la section sur les 6-12 ans</a>. C'est aussi l'âge où le statut dans le groupe devient central : une étude qui a suivi des élèves de 9 à 14 ans montre que la trajectoire de ce statut est liée au rôle occupé plus tard dans les situations de harcèlement <a class=\"cite\" data-ref=\"pouwels2018\"></a>.",
    "kind": "appliquer",
    "section": "six-douze-h"
   },
@@ -110,7 +110,7 @@
     "Oui : le décalage de l'horloge biologique est physiologique, et le manque de sommeil rend irritable et impulsif ; cela se regarde avant le caractère.",
     "Non : la sanction traite un symptôme sans jamais vérifier la durée réelle des nuits, et l'écran n'est pas la seule cause du décalage.",
     "Non : sauter au diagnostic saute l'explication la plus simple et la plus fréquente ; une tristesse durable s'évaluera ensuite si elle persiste.",
-    "Non : la maturité psychosociale progresse encore après 16 ans, et c'est justement l'âge où un cadre sur le coucher aide le plus."
+    "Non : la maturité psychosociale progresse encore après 16 ans, et un cadre sur le coucher garde son utilité."
    ],
    "x": "À la puberté, l'horloge biologique se décale et l'endormissement devient naturellement plus tardif, alors que le besoin reste de 8 à 10 heures par nuit entre 13 et 18 ans <a class=\"cite\" data-ref=\"paruthi2016,crowley2018\"></a>. À Madagascar, 54,6 % des élèves de 13 à 17 ans interrogés déclarent dormir moins de 8 heures <a class=\"cite\" data-ref=\"who2025\"></a>. Un adolescent qui manque de sommeil est plus irritable, plus impulsif et moins disponible pour apprendre : avant de conclure à un problème de caractère, regardez l'heure du coucher (<a href=\"#ado-h\">section 12-18 ans</a>).",
    "kind": "appliquer",
@@ -120,18 +120,18 @@
    "q": "Un directeur d'école vous répond : « Vos alternatives sont jolies, mais ici, sans coups, aucun élève n'écoute. » Quel argument est à la fois exact et utilisable devant lui ?",
    "o": [
     "La loi malagasy interdit désormais le châtiment corporel partout, y compris au domicile : il n'a donc pas le choix.",
-    "L'enquête nationale malagasy montre que 65 % des personnes interrogées jugent déjà le châtiment corporel inacceptable.",
-    "Un essai randomisé mené dans 42 écoles primaires d'Ouganda a fait baisser d'environ moitié la violence du personnel envers les élèves.",
+    "Une étude malagasy montre que 65 % des personnes interrogées jugent déjà le châtiment corporel inacceptable.",
+    "Un essai randomisé mené dans 42 écoles primaires d'Ouganda a fait passer la violence physique du personnel de 49 % à 31 % des élèves.",
     "Frapper fonctionne assez bien avant 10 ans puis devient contre-productif : c'est donc au collège qu'il faut changer."
    ],
    "a": 2,
    "why": [
     "Non : à Madagascar le châtiment corporel reste licite au domicile ; brandir une interdiction qui n'existe pas fragilise tout votre propos.",
-    "Non : le chiffre est retourné : dans cette enquête, 65 % jugent au contraire le châtiment corporel acceptable, et citer un chiffre faux vous décrédibilise.",
+    "Non : le chiffre est retourné : dans cette étude, 65 % jugent au contraire le châtiment corporel acceptable, et citer un chiffre faux vous décrédibilise.",
     "Oui : c'est le meilleur argument disponible face au « chez nous, c'est impossible », parce qu'il vient d'écoles à faibles ressources comparables aux siennes.",
-    "Non : aucun âge ne rend la punition physique efficace ; elle interrompt le comportement sur le moment sans enseigner quoi faire à la place."
+    "Non : aucun âge ne rend la punition physique efficace ; elle n'enseigne pas quoi faire à la place, et n'améliore pas l'obéissance."
    ],
-   "x": "Une synthèse de 75 études portant sur plus de 160 000 enfants associe la punition corporelle à plus d'agressivité et de troubles du comportement, sans bénéfice sur l'obéissance à long terme <a class=\"cite\" data-ref=\"gershoff2016\"></a>, et la revue des études prospectives montre qu'elle précède l'aggravation du comportement plutôt qu'elle ne la suit <a class=\"cite\" data-ref=\"heilmann2021\"></a>. L'essai ougandais montre surtout que ces pratiques peuvent changer là où les ressources sont faibles <a class=\"cite\" data-ref=\"devries2015\"></a>. Le levier n'est pas la culpabilisation mais les représentations : dans une enquête nationale malagasy auprès de 2 523 personnes, 65 % jugent le châtiment corporel acceptable <a class=\"cite\" data-ref=\"endcp2022mdg\"></a>.",
+   "x": "Une synthèse de 75 études portant sur plus de 160 000 enfants associe la fessée à plus d'agressivité et de troubles du comportement, sans meilleure obéissance, ni tout de suite ni plus tard <a class=\"cite\" data-ref=\"gershoff2016\"></a>, et la revue des études prospectives montre que la punition physique annonce une aggravation du comportement ; les enfants agités sont aussi davantage punis, mais cela n'explique pas tout <a class=\"cite\" data-ref=\"heilmann2021\"></a>. L'essai ougandais montre surtout que ces pratiques peuvent changer là où les ressources sont faibles <a class=\"cite\" data-ref=\"devries2015\"></a>. Le levier n'est pas la culpabilisation mais les représentations : dans une étude malagasy de 2018 auprès de 2 523 personnes, 65 % jugent le châtiment corporel acceptable <a class=\"cite\" data-ref=\"endcp2022mdg\"></a>.",
    "kind": "trancher",
    "section": "conduites-h"
   },

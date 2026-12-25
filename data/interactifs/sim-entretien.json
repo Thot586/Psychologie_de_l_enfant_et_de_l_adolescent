@@ -46,7 +46,7 @@
    "choices": [
     {
      "text": "Vous notez les faits, les dates approximatives, les lieux et qui était présent, sans écrire vos interprétations.",
-     "reaction": "Oui. Des faits datés et situés permettent à l'école d'agir ; vos hypothèses sur les motivations des uns et des autres, non. Ce carnet reste sous clé et sera détruit une fois la situation transmise.",
+     "reaction": "Oui. Des faits datés et situés permettent à l'école d'agir ; vos hypothèses sur les motivations des uns et des autres, non. Ce carnet reste sous clé, et seules les personnes chargées de protéger l'enfant peuvent le lire.",
      "good": true
     },
     {
@@ -76,7 +76,7 @@
     },
     {
      "text": "Vous informez le jour même le référent de l'école et l'adulte responsable, vous notez ce que vous avez transmis et à qui, et vous prévoyez de vérifier ce qui a été fait.",
-     "reaction": "C'est cela. La transmission le jour même, la trace écrite de ce qui a été transmis, et surtout la vérification quelques jours plus tard : c'est ce dernier point que les associations oublient le plus souvent.",
+     "reaction": "C'est cela. La transmission le jour même, la trace écrite de ce qui a été transmis, et surtout la vérification quelques jours plus tard : ce dernier point est facile à oublier. Si la personne en cause est un adulte de l'école, on prévient un autre responsable, hors de sa portée, ou le 147.",
      "good": true
     }
    ]

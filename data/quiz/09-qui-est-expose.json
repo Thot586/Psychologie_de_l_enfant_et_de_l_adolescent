@@ -12,19 +12,19 @@
    ],
    "a": 2,
    "why": [
-    "Non : c'est le portrait-type de la victime, et il inverse le sens du lien : un enfant devient isolé parce qu'on le harcèle, au moins autant que l'inverse.",
+    "Non : c'est le portrait-type de la victime, et il inverse le sens du lien : un enfant peut devenir isolé parce qu'on le harcèle.",
     "Non : déplacer l'enfant laisse intact le fonctionnement de groupe, et l'enfant emporte avec lui le message qu'il était le problème.",
     "Oui : la question utile n'est pas « qu'a-t-il de particulier ? » mais « qui, autour de lui, rend cela possible ? ».",
     "Non : symétriser, c'est traiter la situation comme un conflit entre égaux, alors que le harcèlement suppose un déséquilibre de pouvoir."
    ],
-   "x": "Les caractéristiques individuelles associées à la victimation existent bien, mais elles expliquent une part modeste et sont souvent autant conséquence que cause <a class=\"cite\" data-ref=\"cook2010\"></a>. Le harcèlement est un fonctionnement de groupe où chacun tient un rôle : celui qui frappe, celui qui rit, celui qui s'éloigne <a class=\"cite\" data-ref=\"salmivalli2010\"></a>. Dire « il l'a cherché » est un raisonnement de désengagement moral, associé au passage à l'acte <a class=\"cite\" data-ref=\"gini2014\"></a> : repris par un adulte, il ne décrit pas la situation, il la valide. Voir <a href=\"#pas-sa-faute-h\">Personne ne « cherche » le harcèlement</a>.",
+   "x": "Les caractéristiques individuelles associées à la victimation existent bien, mais elles expliquent une part modeste et peuvent être une conséquence autant qu'une cause <a class=\"cite\" data-ref=\"cook2010\"></a>. Le harcèlement est un fonctionnement de groupe où chacun tient un rôle : celui qui frappe, celui qui rit, celui qui s'éloigne <a class=\"cite\" data-ref=\"salmivalli2010\"></a>. Dire « il l'a cherché » est un raisonnement de désengagement moral, associé au passage à l'acte <a class=\"cite\" data-ref=\"gini2014\"></a> : repris par un adulte, il ne décrit pas la situation, il la valide. Voir <a href=\"#pas-sa-faute-h\">Personne ne « cherche » le harcèlement</a>.",
    "kind": "comprendre",
    "section": "pas-sa-faute-h"
   },
   {
    "q": "Un directeur vous écoute puis conclut : « Tant que le pays sera pauvre, il y aura de la violence dans mon école. » Qu'apporte la lecture par couches face à cette objection ?",
    "o": [
-    "Que trois des quatre couches sont modifiables par des adultes ordinaires, et que le climat ne suit pas le budget.",
+    "Que trois des quatre couches sont modifiables par des adultes ordinaires, et que le climat ne dépend pas seulement du budget.",
     "Qu'il a raison sur le fond : tant que la pauvreté n'aura pas reculé, le climat d'une école ne changera pas.",
     "Que la seule couche qui compte est l'enfant lui-même, et qu'il faut travailler sur les élèves fragiles.",
     "Que la famille est la couche décisive, et qu'il faut convoquer les parents des enfants visés."
@@ -36,7 +36,7 @@
     "Non : c'est revenir au portrait-type de la victime, alors que les prédicteurs les plus solides sont contextuels.",
     "Non : les pratiques parentales pèsent peu et jamais comme une faute ; convoquer les parents de l'enfant visé revient à lui faire porter la responsabilité."
    ],
-   "x": "Les synthèses lisent l'exposition en quatre cercles emboîtés (l'enfant, la famille, l'école, la société) et les meilleurs prédicteurs y sont contextuels autant qu'individuels <a class=\"cite\" data-ref=\"cook2010\"></a>. Ce qui change le climat d'un établissement, ce sont des règles claires, des adultes qui réagissent et des lieux surveillés, pas le budget <a class=\"cite\" data-ref=\"crc2022,masath2023\"></a>. Voir <a href=\"#quatre-couches-h\">Quatre couches autour d'un enfant</a>.",
+   "x": "Les synthèses lisent l'exposition en quatre cercles emboîtés (l'enfant, la famille, l'école, la société) et les meilleurs prédicteurs y sont contextuels autant qu'individuels <a class=\"cite\" data-ref=\"cook2010\"></a>. Des règles claires, des adultes qui réagissent et des lieux surveillés peuvent améliorer le climat d'un établissement, même avec peu de moyens <a class=\"cite\" data-ref=\"crc2022,masath2023\"></a>. Voir <a href=\"#quatre-couches-h\">Quatre couches autour d'un enfant</a>.",
    "kind": "comprendre",
    "section": "quatre-couches-h"
   },
@@ -55,7 +55,7 @@
     "Non : cela cible les familles au lieu de l'organisation, et transforme une question de climat scolaire en question de discipline individuelle.",
     "Oui : le harcèlement a une géographie, et une géographie relève de décisions d'organisation, pas de moyens."
    ],
-   "x": "Interrogés, les élèves désignent partout les mêmes endroits : les toilettes, les salles sans surveillance, les coins de cour, les abords de l'établissement et les arrêts de transport <a class=\"cite\" data-ref=\"sikhakhane2018,ngidi2018\"></a>. Ce sont des lieux, donc des décisions d'organisation accessibles sans budget. L'erreur tentante est de chercher qui surveiller plutôt que quoi surveiller. Voir <a href=\"#quatre-couches-h\">Quatre couches autour d'un enfant</a>.",
+   "x": "Dans des études menées en Afrique du Sud, les élèves désignent les mêmes endroits : les toilettes, les salles sans surveillance, les coins de cour, les abords de l'établissement et les arrêts de transport <a class=\"cite\" data-ref=\"sikhakhane2018,ngidi2018\"></a>. Ce sont des lieux, donc des décisions d'organisation accessibles sans budget. L'erreur tentante est de chercher qui surveiller plutôt que quoi surveiller. Voir <a href=\"#quatre-couches-h\">Quatre couches autour d'un enfant</a>.",
    "kind": "appliquer",
    "section": "quatre-couches-h"
   },
@@ -71,10 +71,10 @@
    "why": [
     "Non : les 38,8 % viennent d'une analyse de onze pays africains dont Madagascar ne fait pas partie ; c'est un chiffre étranger présenté comme national.",
     "Oui : c'est le chiffre malagasy de référence, mesuré auprès des élèves de 13 à 17 ans sur l'année écoulée.",
-    "Non : ces 83 % décrivent un cumul très particulier (harcèlement, pauvreté et stigmatisation chez des enfants orphelins du sida) et ne sont ni un pronostic ni un chiffre malagasy.",
+    "Non : ces 83 % décrivent un cumul très particulier (pauvreté et stigmatisation réunies, chez des adolescents sud-africains touchés par l'épidémie de VIH) et ne sont ni un pronostic ni un chiffre malagasy.",
     "Non : les quatre sur dix concernent des personnes se disant victimes de corruption en milieu scolaire dans une enquête de presse, pas des élèves victimes de violences sexuelles."
    ],
-   "x": "Le chiffre malagasy disponible est celui de l'enquête scolaire de l'OMS : 27,2 % des 13-17 ans harcelés à l'école dans l'année <a class=\"cite\" data-ref=\"who2025\"></a>. Les 38,8 % proviennent d'une analyse multipays africaine qui n'inclut pas Madagascar <a class=\"cite\" data-ref=\"aboagye2021a\"></a>, et les 83 % d'une étude sud-africaine de 2009 sur l'effet de cumul chez des enfants orphelins du sida <a class=\"cite\" data-ref=\"cluver2009\"></a>. Un chiffre étranger cité comme s'il était malagasy impressionne sur le moment et fragilise tout le reste de votre propos. Voir <a href=\"#terrain-madagascar-h\">À Madagascar, un terrain déjà fragile</a>.",
+   "x": "Le chiffre malagasy disponible est celui de l'enquête scolaire de l'OMS : 27,2 % des 13-17 ans harcelés à l'école dans l'année <a class=\"cite\" data-ref=\"who2025\"></a>. Les 38,8 % proviennent d'une analyse multipays africaine qui n'inclut pas Madagascar <a class=\"cite\" data-ref=\"aboagye2021a\"></a>, et les 83 % d'une étude sud-africaine de 2009 sur l'effet de cumul chez des adolescents touchés par l'épidémie de VIH <a class=\"cite\" data-ref=\"cluver2009\"></a>. Un chiffre étranger cité comme s'il était malagasy impressionne sur le moment et fragilise tout le reste de votre propos. Voir <a href=\"#terrain-madagascar-h\">À Madagascar, un terrain déjà fragile</a>.",
    "kind": "appliquer",
    "section": "terrain-madagascar-h"
   },
@@ -91,7 +91,7 @@
     "Non : faire d'un enfant exposé un cas public ajoute une humiliation à l'autre, même avec une bonne intention pédagogique.",
     "Non : c'est confondre deux problèmes distincts ; la place dans la classe règle la vue, elle ne retire pas l'autorisation de moquer.",
     "Oui : trois problèmes différents appellent trois réponses différentes, et un seul se règle en changeant l'enfant de place.",
-    "Non : les surnoms qui visent le corps installent la cible avant les coups ; ne pas réagir vaut autorisation."
+    "Non : les surnoms qui visent le corps peuvent désigner une cible avant les coups ; ne pas réagir vaut autorisation."
    ],
    "x": "La stigmatisation liée à l'albinisme mêle trois choses qui n'appellent pas la même réponse : des moqueries sur l'apparence, des croyances sur le corps, et une difficulté bien réelle à voir le tableau <a class=\"cite\" data-ref=\"tambala2021,cimpric2010\"></a>. Seul le troisième problème se règle en changeant l'enfant de place. Les travaux de terrain menés en Afrique centrale relèvent que ces élèves figurent souvent parmi les meilleurs de leur classe, quand la stigmatisation ne les pousse pas au décrochage <a class=\"cite\" data-ref=\"ayangma2025\"></a> : la perte n'est pas seulement humaine, elle est scolaire. Voir <a href=\"#stigmatisations-h\">Les enfants que la société marque déjà</a>.",
    "kind": "appliquer",
@@ -150,7 +150,7 @@
     "Non : ces statistiques par groupe n'existent pas à Madagascar, et attendre reviendrait à ne rien faire.",
     "Oui : un repérage qui ne va pas vers ceux qui manquent les manque, par construction."
    ],
-   "x": "Toutes les enquêtes citées interrogent des enfants présents à l'école le jour de l'enquête ; or ne pas être scolarisé est en soi un facteur d'exposition <a class=\"cite\" data-ref=\"morano2022\"></a>. À Madagascar, 24,6 % des élèves déclarent avoir manqué l'école sans permission, et certains ne sèchent pas, ils fuient <a class=\"cite\" data-ref=\"who2025\"></a> ; le travail des enfants creuse par ailleurs un écart de scolarisation de trente points <a class=\"cite\" data-ref=\"instat2007ente\"></a>. Aucune enquête publiée ne mesure encore le harcèlement subi par les enfants les plus stigmatisés du pays <a class=\"cite\" data-ref=\"crc2022\"></a>. Voir <a href=\"#angles-morts-h\">Les enfants que le repérage ne voit pas</a>.",
+   "x": "Les enquêtes scolaires citées interrogent des enfants présents à l'école le jour de l'enquête ; or ne pas être scolarisé est en soi un facteur d'exposition <a class=\"cite\" data-ref=\"morano2022\"></a>. À Madagascar, 24,6 % des élèves déclarent avoir manqué l'école sans permission, et certains ne sèchent pas, ils fuient <a class=\"cite\" data-ref=\"who2025\"></a> ; le travail des enfants creuse par ailleurs un écart de scolarisation de trente points <a class=\"cite\" data-ref=\"instat2007ente\"></a>. Aucune enquête publiée ne mesure encore le harcèlement subi par les enfants les plus stigmatisés du pays <a class=\"cite\" data-ref=\"crc2022\"></a>. Voir <a href=\"#angles-morts-h\">Les enfants que le repérage ne voit pas</a>.",
    "kind": "trancher",
    "section": "angles-morts-h"
   }

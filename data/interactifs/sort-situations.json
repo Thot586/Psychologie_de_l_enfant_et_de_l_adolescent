@@ -30,7 +30,7 @@
   {
    "sit": "Un enseignant frappe un élève qui n'a pas fait ses devoirs.",
    "a": 2,
-   "why": "C'est une violence exercée par un adulte de l'école, et non du harcèlement entre élèves. En Afrique, cette violence-là est au moins aussi centrale que celle entre pairs, et c'est sur elle que porte la preuve d'efficacité la plus solide du continent.",
+   "why": "C'est une violence exercée par un adulte de l'école, et non du harcèlement entre élèves. Elle peut reculer : un essai dans des écoles d'Ouganda l'a mesuré.",
    "crit": {
     "rep": false,
     "pow": true,
@@ -60,7 +60,7 @@
   {
    "sit": "Une élève est régulièrement exclue des jeux et des groupes de travail par les mêmes camarades, sans qu'un mot soit prononcé contre elle.",
    "a": 0,
-   "why": "La mise à l'écart répétée est une forme de harcèlement, souvent invisible pour les adultes parce qu'elle ne fait aucun bruit. C'est la situation la plus fréquemment classée à tort en « il n'y a rien ».",
+   "why": "La mise à l'écart répétée est une forme de harcèlement, souvent invisible pour les adultes parce qu'elle ne fait aucun bruit. Elle est souvent classée à tort en « il n'y a rien ».",
    "crit": {
     "rep": true,
     "pow": true,

@@ -15,7 +15,7 @@
     "Non : la gravité objective de l'événement prédit mal la suite ; ce qui compte est le vécu de peur intense, et il diffère d'un enfant à l'autre pour la même scène.",
     "Oui : le vécu subjectif et surtout ce qui vient après (soutien perçu, retrait social, fonctionnement familial) sont les éléments les plus fortement associés à la survenue d'un trouble.",
     "Non : faire de la différence un trait de caractère stable est précisément l'erreur que la recherche ne soutient pas, et cela dispense les adultes d'agir sur ce qui suit.",
-    "Non : les caractéristiques présentes avant l'événement, dont l'âge et le milieu social, ne pèsent que faiblement dans les études qui ont cherché les facteurs de risque."
+    "Non : les caractéristiques présentes avant l'événement, dont l'âge et le milieu social, pèsent faiblement à moyennement dans les études qui ont cherché les facteurs de risque."
    ],
    "x": "Ce qui prédit le mieux l'apparition d'un trouble de stress post-traumatique chez l'enfant n'est pas la gravité objective de l'événement, mais son vécu subjectif et ce qui se passe ensuite <a class=\"cite\" data-ref=\"trickey2012\"></a>. Les facteurs les plus fortement associés (faible soutien social perçu, retrait, mauvais fonctionnement familial) sont exactement ceux sur lesquels une famille, une école ou une association peuvent agir <a class=\"cite\" data-ref=\"trickey2012,harvardtoxicstress\"></a>. C'est une bonne nouvelle pratique : personne ne peut défaire la scène, tout le monde peut peser sur la suite (<a href=\"#mot-traumatisme-h\">Traumatisme : ce que le mot recouvre</a>).",
    "kind": "comprendre",
@@ -24,19 +24,19 @@
   {
    "q": "Un père vous dit, agacé : « Mon fils s'est laissé insulter pendant des mois sans rien dire. Il aurait dû réagir, au moins une fois. » Que lui répondez-vous ?",
    "o": [
-    "Que son fils s'est figé : quand la peur est très forte, le corps se bloque tout seul.",
+    "Que son fils a pu se figer, ou se taire par peur ou par honte : ce n'est pas un accord.",
     "Que se taire aussi longtemps revient à accepter, et qu'il faut lui apprendre à se défendre seul.",
     "Que c'est un tempérament timide, et que des exercices de confiance en soi suffiront à le corriger.",
     "Qu'il est resté dans sa fenêtre de tolérance, donc que la situation restait supportable pour lui."
    ],
    "a": 0,
    "why": [
-    "Oui : le figement est la troisième réaction d'alarme du corps, à côté de la fuite et de la lutte ; le dire soulage une culpabilité très tenace.",
+    "Oui : le figement est une réaction possible du corps, et le silence a aussi d'autres raisons. Le dire peut soulager la culpabilité.",
     "Non : le silence n'est pas un consentement, et l'injonction à se défendre seul reporte sur l'enfant une charge qui revient aux adultes.",
     "Non : cela transforme une réaction automatique du corps en trait de personnalité, et laisse le harcèlement continuer pendant qu'on travaille la confiance en soi.",
     "Non : la fenêtre de tolérance désigne la zone où l'enfant peut encore penser et se laisser rassurer ; un enfant figé en est justement sorti."
    ],
-   "x": "Devant un danger, trois issues sont possibles : fuir, lutter ou se figer, et la troisième est la plus mal comprise par l'entourage <a class=\"cite\" data-ref=\"cn2r2022,inserm2020\"></a>. Un enfant qui « s'est laissé faire » n'a ni consenti ni manqué de courage. Une phrase simple suffit souvent : « tu n'as pas été lâche, quand la peur est très forte le corps se bloque tout seul » (<a href=\"#corps-alarme-h\">Fuir, lutter, se figer</a>).",
+   "x": "Devant un danger, trois issues sont possibles : fuir, lutter ou se figer, et la troisième est souvent mal comprise par l'entourage <a class=\"cite\" data-ref=\"cn2r2022,inserm2020\"></a>. Un enfant qui « s'est laissé faire » n'a ni consenti ni manqué de courage. Une phrase simple peut aider : « tu n'as pas été lâche, quand la peur est très forte le corps peut se bloquer tout seul » (<a href=\"#corps-alarme-h\">Fuir, lutter, se figer</a>).",
    "kind": "comprendre",
    "section": "corps-alarme-h"
   },
@@ -55,7 +55,7 @@
     "Oui : à 12 ans, c'est la rupture par rapport au fonctionnement habituel qui alerte, plus que tel ou tel symptôme pris séparément.",
     "Non : évitement de lieux précis, dévalorisation et perte du groupe d'amis ne sont pas des étapes normales du développement, et les banaliser fait perdre des mois."
    ],
-   "x": "Vers 12 ans, le repli mêlé de honte domine : l'enfant évite un trajet, une cour, des toilettes, se dit « nul », perd ses amis, dort mal et voit ses résultats baisser <a class=\"cite\" data-ref=\"cn2r2022,inserm2020\"></a>. Ces signes ne ressemblent pas à l'image que l'on se fait d'un traumatisme, ce qui les rend faciles à attribuer à l'adolescence. La règle utile est de comparer l'enfant à lui-même, pas aux autres (<a href=\"#selon-age-h\">Comment cela se voit à 7, 12, 16 ans</a>).",
+   "x": "Vers 12 ans, le repli mêlé de honte est fréquent : l'enfant évite un trajet, une cour, des toilettes, se dit « nul », perd ses amis, dort mal et voit ses résultats baisser <a class=\"cite\" data-ref=\"cn2r2022,inserm2020\"></a>. Ces signes ne ressemblent pas à l'image que l'on se fait d'un traumatisme, ce qui les rend faciles à attribuer à l'adolescence. La règle utile est de comparer l'enfant à lui-même, pas aux autres (<a href=\"#selon-age-h\">Comment cela se voit à 7, 12, 16 ans</a>).",
    "kind": "appliquer",
    "section": "selon-age-h"
   },
@@ -93,7 +93,7 @@
     "Non : la relation entre le nombre d'adversités vécues et les problèmes de santé à l'âge adulte est au contraire l'un des résultats les plus constants du domaine.",
     "Non : le seuil de quatre expériences sert à décrire un risque accru dans une population, il ne rend aucun destin individuel joué d'avance."
    ],
-   "x": "La relation dose-effet entre le nombre d'expériences négatives de l'enfance et les problèmes de santé à l'âge adulte est solidement établie, dès 1998 sur plus de 9 000 adultes puis confirmée par méta-analyse <a class=\"cite\" data-ref=\"felitti1998,hughes2017\"></a>. Mais il s'agit de probabilités de groupe : la majorité des personnes concernées ne développent pas les troubles cités, et ce décompte n'est pas un outil de dépistage individuel <a class=\"cite\" data-ref=\"hughes2017,masten2018\"></a>. Ce qu'il permet, c'est de comprendre pourquoi certains enfants ont besoin de plus de protection (<a href=\"#experiences-negatives-h\">Les expériences négatives de l'enfance</a>).",
+   "x": "Le lien graduel entre le nombre d'expériences négatives de l'enfance et les problèmes de santé à l'âge adulte est bien établi, dès 1998 sur plus de 9 000 adultes puis confirmé par méta-analyse <a class=\"cite\" data-ref=\"felitti1998,hughes2017\"></a>. Mais il s'agit de probabilités de groupe : beaucoup de personnes concernées ne développent pas les troubles cités, et ce décompte n'est pas un outil de dépistage individuel <a class=\"cite\" data-ref=\"hughes2017,masten2018\"></a>. Ce qu'il permet, c'est de comprendre pourquoi certains enfants ont besoin de plus de protection (<a href=\"#experiences-negatives-h\">Les expériences négatives de l'enfance</a>).",
    "kind": "appliquer",
    "section": "experiences-negatives-h"
   },
@@ -103,16 +103,16 @@
     "Vous lui donnez le numéro de la ligne verte 147 et vous convenez de le rappeler dans la semaine.",
     "Vous lui promettez de n'en parler à personne, pour qu'il ose vous en redire davantage la prochaine fois.",
     "Vous notez la date et vous observez un mois : la plupart des adolescents récupèrent sans intervention.",
-    "Vous ne le laissez pas seul, vous écartez les moyens de se blesser et vous l'accompagnez vers un service d'urgence."
+    "Vous ne le laissez pas seul, vous lui demandez s'il pense à mourir, et vous l'accompagnez vers un soignant le jour même."
    ],
    "a": 3,
    "why": [
     "Non : le 147 est une ligne de signalement des violences et d'orientation, pas une ligne de crise ; ce renvoi laisserait l'adolescent seul ce soir.",
     "Non : le secret absolu est une promesse qu'on ne peut pas tenir quand il faut protéger, et il vous interdit d'appeler l'aide dont il a besoin maintenant.",
     "Non : le délai d'un mois vaut pour des symptômes qui persistent, jamais pour des idées suicidaires, qui ne relèvent pas de l'attente ni de la simple observation.",
-    "Oui : ne pas laisser seul, retirer les moyens de se blesser, parler sans juger et accompagner sans attendre : c'est la conduite, dans cet ordre."
+    "Oui : rester avec lui, éloigner ce qui peut blesser, prévenir sa famille, voir un soignant sans attendre. Projet, moment prévu, blessure, prise d'un produit ou simple doute : urgences ou hôpital tout de suite."
    ],
-   "x": "Les idées suicidaires figurent parmi les signes qui imposent d'orienter sans attendre, au même titre que les automutilations, la déscolarisation ou une souffrance qui empêche l'enfant de fonctionner <a class=\"cite\" data-ref=\"nice2018,mhgap2023,cn2r2022\"></a>. Un adolescent qui se met en danger cherche parfois moins à mourir qu'à faire cesser une douleur : cela s'entend et se prend au sérieux. L'absence de psychiatre ne ferme pas la porte : un médecin de centre de santé de base formé peut évaluer et suivre <a class=\"cite\" data-ref=\"mhgap2023\"></a> (<a href=\"#orienter-h\">Ce qu'un adulte peut faire, et quand orienter</a>).",
+   "x": "Les idées suicidaires figurent parmi les signes qui imposent d'orienter sans attendre, au même titre que les automutilations, la déscolarisation ou une souffrance qui empêche l'enfant de fonctionner <a class=\"cite\" data-ref=\"nice2018,mhgap2023,cn2r2022\"></a>. Un adolescent qui se met en danger cherche parfois moins à mourir qu'à faire cesser une douleur : cela ne diminue pas le danger et se prend au sérieux. L'absence de psychiatre ne ferme pas la porte : un médecin de centre de santé de base formé peut évaluer et suivre <a class=\"cite\" data-ref=\"mhgap2023\"></a> (<a href=\"#orienter-h\">Ce qu'un adulte peut faire, et quand orienter</a>).",
    "kind": "trancher",
    "section": "orienter-h"
   },
@@ -121,7 +121,7 @@
    "o": [
     "Qu'elle a raison s'il a déjà surmonté des épreuves : une fois acquise, la résilience protège durablement.",
     "Qu'on le saura en attendant encore quelques mois, puisque la majorité des enfants finissent par récupérer seuls.",
-    "Que la résilience dépend surtout de l'entourage : ce qu'il faut d'abord, c'est arrêter le harcèlement.",
+    "Que la résilience dépend beaucoup de l'entourage : ce qu'il faut d'abord, c'est arrêter le harcèlement.",
     "Que la résilience se juge après coup, à l'absence de séquelles visibles chez l'enfant devenu adulte."
    ],
    "a": 2,
@@ -131,7 +131,7 @@
     "Oui : la résilience est une propriété de l'environnement autant que de l'enfant et elle varie dans le temps ; la première ressource à lui rendre disponible est l'arrêt de ce qu'il subit.",
     "Non : exiger l'absence de séquelles fait de la résilience une performance à réussir, et renvoie l'enfant qui va mal à sa propre insuffisance."
    ],
-   "x": "La résilience n'est pas un trait de caractère mais la capacité d'un système (enfant, famille, école, communauté) à s'adapter, et elle varie dans le temps <a class=\"cite\" data-ref=\"masten2018,ungar2011\"></a>. L'idée que le harcèlement endurcirait est démentie par les cohortes : dans une cohorte britannique suivie sur cinq décennies, les personnes harcelées à 7 et 11 ans présentaient encore, vers 45-50 ans, davantage de dépression et d'anxiété <a class=\"cite\" data-ref=\"takizawa2014\"></a>, et une cohorte américaine retrouve un risque anxieux augmenté à l'âge adulte <a class=\"cite\" data-ref=\"copeland2013\"></a>. Un enfant harcelé n'a pas besoin d'endurance supplémentaire : il a besoin que cela s'arrête (<a href=\"#resilience-h\">La résilience : ni un don, ni une obligation</a>).",
+   "x": "La résilience n'est pas un trait de caractère mais la capacité d'un système (enfant, famille, école, communauté) à s'adapter, et elle varie dans le temps <a class=\"cite\" data-ref=\"masten2018,ungar2011\"></a>. L'idée que le harcèlement endurcirait est démentie par les cohortes : dans une cohorte britannique suivie sur cinq décennies, les personnes souvent harcelées à 7 et 11 ans présentaient encore, vers 45 ans, davantage de dépression et d'anxiété <a class=\"cite\" data-ref=\"takizawa2014\"></a>, et une cohorte américaine retrouve un risque anxieux augmenté à l'âge adulte <a class=\"cite\" data-ref=\"copeland2013\"></a>. Un enfant harcelé n'a pas besoin d'endurance supplémentaire : il a besoin que cela s'arrête (<a href=\"#resilience-h\">La résilience : ni un don, ni une obligation</a>).",
    "kind": "trancher",
    "section": "resilience-h"
   },

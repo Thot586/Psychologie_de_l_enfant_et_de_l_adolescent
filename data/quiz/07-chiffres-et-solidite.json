@@ -36,7 +36,7 @@
     "Non : faire une moyenne ou choisir le milieu entre des chiffres qui ne mesurent pas la même chose produit un nombre qui ne mesure plus rien.",
     "Non : l'écart ne vient pas d'un défaut des équipes ; il vient de ce que chaque enquête a choisi de mesurer, et disqualifier les auteurs dispense de le regarder."
    ],
-   "x": "Trois causes expliquent presque tout l'écart : la définition retenue, la période de rappel de trente jours, douze mois ou toute la scolarité, et le mode de recueil, questionnaire anonyme ou entretien face à un adulte <a class=\"cite\" data-ref=\"barchi2025,benyishay2024\"></a>. S'y ajoute le fait que le mot « harcèlement » n'a pas d'équivalent exact d'une langue à l'autre, ce qui rend les comparaisons entre pays fragiles <a class=\"cite\" data-ref=\"smith2016,samara2019\"></a>. Dire cela n'affaiblit pas votre propos : cela montre que vous savez ce que chaque chiffre mesure. Voir <a href=\"#pourquoi-varie-h\">Pourquoi deux enquêtes sérieuses ne donnent pas le même chiffre</a>.",
+   "x": "Trois causes expliquent une bonne part de l'écart : la définition retenue, la période de rappel de trente jours, douze mois ou toute la scolarité, et le mode de recueil, questionnaire anonyme ou entretien face à un adulte <a class=\"cite\" data-ref=\"barchi2025,benyishay2024\"></a>. S'y ajoute le fait que le mot « harcèlement » n'a pas d'équivalent exact d'une langue à l'autre, ce qui rend les comparaisons entre pays fragiles <a class=\"cite\" data-ref=\"smith2016,samara2019\"></a>. Dire cela n'affaiblit pas votre propos : cela montre que vous savez ce que chaque chiffre mesure. Voir <a href=\"#pourquoi-varie-h\">Pourquoi deux enquêtes sérieuses ne donnent pas le même chiffre</a>.",
    "kind": "comprendre",
    "section": "pourquoi-varie-h"
   },
@@ -51,7 +51,7 @@
    "a": 1,
    "why": [
     "Non : un grand échantillon ne rattrape pas une définition floue ; on peut interroger dix mille élèves et mesurer autre chose que le harcèlement.",
-    "Oui : la définition et la période sont les deux questions les plus rentables, celles qui expliquent l'essentiel des écarts.",
+    "Oui : la définition et la période sont les deux questions les plus rentables, celles qui expliquent une bonne part des écarts.",
     "Non : la région compte, mais elle vient après ; ici l'écart vient surtout de ce que le mot « violences » recouvre.",
     "Non : exiger d'emblée une revue scientifique ferme la discussion et écarterait aussi des données locales utiles."
    ],
@@ -112,7 +112,7 @@
     "Oui : cette enquête porte sur la discipline dans la famille et ne dit rien du harcèlement entre élèves.",
     "Non : c'est l'enquête du Sud de 2012 qui est ancienne et régionale ; l'enquête auprès des ménages, elle, est récente et nationale."
    ],
-   "x": "L'enquête auprès des ménages, menée dans les 23 régions auprès de 19 785 foyers, montre qu'environ 85 % des enfants subissent une forme de discipline violente à la maison <a class=\"cite\" data-ref=\"instat2026\"></a>. C'est l'enquête par grappes de 2012, limitée au Sud, qui donne 64 % de châtiments corporels dans le mois écoulé <a class=\"cite\" data-ref=\"instat2012micssud,endcorporalpunishment2019mg\"></a>. Confondre ces sources avec une mesure du harcèlement entre élèves est l'erreur la plus fréquente ; la parade tient en une habitude : donner l'année et la zone à chaque fois. Voir <a href=\"#autres-sources-h\">Les autres sources malagasy</a>.",
+   "x": "L'enquête auprès des ménages, menée dans les 23 régions auprès de 19 785 foyers, montre qu'environ 85 % des enfants de 1 à 14 ans subissent une forme de discipline violente à la maison <a class=\"cite\" data-ref=\"instat2026\"></a>. C'est l'enquête par grappes de 2012, limitée au Sud, qui donne 64 % de châtiments corporels dans le mois écoulé <a class=\"cite\" data-ref=\"instat2012micssud,endcorporalpunishment2019mg\"></a>. Confondre ces sources avec une mesure du harcèlement entre élèves est l'erreur la plus fréquente ; la parade tient en une habitude : donner l'année et la zone à chaque fois. Voir <a href=\"#autres-sources-h\">Les autres sources malagasy</a>.",
    "kind": "appliquer",
    "section": "autres-sources-h"
   },
@@ -131,7 +131,7 @@
     "Non : une moyenne nationale n'est pas un diagnostic d'établissement, et l'enquête n'a pas été conçue pour descendre à ce niveau.",
     "Non : la taille de l'école ne garantit rien ; la proximité peut même rendre plus difficile de dénoncer un camarade ou un adulte connu."
    ],
-   "x": "Un nombre de signalements nul renseigne sur la capacité d'un établissement à détecter et à recueillir la parole des élèves, pas sur la réalité des faits ; le même écart s'observe à l'échelle du pays entre le très grand nombre d'appels reçus par la ligne nationale de signalement et le nombre de situations effectivement identifiées et suivies <a class=\"cite\" data-ref=\"moov2026ligne147,2424mg2026\"></a>. Transposer les 27,2 % à une école précise est l'erreur symétrique : la prévalence varie fortement d'un établissement à l'autre <a class=\"cite\" data-ref=\"who2025\"></a>. La proposition utile est un questionnaire anonyme court, repassé chaque année dans les mêmes classes. Voir <a href=\"#vide-recherche-h\">Le vide de recherche malagasy</a>.",
+   "x": "Un nombre de signalements nul renseigne sur la capacité d'un établissement à détecter et à recueillir la parole des élèves, pas sur la réalité des faits ; le même écart s'observe à l'échelle du pays entre le très grand nombre d'appels reçus par la ligne nationale de signalement et le nombre de situations effectivement identifiées et suivies <a class=\"cite\" data-ref=\"moov2026ligne147,2424mg2026\"></a>. Transposer les 27,2 % à une école précise est l'erreur symétrique : la part peut changer d'une école à l'autre <a class=\"cite\" data-ref=\"who2025\"></a>. La proposition utile est un questionnaire anonyme court, repassé chaque année dans les mêmes classes. Voir <a href=\"#vide-recherche-h\">Le vide de recherche malagasy</a>.",
    "kind": "trancher",
    "section": "vide-recherche-h"
   },

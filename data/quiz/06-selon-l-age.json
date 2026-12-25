@@ -14,10 +14,10 @@
    "why": [
     "Non : c'est la confusion classique entre conflit et harcèlement, et la baisse des déclarations ne fait pas disparaître le noyau de grands adolescents qui vont le plus mal.",
     "Non : c'est la pente inverse ; ce qui reste stable ou augmente avec l'âge, c'est le fait de harceler les autres.",
-    "Oui : la courbe descend, mais les formes changent et la parole se ferme à mesure qu'on grandit.",
+    "Oui : la courbe descend, mais les formes changent, et les plus grands peuvent moins en parler.",
     "Non : ce sont des enquêtes déclaratives auprès des élèves eux-mêmes, pas un comptage d'incidents signalés par l'école."
    ],
-   "x": "Dans une quarantaine de pays, la part d'élèves qui se déclarent harcelés diminue avec l'âge, alors que la part de ceux qui déclarent harceler reste stable ou augmente, surtout chez les garçons <a class=\"cite\" data-ref=\"craig2009\"></a>. Les agressions physiques reculent tandis que les formes indirectes et les atteintes en ligne progressent <a class=\"cite\" data-ref=\"lopezcastro2023\"></a>. Comme on interroge les élèves eux-mêmes, une partie de la baisse est probablement une baisse des déclarations : plus ils grandissent, plus ils redoutent de passer pour des rapporteurs. Voir <a href=\"#ce-qui-change-h\">ce qui change entre 7 et 17 ans</a>.",
+   "x": "Dans une quarantaine de pays, la part d'élèves qui se déclarent harcelés diminue avec l'âge, alors que la part de ceux qui déclarent harceler reste stable ou augmente, surtout chez les garçons <a class=\"cite\" data-ref=\"craig2009\"></a>. Les coups reculent nettement avec l'âge ; les atteintes en ligne reculent moins <a class=\"cite\" data-ref=\"lopezcastro2023\"></a>. Comme on interroge les élèves eux-mêmes, une partie de la baisse peut venir d'une baisse des déclarations, par peur de passer pour des rapporteurs. C'est une hypothèse. Voir <a href=\"#ce-qui-change-h\">ce qui change entre 7 et 17 ans</a>.",
    "kind": "comprendre",
    "section": "ce-qui-change-h"
   },
@@ -55,7 +55,7 @@
     "Non : l'enseignant sera utile ensuite, mais l'enfant reste la première personne à qui demander ce qui se passe.",
     "Oui : une question sur un moment précis, plus un support qui ne dépend pas de la capacité à mettre des mots."
    ],
-   "x": "Une méta-synthèse d'études qualitatives en Afrique subsaharienne montre que les enfants n'emploient presque jamais le vocabulaire des adultes pour la violence : ils décrivent les actes à partir de ce qu'ils ont ressenti <a class=\"cite\" data-ref=\"turner2024\"></a>. Le dessin contourne la difficulté à verbaliser, comme les outils par images utilisés en recherche pour ne pas dépendre de la traduction du mot « harcèlement » <a class=\"cite\" data-ref=\"smith2016\"></a>. Aucun de ces signes n'est spécifique : la liste sert à déclencher une question, jamais à conclure <a class=\"cite\" data-ref=\"catheline2023,nasem2016\"></a>. Voir <a href=\"#age-6-10\">6-10 ans</a>.",
+   "x": "Une méta-synthèse d'études qualitatives en Afrique subsaharienne montre que les enfants emploient rarement le vocabulaire des adultes pour la violence : ils décrivent les actes à partir de ce qu'ils ont ressenti <a class=\"cite\" data-ref=\"turner2024\"></a>. Le dessin contourne la difficulté à verbaliser, comme les outils par images utilisés en recherche pour ne pas dépendre de la traduction du mot « harcèlement » <a class=\"cite\" data-ref=\"smith2016\"></a>. Aucun de ces signes n'est spécifique : la liste sert à déclencher une question, jamais à conclure <a class=\"cite\" data-ref=\"catheline2023,nasem2016\"></a>. Voir <a href=\"#age-6-10\">6-10 ans</a>.",
    "kind": "appliquer",
    "section": "age-6-10"
   },
@@ -71,7 +71,7 @@
    "why": [
     "Non : « ça va mieux ? » appelle un oui poli ; la question utile compare avec la situation d'avant la transition.",
     "Oui : c'est exactement la question que suggère le suivi de cohorte, doublée d'une observation des premières semaines.",
-    "Non : la transition n'interrompt pas le harcèlement chez ceux qui étaient déjà visés ; attendre un an, c'est laisser s'installer une victimisation chronique.",
+    "Non : la transition n'arrête pas toujours le harcèlement chez ceux qui étaient déjà visés ; attendre un an, c'est laisser s'installer une victimisation chronique.",
     "Non : exposer son histoire devant la classe l'expose davantage et lui retire la maîtrise de ce qu'elle raconte d'elle-même."
    ],
    "x": "Dans une cohorte de 2 232 enfants suivis de part et d'autre du passage au secondaire, ce sont les victimes chroniques (harcelées avant et après) qui présentent le plus de troubles psychiques et de difficultés scolaires <a class=\"cite\" data-ref=\"bowes2013\"></a>. Le désavantage économique et une faible chaleur relationnelle augmentent ce risque de chronicité. À Madagascar, environ un tiers des enfants de moins de 18 ans ne vivent pas avec leurs deux parents : changer d'école s'accompagne souvent de changer d'adultes de référence <a class=\"cite\" data-ref=\"andriamaro2013\"></a>. Voir <a href=\"#transitions-h\">les changements d'école</a>.",
@@ -91,7 +91,7 @@
     "Non : c'est pendant les temps sans classe et dans les lieux à l'écart que les faits se concentrent, pas devant l'enseignant.",
     "Non : une séance de définition informe, mais elle ne sécurise aucun des lieux que les élèves contournent chaque jour.",
     "Non : désigner des élèves à surveiller les stigmatise et déplace l'attention des lieux vers les personnes.",
-    "Oui : les élèves savent où ça se passe mieux que quiconque, et un adulte présent à cet endroit change la situation."
+    "Oui : les élèves savent où ça se passe mieux que quiconque, et un adulte présent à cet endroit peut changer la situation."
    ],
    "x": "Interrogés en groupes de discussion, des élèves sud-africains désignent des lieux très précis comme les plus dangereux de leur école : toilettes, salles non surveillées, terrains à l'écart, abords de l'établissement <a class=\"cite\" data-ref=\"ngidi2018,sikhakhane2018\"></a>. Ces travaux sont qualitatifs et menés dans un autre pays : leur intérêt n'est pas le chiffre, c'est la méthode, directement transposable ici. Une surveillance réellement présente aux temps sans classe fait partie des mesures les plus régulièrement recommandées <a class=\"cite\" data-ref=\"oms2019manuel\"></a>. Voir <a href=\"#age-10-12\">10-12 ans</a>.",
    "kind": "appliquer",
@@ -112,7 +112,7 @@
     "Non : répondre relance l'échange et la laisse seule face à un groupe ; « il faut se défendre » est le raccourci le plus répandu.",
     "Non : l'accès au téléphone est effectivement inégal, mais elle a déjà reçu ces messages ; la statistique ne dit rien de son cas."
    ],
-   "x": "La plupart des jeunes visés en ligne le sont aussi en face à face : retirer le téléphone ne retire pas la classe <a class=\"cite\" data-ref=\"modecki2014,kowalski2014\"></a>. Ce sont les témoins qui font durer ou cesser une situation, d'où l'intérêt de travailler le groupe plutôt que le duel <a class=\"cite\" data-ref=\"salmivalli2010\"></a>. À Madagascar, 10,5 % des élèves de 13 à 17 ans déclarent avoir été cyberharcelés <a class=\"cite\" data-ref=\"who2025\"></a>. Voir <a href=\"#age-12-15\">12-15 ans</a>.",
+   "x": "Beaucoup de jeunes visés en ligne le sont aussi en face à face : retirer le téléphone ne retire pas la classe <a class=\"cite\" data-ref=\"modecki2014,kowalski2014\"></a>. Les témoins pèsent sur la durée d'une situation, d'où l'intérêt de travailler le groupe plutôt que le duel <a class=\"cite\" data-ref=\"salmivalli2010\"></a>. À Madagascar, 10,5 % des élèves de 13 à 17 ans déclarent avoir été cyberharcelés <a class=\"cite\" data-ref=\"who2025\"></a>. Voir <a href=\"#age-12-15\">12-15 ans</a>.",
    "kind": "appliquer",
    "section": "age-12-15"
   },
@@ -131,7 +131,7 @@
     "Oui : comprendre pourquoi il suit le groupe sert à poser un cadre clair, pas à effacer les conséquences.",
     "Non : les deux profils d'auteurs existent, et aucun des deux ne laisse l'adulte sans rien à faire."
    ],
-   "x": "En laboratoire, la simple présence de camarades augmente la prise de risque chez l'adolescent alors qu'elle ne la modifie pas chez l'adulte <a class=\"cite\" data-ref=\"gardner2005\"></a>. La maturation est progressive et dépend de ce que l'on mesure : elle rend le jeune plus vulnérable à l'influence, elle ne le rend pas irresponsable <a class=\"cite\" data-ref=\"shulman2016,dahl2018\"></a>. Une partie des auteurs sont au contraire de fins lecteurs des relations, qui choisissent leur cible, leur moment et leurs alliés : eux aussi ont besoin d'un cadre, de conséquences et d'une réparation <a class=\"cite\" data-ref=\"sutton1999\"></a>. Voir <a href=\"#age-12-15\">12-15 ans</a>.",
+   "x": "En laboratoire, la présence de camarades augmente la prise de risque des adolescents, plus que celle des adultes <a class=\"cite\" data-ref=\"gardner2005,meehan2026\"></a>. La maturation est progressive et dépend de ce que l'on mesure : elle rend le jeune plus vulnérable à l'influence, elle ne le rend pas irresponsable <a class=\"cite\" data-ref=\"shulman2016,dahl2018\"></a>. Une partie des auteurs sont au contraire de fins lecteurs des relations, qui choisissent leur cible, leur moment et leurs alliés : eux aussi ont besoin d'un cadre, de conséquences et d'une réparation <a class=\"cite\" data-ref=\"sutton1999\"></a>. Voir <a href=\"#age-12-15\">12-15 ans</a>.",
    "kind": "trancher",
    "section": "age-12-15"
   },
@@ -146,11 +146,11 @@
    "a": 1,
    "why": [
     "Non : le 147 sert à signaler des violences et à orienter, ce n'est pas une ligne de crise, et il ne doit pas rester seul avec un numéro.",
-    "Oui : rester avec lui, écarter les moyens et l'accompagner le jour même, c'est la conduite complète, dans cet ordre.",
+    "Oui : rester avec lui, écarter les moyens et voir un soignant sans attendre. Projet, moment prévu, blessure, prise d'un produit ou simple doute : urgences ou hôpital tout de suite.",
     "Non : poser la question n'induit pas le geste, et reporter d'une semaine le laisse seul avec ce qu'il vient de dire.",
     "Non : le secret absolu est une promesse impossible à tenir dès que la sécurité du jeune est engagée."
    ],
-   "x": "Poser ouvertement la question des idées suicidaires n'induit pas le geste : elle ouvre au contraire une porte, et elle est recommandée dès qu'un doute existe <a class=\"cite\" data-ref=\"mhgap2023\"></a>. Chez des élèves africains, la victimisation par harcèlement multiplie par environ 1,7 les chances de déclarer des idées suicidaires, et les études qui suivent les jeunes dans le temps retrouvent ce lien <a class=\"cite\" data-ref=\"bezie2025,vangeel2022\"></a>. Ces situations se dénouent quand un adulte s'en occupe le jour même. Voir <a href=\"#age-15-18\">15-18 ans</a>.",
+   "x": "Poser ouvertement la question des idées suicidaires n'induit pas le geste : elle ouvre au contraire une porte, et elle est recommandée dès qu'un doute existe <a class=\"cite\" data-ref=\"mhgap2023\"></a>. Chez des élèves africains, les élèves harcelés déclarent plus souvent des idées suicidaires, avec des chances environ 1,7 fois plus élevées, et les études qui suivent les jeunes dans le temps retrouvent ce lien <a class=\"cite\" data-ref=\"bezie2025,vangeel2022\"></a>. Le jour même, il lui faut un adulte à ses côtés et un soignant. Voir <a href=\"#age-15-18\">15-18 ans</a>.",
    "kind": "trancher",
    "section": "age-15-18"
   }

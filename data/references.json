@@ -80,7 +80,7 @@
   "auteurs_court": "Actutana",
   "annee": "2017",
   "suffixe": "",
-  "apa7": "Actutana. (2017, 13 juillet). &lt;i&gt;117 : numéro unique pour appeler la Police&lt;/i&gt;.",
+  "apa7": "Actutana. (2017, 13 juillet). <i>117 : numéro unique pour appeler la Police</i>.",
   "type": "presse",
   "doi": "",
   "url": "https://actutana.com/depeche/117-numero-unique-pour-appeler-la-police/",
@@ -138,6 +138,28 @@
   "discipline": "",
   "apport": "",
   "modules_cibles": []
+ },
+ {
+  "key": "alisic2014",
+  "aliases": [],
+  "auteurs_court": "Alisic et al.",
+  "annee": "2014",
+  "suffixe": "",
+  "apa7": "Alisic, E., Zalta, A. K., van Wesel, F., Larsen, S. E., Hafstad, G. S., Hassanpour, K., &amp; Smid, G. E. (2014). Rates of post-traumatic stress disorder in trauma-exposed children and adolescents: Meta-analysis. British Journal of Psychiatry, 204, 335-340.",
+  "type": "article",
+  "doi": "10.1192/bjp.bp.113.131227",
+  "url": "https://doi.org/10.1192/bjp.bp.113.131227",
+  "url_secondaire": "",
+  "etiquette": "",
+  "langue": "en",
+  "verifie_le": "2026-12-25",
+  "origine": "relecture_2026_12",
+  "note_verification": "Résumé lu (PubMed).",
+  "discipline": "",
+  "apport": "Environ 16 % des enfants exposés à un traumatisme développent un trouble de stress post-traumatique.",
+  "modules_cibles": [
+   "03-traumatisme-et-resilience"
+  ]
  },
  {
   "key": "allafrica2022",
@@ -769,6 +791,29 @@
    "08-consequences",
    "11-reperer",
    "13-mon-enfant-est-concerne"
+  ]
+ },
+ {
+  "key": "birmaher1999",
+  "aliases": [],
+  "auteurs_court": "Birmaher et al.",
+  "annee": "1999",
+  "suffixe": "",
+  "apa7": "Birmaher, B., Brent, D. A., Chiappetta, L., Bridge, J., Monga, S. et Baugher, M. (1999). Psychometric properties of the Screen for Child Anxiety Related Emotional Disorders (SCARED): A replication study. <i>Journal of the American Academy of Child and Adolescent Psychiatry, 38</i>(10), 1230-1236.",
+  "type": "article",
+  "doi": "10.1097/00004583-199910000-00011",
+  "url": "https://doi.org/10.1097/00004583-199910000-00011",
+  "url_secondaire": "",
+  "etiquette": "",
+  "langue": "en",
+  "verifie_le": "2026-12-25",
+  "origine": "relecture_2026_12",
+  "note_verification": "Version en 41 items, enfant et parent, 190 patients en consultation.",
+  "discipline": "",
+  "apport": "",
+  "modules_cibles": [
+   "14-demander-de-l-aide",
+   "17-ressources"
   ]
  },
  {
@@ -1689,6 +1734,28 @@
   "modules_cibles": [
    "14-demander-de-l-aide",
    "13-mon-enfant-est-concerne"
+  ]
+ },
+ {
+  "key": "dazzi2014",
+  "aliases": [],
+  "auteurs_court": "Dazzi et al.",
+  "annee": "2014",
+  "suffixe": "",
+  "apa7": "Dazzi, T., Gribble, R., Wessely, S. et Fear, N. T. (2014). Does asking about suicide and related behaviours induce suicidal ideation? What is the evidence? <i>Psychological Medicine, 44</i>(16), 3361-3363.",
+  "type": "revue",
+  "doi": "10.1017/S0033291714001299",
+  "url": "https://doi.org/10.1017/S0033291714001299",
+  "url_secondaire": "",
+  "etiquette": "",
+  "langue": "en",
+  "verifie_le": "2026-12-25",
+  "origine": "relecture_2026_12",
+  "note_verification": "Résumé lu sur PubMed (PMID 24998511) le 25 décembre 2026.",
+  "discipline": "",
+  "apport": "",
+  "modules_cibles": [
+   "12"
   ]
  },
  {
@@ -2865,6 +2932,28 @@
   ]
  },
  {
+  "key": "hensums2023",
+  "aliases": [],
+  "auteurs_court": "Hensums et al.",
+  "annee": "2023",
+  "suffixe": "",
+  "apa7": "Hensums, M., de Mooij, B., Kuijper, S. C., Fekkes, M., &amp; Overbeek, G. (2023). What works for whom in school-based anti-bullying interventions? An individual participant data meta-analysis. Prevention Science, 24(8), 1435-1446.",
+  "type": "article",
+  "doi": "10.1007/s11121-022-01387-z",
+  "url": "https://doi.org/10.1007/s11121-022-01387-z",
+  "url_secondaire": "",
+  "etiquette": "",
+  "langue": "en",
+  "verifie_le": "2026-12-25",
+  "origine": "relecture_2026_12",
+  "note_verification": "Résumé lu (PubMed).",
+  "discipline": "",
+  "apport": "La baisse des actes de harcèlement est plus forte chez les moins de 12 ans.",
+  "modules_cibles": [
+   "06-selon-l-age"
+  ]
+ },
+ {
   "key": "heyne2019",
   "aliases": [],
   "auteurs_court": "Heyne et al.",
@@ -3645,6 +3734,28 @@
   ]
  },
  {
+  "key": "letudiant2023numero",
+  "aliases": [],
+  "auteurs_court": "L'Étudiant",
+  "annee": "2023",
+  "suffixe": "",
+  "apa7": "L'Étudiant. (2023, 28 septembre). <i>Numéro unique, téléphones confisqués : les principales mesures du plan de lutte contre le harcèlement scolaire</i>.",
+  "type": "page web",
+  "doi": "",
+  "url": "https://www.letudiant.fr/college/numero-unique-telephones-confisques-les-principales-mesures-du-plan-de-lutte-contre-le-harcelement-scolaire.html",
+  "url_secondaire": "",
+  "etiquette": "",
+  "langue": "fr",
+  "verifie_le": "2026-12-25",
+  "origine": "relecture_2026_12",
+  "note_verification": "Le 3018 devient le numéro unique ; le 3020 disparaît.",
+  "discipline": "",
+  "apport": "",
+  "modules_cibles": [
+   "13-mon-enfant-est-concerne"
+  ]
+ },
+ {
   "key": "lexpress2018zap",
   "aliases": [],
   "auteurs_court": "L'Express de Madagascar",
@@ -3847,7 +3958,7 @@
   "auteurs_court": "Mada360",
   "annee": "2026",
   "suffixe": "",
-  "apa7": "Mada360. (2026). &lt;i&gt;Annuaire des services essentiels à Antananarivo et Madagascar (2026) : santé, banques, ambassades, urgences&lt;/i&gt;. Consulté le 5 septembre 2026, à l'adresse.",
+  "apa7": "Mada360. (2026). <i>Annuaire des services essentiels à Antananarivo et Madagascar (2026) : santé, banques, ambassades, urgences</i>. Consulté le 5 septembre 2026, à l'adresse.",
   "type": "site",
   "doi": "",
   "url": "https://www.mada360.mg/guide/services-madagascar/",
@@ -4010,6 +4121,28 @@
   "modules_cibles": []
  },
  {
+  "key": "meehan2026",
+  "aliases": [],
+  "auteurs_court": "Meehan et Hubbard",
+  "annee": "2026",
+  "suffixe": "",
+  "apa7": "Meehan, Z. M., &amp; Hubbard, J. A. (2026). A meta-analysis of susceptibility to peer influence effects in adolescence: The role of method of influence and type of behavior. Journal of Adolescence, 98(7), 2163-2179.",
+  "type": "article",
+  "doi": "10.1002/jad.70214",
+  "url": "https://doi.org/10.1002/jad.70214",
+  "url_secondaire": "",
+  "etiquette": "",
+  "langue": "en",
+  "verifie_le": "2026-12-25",
+  "origine": "relecture_2026_12",
+  "note_verification": "Résumé lu (PubMed).",
+  "discipline": "",
+  "apport": "Les pairs influencent les conduites des adolescents en situation expérimentale.",
+  "modules_cibles": [
+   "01-grandir"
+  ]
+ },
+ {
   "key": "meeus2011",
   "aliases": [],
   "auteurs_court": "Meeus",
@@ -4150,7 +4283,7 @@
   "origine": "lit:psy-sante-mada",
   "note_verification": "Crossref : titre exact, 9 auteurs dans le meme ordre, Epilepsy Research 176, article 106737, 2021.",
   "discipline": "sante publique",
-  "apport": "Evaluation d une bande dessinee educative traduite en malgache (Ao Tsara) aupres d ecoliers du primaire a Madagascar. Avant lecture, seuls 7,1 % des eleves epileptiques et 8,5 % des eleves non epileptiques savaient que l epilepsie est une maladie du cerveau ; parmi 2 198 eleves non epileptiques, 28,4 % pensaient qu une personne epileptique ne devrait pas se marier et 92 % refusaient d en epouser une. Une seule lecture ameliore significativement connaissances, attitudes et pratiques. C est la preuve malgache la plus solide qu un outil de sensibilisation simple, illustre et en langue malgache modifie les attitudes des enfants envers un camarade stigmatise.",
+  "apport": "Étude quasi expérimentale auprès de 244 écoliers de Madagascar (âge moyen 11,4 ans), dans une école en ville et une école rurale, avant et juste après une seule lecture de la bande dessinée Ao Tsara sur l'épilepsie. Score global de connaissances, attitudes et pratiques de 9,4 à 11,2 sur 20 ; attitudes et pratiques restées faibles, de 8,7 à 9,5 sur 20. Pas de groupe témoin ni de suivi.",
   "modules_cibles": [
    "09",
    "15",
@@ -4499,7 +4632,7 @@
   "auteurs_court": "Nations Unies",
   "annee": "s. d.",
   "suffixe": "",
-  "apa7": "Nations Unies. (s. d.). &lt;i&gt;Chapitre IV.11.d : Protocole facultatif à la Convention relative aux droits de l'enfant établissant une procédure de présentation de communications&lt;/i&gt;. Recueil des Traités des Nations Unies. Consulté le 5 septembre 2026, à l'adresse.",
+  "apa7": "Nations Unies. (s. d.). <i>Chapitre IV.11.d : Protocole facultatif à la Convention relative aux droits de l'enfant établissant une procédure de présentation de communications</i>. Recueil des Traités des Nations Unies. Consulté le 5 septembre 2026, à l'adresse.",
   "type": "officiel",
   "doi": "",
   "url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-11-d&chapter=4&clang=_fr",
@@ -5876,6 +6009,28 @@
   ]
  },
  {
+  "key": "ray2025",
+  "aliases": [],
+  "auteurs_court": "Ray et Henry",
+  "annee": "2025",
+  "suffixe": "",
+  "apa7": "Ray, A. et Henry, N. (2025). Sextortion: A scoping review. <i>Trauma, Violence, &amp; Abuse, 26</i>(1), 138-155.",
+  "type": "article",
+  "doi": "10.1177/15248380241277271",
+  "url": "https://doi.org/10.1177/15248380241277271",
+  "url_secondaire": "",
+  "etiquette": "",
+  "langue": "en",
+  "verifie_le": "2026-12-25",
+  "origine": "relecture_2026_12",
+  "note_verification": "Résumé PubMed lu (PMID 39323232) : 24 études ; les auteurs sont plus souvent des partenaires ou des personnes connues que des inconnus.",
+  "discipline": "",
+  "apport": "",
+  "modules_cibles": [
+   "10-ecrans-et-vie-en-ligne"
+  ]
+ },
+ {
   "key": "razafilisy2021",
   "aliases": [],
   "auteurs_court": "Razafilisy et al.",
@@ -6110,6 +6265,28 @@
   "discipline": "",
   "apport": "",
   "modules_cibles": []
+ },
+ {
+  "key": "romer2017",
+  "aliases": [],
+  "auteurs_court": "Romer et al.",
+  "annee": "2017",
+  "suffixe": "",
+  "apa7": "Romer, D., Reyna, V. F., &amp; Satterthwaite, T. D. (2017). Beyond stereotypes of adolescent risk taking: Placing the adolescent brain in developmental context. Developmental Cognitive Neuroscience, 27, 19-34.",
+  "type": "article",
+  "doi": "10.1016/j.dcn.2017.07.007",
+  "url": "https://doi.org/10.1016/j.dcn.2017.07.007",
+  "url_secondaire": "",
+  "etiquette": "",
+  "langue": "en",
+  "verifie_le": "2026-12-25",
+  "origine": "relecture_2026_12",
+  "note_verification": "Résumé lu (PubMed).",
+  "discipline": "",
+  "apport": "Critique du modèle à deux systèmes du cerveau adolescent.",
+  "modules_cibles": [
+   "01-grandir"
+  ]
  },
  {
   "key": "rosnes2017",
@@ -6812,6 +6989,28 @@
   ]
  },
  {
+  "key": "tanner2025",
+  "aliases": [],
+  "auteurs_court": "Tanner et al.",
+  "annee": "2025",
+  "suffixe": "",
+  "apa7": "Tanner, M. R., O'Shea, J. G., Byrd, K. M., Johnston, M., Dumitru, G. G., Le, J. N., Lale, A., Byrd, K. K., Cholli, P., Kamitani, E., Zhu, W., Hoover, K. W. et Kourtis, A. P. (2025). Antiretroviral postexposure prophylaxis after sexual, injection drug use, or other nonoccupational exposure to HIV: CDC recommendations, United States, 2025. <i>MMWR Recommendations and Reports, 74</i>(1), 1-56.",
+  "type": "recommandation officielle",
+  "doi": "10.15585/mmwr.rr7401a1",
+  "url": "https://doi.org/10.15585/mmwr.rr7401a1",
+  "url_secondaire": "",
+  "etiquette": "",
+  "langue": "en",
+  "verifie_le": "2026-12-25",
+  "origine": "relecture_2026_12",
+  "note_verification": "Traitement préventif du VIH au plus tard 72 heures après l'exposition, idéalement avant 24 heures.",
+  "discipline": "",
+  "apport": "",
+  "modules_cibles": [
+   "14-demander-de-l-aide"
+  ]
+ },
+ {
   "key": "tareke2023",
   "aliases": [],
   "auteurs_court": "Tareke et al.",
@@ -6949,6 +7148,30 @@
   "verifie_le": "2026-09-03",
   "origine": "legacy",
   "note_verification": ""
+ },
+ {
+  "key": "usdos2026madagascar",
+  "aliases": [],
+  "auteurs_court": "U.S. Department of State",
+  "annee": "s. d.",
+  "suffixe": "",
+  "apa7": "U.S. Department of State. (s. d.). <i>Madagascar travel advisory</i>. Consulté le 25 décembre 2026.",
+  "type": "page web",
+  "doi": "",
+  "url": "https://travel.state.gov/en/international-travel/travel-advisories/madagascar.html",
+  "url_secondaire": "",
+  "etiquette": "",
+  "langue": "en",
+  "verifie_le": "2026-12-25",
+  "origine": "relecture_2026_12",
+  "note_verification": "Ambulance 124 ; les ambulances manquent ou sont peu fiables hors des grandes zones urbaines.",
+  "discipline": "",
+  "apport": "",
+  "modules_cibles": [
+   "13-mon-enfant-est-concerne",
+   "14-demander-de-l-aide",
+   "17-ressources"
+  ]
  },
  {
   "key": "unesco2016srgbv",
@@ -7241,6 +7464,28 @@
   "modules_cibles": []
  },
  {
+  "key": "upadhya2019",
+  "aliases": [],
+  "auteurs_court": "Upadhya et al.",
+  "annee": "2019",
+  "suffixe": "",
+  "apa7": "Upadhya, K. K. et Committee on Adolescence. (2019). Emergency contraception. <i>Pediatrics, 144</i>(6).",
+  "type": "recommandation officielle",
+  "doi": "10.1542/peds.2019-3149",
+  "url": "https://doi.org/10.1542/peds.2019-3149",
+  "url_secondaire": "",
+  "etiquette": "",
+  "langue": "en",
+  "verifie_le": "2026-12-25",
+  "origine": "relecture_2026_12",
+  "note_verification": "La contraception d'urgence peut réduire le risque de grossesse jusqu'à 120 heures.",
+  "discipline": "",
+  "apport": "",
+  "modules_cibles": [
+   "14-demander-de-l-aide"
+  ]
+ },
+ {
   "key": "valenzuela2022",
   "aliases": [],
   "auteurs_court": "Valenzuela et al.",
@@ -7474,6 +7719,29 @@
   ]
  },
  {
+  "key": "oms2026qasuicide",
+  "aliases": [],
+  "auteurs_court": "World Health Organization",
+  "annee": "s. d.",
+  "suffixe": "",
+  "apa7": "World Health Organization. (s. d.). <i>Suicide: Questions and answers</i>. Consulté le 25 décembre 2026.",
+  "type": "page web",
+  "doi": "",
+  "url": "https://www.who.int/news-room/questions-and-answers/item/suicide",
+  "url_secondaire": "",
+  "etiquette": "",
+  "langue": "en",
+  "verifie_le": "2026-12-25",
+  "origine": "relecture_2026_12",
+  "note_verification": "Poser la question du suicide ne fait pas passer à l'acte ; danger immédiat : ne pas laisser seul.",
+  "discipline": "",
+  "apport": "",
+  "modules_cibles": [
+   "13-mon-enfant-est-concerne",
+   "14-demander-de-l-aide"
+  ]
+ },
+ {
   "key": "yapakaecrans",
   "aliases": [],
   "auteurs_court": "Yapaka",
@@ -7514,6 +7782,29 @@
   "modules_cibles": []
  },
  {
+  "key": "yoo2022",
+  "aliases": [],
+  "auteurs_court": "Yoo et Smetana",
+  "annee": "2022",
+  "suffixe": "",
+  "apa7": "Yoo, H. N., &amp; Smetana, J. G. (2022). Distinctions between moral and conventional judgments from early to middle childhood: A meta-analysis of social domain theory research. Developmental Psychology, 58(5), 874-889.",
+  "type": "article",
+  "doi": "10.1037/dev0001330",
+  "url": "https://doi.org/10.1037/dev0001330",
+  "url_secondaire": "",
+  "etiquette": "",
+  "langue": "en",
+  "verifie_le": "2026-12-25",
+  "origine": "relecture_2026_12",
+  "note_verification": "Résumé lu (PubMed).",
+  "discipline": "",
+  "apport": "Les enfants distinguent tôt une faute morale d'une simple règle.",
+  "modules_cibles": [
+   "01-grandir",
+   "06-selon-l-age"
+  ]
+ },
+ {
   "key": "zhou2024",
   "aliases": [],
   "auteurs_court": "Zhou et al.",
@@ -7549,5 +7840,22 @@
   "discipline": "",
   "apport": "",
   "modules_cibles": []
+ },
+ {
+  "key": "lexpress2026cyber",
+  "aliases": [],
+  "auteurs_court": "L'Express de Madagascar",
+  "annee": "2026",
+  "suffixe": "",
+  "apa7": "L'Express de Madagascar. (2026, décembre). <i>Technologie : la loi sur la cybercriminalité validée</i>.",
+  "type": "presse",
+  "doi": "",
+  "url": "https://www.lexpress.mg/2026/12/technologie-la-loi-sur-la.html",
+  "url_secondaire": "",
+  "etiquette": "",
+  "langue": "fr",
+  "verifie_le": "2026-12-25",
+  "origine": "module:10-ecrans-et-vie-en-ligne",
+  "note_verification": "Article lu le 25 décembre 2026 : adoption par l'Assemblée nationale, décision de la Haute Cour constitutionnelle attendue."
  }
 ]

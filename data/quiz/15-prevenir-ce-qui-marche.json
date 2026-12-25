@@ -17,7 +17,7 @@
     "Oui : un effet réel, modeste et chiffrable, c'est exactement ce qu'on peut promettre honnêtement à un directeur.",
     "Non : les exclusions automatiques relèvent de la tolérance zéro, une approche explicitement déconseillée, pas d'un renfort d'efficacité."
    ],
-   "x": "La synthèse la plus large, portant sur cent évaluations, trouve une baisse d'environ 15 à 16 % du fait d'être harcelé et de 18 à 19 % du fait de harceler <a class=\"cite\" data-ref=\"gaffney2021a\"></a>. Concrètement, dans une école où cent élèves sont harcelés dans l'année, un bon programme en épargnera une quinzaine et quatre-vingt-cinq resteront concernés (<a href=\"#ordre-de-grandeur-h\">voir l'ordre de grandeur</a>). C'est pourquoi prévenir ne dispense jamais de savoir repérer et accompagner un enfant déjà touché.",
+   "x": "Une large synthèse, portant sur cent évaluations, trouve une baisse d'environ 15 à 16 % du fait d'être harcelé et de 18 à 19 % du fait de harceler <a class=\"cite\" data-ref=\"gaffney2021a\"></a>. Concrètement, dans une école où cent élèves sont harcelés dans l'année, un bon programme en épargnera une quinzaine et quatre-vingt-cinq resteront concernés (<a href=\"#ordre-de-grandeur-h\">voir l'ordre de grandeur</a>). C'est pourquoi prévenir ne dispense jamais de savoir repérer et accompagner un enfant déjà touché.",
    "kind": "comprendre",
    "section": "ordre-de-grandeur-h"
   },
@@ -100,7 +100,7 @@
   {
    "q": "Une école souhaite utiliser le programme finlandais KiVa, mais l'emploi du temps ne permettra de tenir qu'un quart environ des séances prévues. Quelle est la bonne lecture de la situation ?",
    "o": [
-    "Un programme fait en partie n'est pas un programme affaibli, il risque de n'avoir aucun effet",
+    "Un programme fait en partie risque de ne montrer aucun effet mesurable",
     "Un quart des séances devrait produire à peu près un quart de l'effet du programme complet",
     "L'essentiel est de commencer : les élèves réclameront eux-mêmes la suite des séances",
     "Le programme reste valable puisqu'il a fait ses preuves par tirage au sort en Finlande"
@@ -112,7 +112,7 @@
     "Non : compter sur la demande des élèves revient à confier la fidélité du programme à ceux qu'il doit protéger.",
     "Non : la preuve obtenue en Finlande porte sur le programme complet, dans un système scolaire très différent du vôtre."
    ],
-   "x": "Au pays de Galles, dans 22 écoles et auprès de 3 214 élèves, aucun effet statistiquement significatif n'a été observé, dans un contexte où les élèves avaient reçu moins de leçons que ce que le programme prévoit <a class=\"cite\" data-ref=\"axford2020\"></a>. Au Chili, seule la version sans jeu en ligne a réduit le fait d'être harcelé, avec un effet modeste <a class=\"cite\" data-ref=\"valenzuela2022\"></a>, alors que l'essai finlandais d'origine améliorait 7 des 11 mesures suivies <a class=\"cite\" data-ref=\"karna2011\"></a>. La bonne question n'est donc pas « ce programme est-il bon ? » mais « pouvons-nous le tenir jusqu'au bout avec les personnes dont nous disposons ? » (<a href=\"#kiva-h\">voir la section</a>).",
+   "x": "Au pays de Galles, dans 22 écoles et auprès de 3 214 élèves, aucun effet statistiquement significatif n'a été observé, dans un contexte où les leçons avaient été plus courtes que ce que le programme prévoit <a class=\"cite\" data-ref=\"axford2020\"></a>. Au Chili, seule la version sans jeu en ligne a réduit le fait d'être harcelé, avec un effet modeste <a class=\"cite\" data-ref=\"valenzuela2022\"></a>, alors que l'essai finlandais d'origine améliorait 7 des 11 mesures suivies <a class=\"cite\" data-ref=\"karna2011\"></a>. La bonne question n'est donc pas « ce programme est-il bon ? » mais « pouvons-nous le tenir jusqu'au bout avec les personnes dont nous disposons ? » (<a href=\"#kiva-h\">voir la section</a>).",
    "kind": "appliquer",
    "section": "kiva-h"
   },
@@ -150,7 +150,7 @@
     "Non : faire raconter les faits devant le groupe expose l'enfant et peut le remettre en danger dès la sortie de la salle.",
     "Non : différer d'une semaine laisse l'exposition se poursuivre, et la rencontre proposée est justement la confrontation à écarter."
    ],
-   "x": "Prévenir ne remplace jamais protéger : quand un enfant confie une situation en cours, la priorité passe immédiatement à faire cesser l'exposition, à écouter sans faire raconter les faits en détail devant le groupe, à ne pas promettre le secret et à orienter vers l'adulte responsable de l'établissement (<a href=\"#limites-h\">voir la mise en garde</a>). Les élèves décrivent les toilettes comme le lieu le plus dangereux de l'école, où se produisent agressions, rackets et menaces <a class=\"cite\" data-ref=\"ngidi2018\"></a> : ce récit est plausible et mérite d'être pris au sérieux tout de suite. Vous pourrez ensuite aider l'enfant à garder un ou deux camarades fiables, le soutien des pairs réduisant le risque d'être harcelé <a class=\"cite\" data-ref=\"aboagye2021a\"></a>.",
+   "x": "Prévenir ne remplace jamais protéger : quand un enfant confie une situation en cours, la priorité passe immédiatement à faire cesser l'exposition, à écouter sans faire raconter les faits en détail devant le groupe, à ne pas promettre le secret et à orienter vers l'adulte responsable de l'établissement (<a href=\"#limites-h\">voir la mise en garde</a>). Les élèves décrivent les toilettes comme le lieu le plus dangereux de l'école, où se produisent agressions, rackets et menaces <a class=\"cite\" data-ref=\"ngidi2018\"></a> : ce récit est plausible et mérite d'être pris au sérieux tout de suite. Vous pourrez ensuite aider l'enfant à garder des liens avec des camarades, le soutien des pairs étant associé à moins de harcèlement <a class=\"cite\" data-ref=\"aboagye2021a\"></a>.",
    "kind": "trancher",
    "section": "limites-h"
   }
