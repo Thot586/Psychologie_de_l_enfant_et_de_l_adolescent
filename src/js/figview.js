@@ -1,8 +1,8 @@
-/* figview.js — voir une figure en plein écran, la grossir et s'y déplacer.
+/* figview.js : voir une figure en plein écran, la grossir et s'y déplacer.
 
-   Le dessin est un SVG : l'agrandir ne le floute pas, on peut donc pousser loin sans perte.
-   On clone le SVG plutôt que de le déplacer, pour que la page garde le sien pendant l'affichage.
-   Fermeture : le bouton, Échap, ou le bouton retour d'Android — l'ouverture pose une entrée
+   Le dessin est un SVG ou une mise en page HTML : l'un et l'autre s'agrandissent sans flou.
+   On clone la figure sans la déplacer : la page garde la sienne pendant l'affichage.
+   Fermeture : le bouton, Échap, ou le bouton retour d'Android. L'ouverture pose une entrée
    d'historique, comme le panneau du glossaire, pour que le geste habituel referme la vue. */
 
 const PALIERS = [1, 1.5, 2, 3, 4, 6];
@@ -40,7 +40,7 @@ function peindre() {
   const ajuste = etat.z <= MIN + 0.001;
   vue.style.setProperty('--fv-z', etat.z);
   vue.classList.toggle('fv-fit', ajuste);   // au repos la figure entière est visible, hauteur comprise
-  vue.querySelector('.fv-niveau').textContent = ajuste ? 'entière' : `${Math.round(etat.z * 100)} %`;
+  vue.querySelector('.fv-niveau').textContent = ajuste && !vue.classList.contains('fv-html') ? 'entière' : `${Math.round(etat.z * 100)} %`;
   vue.querySelector('.fv-moins').disabled = ajuste;
   vue.querySelector('.fv-plus').disabled = etat.z >= MAX - 0.001;
   vue.querySelector('.fv-stage').style.cursor = ajuste ? 'zoom-in' : 'grab';
@@ -85,7 +85,7 @@ function clavier(e) {
 }
 
 /* Une figure large tient mal dans un écran tenu à la verticale. Là où le navigateur
-   l'autorise — Android, en plein écran système — on demande la rotation ; ailleurs (iOS
+   l'autorise (Android, en plein écran système), on demande la rotation ; ailleurs (iOS
    ne l'expose pas) on se contente de le dire, la vue suivant de toute façon l'appareil. */
 function paysage(svg) {
   const vb = (svg.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
@@ -102,8 +102,11 @@ function paysage(svg) {
 }
 function indice() { if (vue) { const a = vue.querySelector('.fv-astuce'); a.hidden = false; setTimeout(() => { a.hidden = true; }, 5000); } }
 
+/* ce que la figure montre : sa mise en page HTML, ou le dessin seul */
+const contenu = (figure) => figure.querySelector('.fig-box > .fh-w') || figure.querySelector('.fig-box > .fg-w, .fig-box > svg');
+
 function ouvrir(figure) {
-  const svg = figure.querySelector('.fig-box svg');
+  let svg = contenu(figure);
   if (!svg) return;
   if (!vue) vue = construire();
   etat = { z: 1, depuis: document.activeElement, tourne: false };
@@ -121,22 +124,32 @@ function ouvrir(figure) {
   const astuce = scene.querySelector('.fv-astuce');
   scene.innerHTML = '';
   scene.appendChild(astuce);
+  vue.hidden = false;
+  // deux dessins (large, téléphone) : on prend celui qui convient à la place disponible
+  const deux = svg.classList.contains('fg-w');
+  if (deux) svg = svg.querySelector(scene.clientWidth >= 640 ? '.fg-l' : '.fg-e');
+  const html = svg.classList.contains('fh-w');
   const copie = svg.cloneNode(true);
   copie.removeAttribute('id');
   copie.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
-  copie.removeAttribute('aria-labelledby');
-  copie.setAttribute('role', 'img');
-  copie.setAttribute('aria-label', (titre || 'Figure') + '. ' + zoneNote.textContent);
+  if (!html) {
+    copie.removeAttribute('aria-labelledby');
+    copie.setAttribute('role', 'img');
+    copie.setAttribute('aria-label', (titre || 'Figure') + '. ' + zoneNote.textContent);
+  }
   scene.appendChild(copie);
+  vue.classList.toggle('fv-html', html);
 
-  vue.hidden = false;
   document.body.classList.add('fv-open');
   // si la figure entière rendait le texte plus petit que 16 px, on ouvre à la taille lisible
   const lisible = Number((/\bfw(\d+)/.exec(copie.getAttribute('class') || '') || [])[1]) || 0;
   if (lisible > scene.clientWidth) etat.z = Math.min(MAX, lisible / scene.clientWidth);
+  // un dessin haut (frise à la verticale) : entier, ses lettres passeraient sous 16 px ; on l'ouvre en largeur
+  const vb = !html && copie.classList.contains('fg') ? copie.getAttribute('viewBox').split(' ').map(Number) : null;
+  if (vb && Math.min(scene.clientWidth / vb[2], scene.clientHeight / vb[3]) < 1) etat.z = Math.min(MAX, Math.max(MIN + 0.002, vb[2] / scene.clientWidth));
   peindre();
   scene.focus();
-  paysage(svg);
+  if (!html && !deux) paysage(svg);
   addEventListener('keydown', clavier);
   // le bouton retour d'Android referme la vue au lieu de quitter la page
   history.pushState({ figview: true }, '');
@@ -148,7 +161,7 @@ function surRetour() { if (vue && !vue.hidden) fermer(true); }
 function fermer(depuisHistorique) {
   if (!vue || vue.hidden) return;
   vue.hidden = true;
-  const sv = vue.querySelector('.fv-stage svg');
+  const sv = vue.querySelector('.fv-stage > :not(.fv-astuce)');
   if (sv) sv.remove();
   document.body.classList.remove('fv-open');
   removeEventListener('keydown', clavier);
@@ -178,7 +191,8 @@ document.addEventListener('pea:reflow', cadres);
 
 document.addEventListener('click', (e) => {
   const bouton = e.target.closest('.fig-zoom');
-  const boite = bouton ? null : e.target.closest('figure.fig .fig-box');
+  // un dessin s'ouvre d'un clic n'importe où ; un tableau ou des cartes se lisent, le bouton suffit
+  const boite = bouton ? null : e.target.closest('figure.fig .fig-box:not(:has(> .fh-w))');
   if (!bouton && !boite) return;
   // un lien ou un bouton dans la figure garde son rôle
   if (!bouton && e.target.closest('a, button')) return;
