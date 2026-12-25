@@ -1,5 +1,5 @@
-/* généré par scripts/build.py 2026-12-25.2329 : modifier src/css/ */
-:root { --build: "2026-12-25.2329"; }
+/* généré par scripts/build.py 2026-12-25.2336 : modifier src/css/ */
+:root { --build: "2026-12-25.2336"; }
 /* Polices auto-hébergées : Literata et Public Sans (SIL OFL 1.1). Généré par scripts/fetch_fonts.py */
 @font-face {
   font-family: 'Literata';
@@ -68,7 +68,7 @@
 
 
 /* ==========================================================================
-   Tokens — identité « papier et encre »
+   Tokens, identité « papier et encre »
    Clair : papier chaud, encre bleu-nuit. Sombre : ardoise profonde, encre crème.
    Primaire indigo profond · accent safran · sauge (positif) · brique (alerte).
    ========================================================================== */
@@ -1539,6 +1539,9 @@ figure.fig .fig-box > svg.illu.illu { min-width: 0; max-width: 440px; max-height
 @media (max-width: 520px) {
   figure.fig .fig-box:has(> svg.illu) { padding-inline: 4px; }
 }
+
+/* dessins en hauteur : plus étroits sur grand écran, pour tenir dans la fenêtre */
+figure.fig[id^="fig-iceberg"] .fig-box > svg.illu.illu, figure.fig[id^="fig-arreter"] .fig-box > svg.illu.illu { max-width: 356px; }
 
 
 /* ==========================================================================

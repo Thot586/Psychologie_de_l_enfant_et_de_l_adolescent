@@ -57,3 +57,6 @@ figure.fig .fig-box > svg.illu.illu { min-width: 0; max-width: 440px; max-height
 @media (max-width: 520px) {
   figure.fig .fig-box:has(> svg.illu) { padding-inline: 4px; }
 }
+
+/* dessins en hauteur : plus étroits sur grand écran, pour tenir dans la fenêtre */
+figure.fig[id^="fig-iceberg"] .fig-box > svg.illu.illu, figure.fig[id^="fig-arreter"] .fig-box > svg.illu.illu { max-width: 356px; }

@@ -4,7 +4,7 @@ Comprendre les enfants et les adolescents, et savoir quoi faire quand quelque ch
 Site statique, en français, destiné d'abord aux parents, aux bénévoles d'association et aux personnes qui
 encadrent des jeunes, à Madagascar.
 
-Auteur : **Dr. FENOHASINA Toto Jean Felicien** — psychiatre, analyste de donnée, développeur d'application web.
+Auteur : **Dr. FENOHASINA Toto Jean Felicien**, psychiatre, analyste de donnée, développeur d'application web.
 
 Trois cours courts, avec glossaire sourcé, bibliographie APA 7 et fonctionnement hors ligne (publiés le
 5 septembre 2026) :
@@ -92,8 +92,8 @@ ni section de références, ou si une redirection vise une page ou une ancre abs
 | `extract_malgache.py` | page de relecture des 54 passages en malgache, avec leur contexte français |
 | `pwa_offline_test.py`, `viewport_check.py` | Chrome headless indépendant : service worker hors ligne ; aucun défilement horizontal de 280 à 768 px et à 200 % de zoom texte |
 
-Les outils qui ont servi une fois à fabriquer le contenu — extraction des recherches, préparation des
-entrées d'agents, intégration de leurs sorties, contrôle de migration de l'ancien outil — ont été retirés
+Les outils qui ont servi une fois à fabriquer le contenu (extraction des recherches, préparation des
+entrées d'agents, intégration de leurs sorties, contrôle de migration de l'ancien outil) ont été retirés
 du dépôt et de son historique après publication, avec leurs fichiers de travail : ce qui reste ici suffit
 à reconstruire le site à l'identique.
 
