@@ -73,7 +73,7 @@ for _r in REFS:
     for _a in _r.get('aliases', []):
         REFS_BY_KEY.setdefault(_a, _r)
 
-CSS_ORDER = ['fonts.css', 'tokens.css', 'base.css', 'layout.css', 'components.css', 'figures.css', 'lecture.css', 'print.css']
+CSS_ORDER = ['fonts.css', 'tokens.css', 'base.css', 'layout.css', 'components.css', 'figures.css', 'lecture.css', 'illustrations.css', 'print.css']
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'use', 'stop'}
 NO_GLOSS_TAGS = {'h1', 'h2', 'h3', 'h4', 'a', 'button', 'figure', 'svg', 'code', 'pre', 'script', 'style', 'summary', 'label', 'option', 'title', 'desc'}
 NO_GLOSS_CLASS = {'no-gloss', 'mhead', 'refs', 'say', 'cite-group', 'kicker', 'objectifs'}
