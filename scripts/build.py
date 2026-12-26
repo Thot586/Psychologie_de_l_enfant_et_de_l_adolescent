@@ -748,6 +748,12 @@ def validate_body(page, body):
         total = word_count(body)
         if total and deep / total > 0.40:
             err(f'{page["out"]} : encadrés Approfondir = {deep / total:.0%} des mots (> 40 %)')
+    for img in re.findall(r'<img\b[^>]*>', body):
+        src = tag_attr(img, 'src') or ''
+        if not (ROOT / posixpath.normpath(posixpath.join(posixpath.dirname(page['out']), src))).exists():
+            err(f'{page["out"]} : image introuvable « {src} »')
+        if tag_attr(img, 'alt') is None:
+            err(f'{page["out"]} : image sans texte de remplacement « {src} »')
     for m in re.finditer(r'href="([^"#]+)(#[^"]*)?"', body):
         href = m.group(1)
         if href.startswith(('http://', 'https://', 'mailto:', 'tel:')):
@@ -1220,6 +1226,8 @@ def main():
     precache += [o for o in generated_outs if o.endswith('index.html') or o in ('glossaire.html', 'references.html')]
     precache = list(dict.fromkeys(precache))  # Cache.addAll() refuse les doublons : dédoublonner en gardant l'ordre
     all_pages = [o for o in generated_outs if o not in precache] + list(renvois)
+    # les images des pages suivent quand on rend tout le site disponible hors ligne
+    all_pages += [f'assets/img/{p.name}' for p in sorted((ROOT / 'assets' / 'img').glob('*.webp'))]
     sw = read(SRC / 'sw.template.js').replace('__BUILD_ID__', BUILD_ID).replace('__PRECACHE__', json.dumps(precache)).replace('__ALL_PAGES__', json.dumps(all_pages))
     changed += write_if_changed(ROOT / 'sw.js', sw)
     total_kb = sum((ROOT / o).stat().st_size for o in all_pages if (ROOT / o).exists()) // 1024

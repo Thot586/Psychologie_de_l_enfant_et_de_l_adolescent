@@ -42,6 +42,7 @@ harcelement-scolaire/          cours sur le harcèlement : sommaire et modules (
 aide/                          cours « Trouver de l'aide » : sommaire, modules, méthode et limites, éthique (générés)
 glossaire.html  references.html   pages partagées (générées)
 assets/css  assets/js  assets/fonts  assets/icons
+assets/img                     images peintes à la gouache, faites par `illustrations/` du dépôt fenohasina-village
 data/                          glossaire, références, figures, schémas, quiz, interactifs, index de recherche
 src/site.json                  manifeste : cours (clé « sessions »), étapes, pages, redirections
 src/shell/                     coquille commune (head, en-tête, navigation, pied)
