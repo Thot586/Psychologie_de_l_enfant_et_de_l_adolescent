@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Base : reset léger, typographie, liens, focus, éléments de texte
+   Base : reset léger, typographie, liens, éléments de texte.
+   Chargée après le socle (vendor/socle), qui donne les polices, le papier, le contour du clavier et le mouvement réduit.
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 html {
@@ -11,11 +12,10 @@ html {
 html[data-fs="s"] { font-size: 94%; }
 html[data-fs="l"] { font-size: 108%; }
 html[data-fs="xl"] { font-size: 118%; }
-body {
+/* Le socle fixe la taille et l'encre sur body.luxe : le site garde son texte de 19 px, à l'encre pleine. */
+body.luxe {
   margin: 0;
-  background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans);
   font-size: var(--fs-base);
   line-height: var(--lh);
   -webkit-font-smoothing: antialiased;
@@ -29,21 +29,19 @@ body {
 }
 [id] { scroll-margin-top: calc(var(--head-h) + 14px); }
 
+/* À l'écran, le socle donne aux titres Jost et l'encre ; la famille est redite ici pour l'impression. */
 h1, h2, h3, h4 {
-  font-family: var(--font-serif);
+  margin: 0;
+  font-family: var(--font-titre);
   font-weight: 600;
   line-height: 1.22;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  margin: 0;
   text-wrap: balance;
-  font-variation-settings: "opsz" 40;
 }
-h1 { font-size: var(--fs-xl); letter-spacing: -0.015em; font-variation-settings: "opsz" 72; }
+h1 { font-size: var(--fs-xl); }
 h2 { font-size: var(--fs-lg); margin-top: var(--sp-8); padding-top: var(--sp-2); }
 h2:first-child { margin-top: 0; }
 h3 { font-size: var(--fs-md); margin-top: var(--sp-6); }
-h4 { font-family: var(--font-sans); font-weight: 700; font-size: 1rem; margin-top: var(--sp-5); font-variation-settings: normal; }
+h4 { font-size: 1rem; margin-top: var(--sp-5); }
 h2 + p, h3 + p, h4 + p { margin-top: var(--sp-3); }
 
 p { margin: 0 0 var(--sp-4); max-width: var(--measure); }
@@ -67,12 +65,16 @@ a[target="_blank"]::after { content: ""; display: inline-block; width: 0.62em; h
 a.plain::after, .reflist a::after, .brand::after { display: none; }
 
 :focus { outline: none; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; box-shadow: 0 0 0 5px var(--focus-ring); }
+/* Le contour du clavier est celui du socle (pétrole, 3 px). Un élément ajouté par la page y a droit aussi. */
+.tip a:focus-visible, .tw:focus-visible { outline: var(--focus) solid var(--focus-c); outline-offset: var(--focus-ecart); }
+/* L'attribut « hidden » l'emporte sur l'affichage que donnent les classes du socle. */
+:is(#lx, .luxe) [hidden] { display: none !important; }
 ::selection { background: var(--accent-soft); color: var(--ink); }
 mark { background: var(--mark); color: inherit; padding: 0 0.1em; border-radius: 2px; }
 
 .skip { position: absolute; left: -999px; top: 8px; z-index: 1000; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: var(--r-sm); text-decoration: none; }
 .skip:focus { left: 8px; }
+:is(#lx, .luxe) .skip { margin: 0; text-shadow: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 img, svg { max-width: 100%; height: auto; }
@@ -103,7 +105,3 @@ th:first-child, td:first-child { font-weight: 600; }
 .center { text-align: center; }
 .nowrap { white-space: nowrap; }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-}

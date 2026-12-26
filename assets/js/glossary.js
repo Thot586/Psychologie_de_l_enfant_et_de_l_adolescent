@@ -19,7 +19,7 @@ function showTip(el) {
   const def = el.dataset.def;
   if (!def) return;
   tip = document.createElement('div');
-  tip.className = 'tip'; tip.id = 'tip'; tip.setAttribute('role', 'tooltip');
+  tip.className = 'tip lx-carte'; tip.id = 'tip'; tip.setAttribute('role', 'tooltip');
   const t = document.createElement('span'); t.className = 'tt'; t.textContent = (DATA[el.dataset.term] && DATA[el.dataset.term].terme) || el.textContent;
   const d = document.createElement('span'); d.textContent = def;
   const a = document.createElement('span'); a.className = 'ta';

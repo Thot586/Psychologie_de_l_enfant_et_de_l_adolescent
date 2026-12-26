@@ -41,7 +41,8 @@ comprendre/                    cours « Comprendre l'enfant et l'adolescent » :
 harcelement-scolaire/          cours sur le harcèlement : sommaire et modules (générés), renvois des anciennes adresses
 aide/                          cours « Trouver de l'aide » : sommaire, modules, méthode et limites, éthique (générés)
 glossaire.html  references.html   pages partagées (générées)
-assets/css  assets/js  assets/fonts  assets/icons
+assets/css  assets/js  assets/icons
+vendor/socle                   copie vérifiée du socle visuel commun (polices, jetons, pièces en relief), jamais modifiée à la main
 assets/img                     images peintes à la gouache, faites par `illustrations/` du dépôt fenohasina-village
 data/                          glossaire, références, figures, schémas, quiz, interactifs, index de recherche
 src/site.json                  manifeste : cours (clé « sessions »), étapes, pages, redirections
@@ -88,7 +89,6 @@ ni section de références, ou si une redirection vise une page ou une ancre abs
 | `schemas.py` | produit les schémas conceptuels depuis `data/schemas.json` |
 | `build_references.py` | construit `data/references.json` depuis les sources vérifiées et les corrections manuelles |
 | `check_links.py` | vérifie les DOI auprès de Crossref et les URL par requête HTTP |
-| `fetch_fonts.py` | télécharge les polices Literata et Public Sans en WOFF2 auto-hébergés |
 | `serve.py` | sert le dépôt sous le sous-chemin de GitHub Pages, avec gzip et vrais 404 |
 | `extract_malgache.py` | page de relecture des 54 passages en malgache, avec leur contexte français |
 | `pwa_offline_test.py`, `viewport_check.py` | Chrome headless indépendant : service worker hors ligne ; aucun défilement horizontal de 280 à 768 px et à 200 % de zoom texte |
@@ -109,10 +109,17 @@ JavaScript.
 Cloudflare Pages offrirait un point de présence à Antananarivo et une bande passante illimitée : la bascule
 resterait possible sans changer une ligne de code.
 
+## Habillage
+
+Les touches, cartes, creux et champs en relief, les polices et les couleurs viennent du socle commun aux sites de
+fenohasina.fr. La feuille du site ne garde que ce qui lui est propre (`src/css/`). Pour reprendre une version
+plus récente du socle : `python3 ../fenohasina-socle/outils/copie.py .`, puis vérifier avec
+`python3 ../fenohasina-socle/outils/verifie.py .`, et relancer le build.
+
 ## Licence
 
 Contenu et code sous licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr) :
 partage et adaptation libres pour un usage non commercial, avec attribution et sous la même licence.
-Polices Literata et Public Sans sous SIL Open Font License 1.1.
+Polices Jost et Atkinson Hyperlegible Next sous SIL Open Font License 1.1 (`vendor/socle/polices/`).
 
 Cet outil est pédagogique. Il ne remplace pas une consultation.

@@ -31,7 +31,7 @@ function ouvrir(el) {
   fermer();
   const n = NIVEAUX[cle];
   bulle = document.createElement('div');
-  bulle.className = 'tip ev-tip';
+  bulle.className = 'tip ev-tip lx-carte';
   bulle.setAttribute('role', 'dialog');
   bulle.setAttribute('aria-label', `Niveau de preuve : ${n.label}`);
   bulle.innerHTML = `<p class="ev-tip-t"><span class="ev ${cle}">${n.label}</span></p><p class="ev-tip-d"></p>`

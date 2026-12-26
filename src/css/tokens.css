@@ -1,14 +1,15 @@
 /* ==========================================================================
-   Tokens, identité « papier et encre »
-   Clair : papier chaud, encre bleu-nuit. Sombre : ardoise profonde, encre crème.
-   Primaire indigo profond · accent safran · sauge (positif) · brique (alerte).
+   Jetons du site
+   Les couleurs, les polices et les arrondis viennent du socle commun (vendor/socle/jetons.css et luxe-nuit.css) :
+   ici, les noms du site les reprennent. Restent propres au site : les 4 tranches d'âge, les 6 niveaux de preuve et
+   les données des figures. Le thème sombre suit l'appareil, ou le bouton du site (data-theme sur <html>).
    ========================================================================== */
 :root {
   color-scheme: light dark;
 
   /* typographie */
-  --font-serif: 'Literata', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Public Sans', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-titre: var(--police-titre);
+  --font-sans: var(--police-texte);
   --fs-base: 1.0625rem;      /* 17 px */
   --fs-sm: 0.9rem;
   --fs-xs: 0.8rem;
@@ -24,52 +25,55 @@
   --sp-6: 2rem; --sp-7: 2.5rem; --sp-8: 3rem; --sp-10: 4rem;
 
   /* rayons, ombres, mouvement */
-  --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-xl: 20px;
-  --shadow-sm: 0 1px 2px rgba(30, 36, 51, 0.06), 0 1px 1px rgba(30, 36, 51, 0.04);
-  --shadow-md: 0 6px 18px rgba(30, 36, 51, 0.10);
-  --shadow-lg: 0 14px 40px rgba(30, 36, 51, 0.16);
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --dur-fast: 120ms; --dur: 180ms; --dur-slow: 260ms;
+  --r-sm: var(--lx-rayon-plaque); --r-md: var(--lx-rayon); --r-lg: var(--lx-rayon-niche); --r-xl: var(--lx-rayon-grande);
+  --shadow-sm: var(--lx-ombre-onglet);
+  --shadow-md: var(--lx-sol-carte);
+  --ease: var(--sortie);
+  --dur-fast: var(--duree); --dur: var(--duree-glisse); --dur-slow: 260ms;
 
   /* mise en page */
-  --head-h: 56px;
+  --head-h: 58px;
   --rail-w: 272px;
   --aside-w: 20rem;
   --tap: 44px;
 
-  /* ---- couleurs (clair) ---- */
-  --paper: #F7F3EC;
-  --surface: #FFFDF9;
-  --surface-2: #F2EDE4;
-  --raised: #FFFDF9;   /* fond d'un élément en relief : le ton le plus clair en thème clair */
-  --band: #F2EDE4;     /* bande de pied de page, distincte du corps */
-  --ink: #1E2433;
-  --ink-2: #4B5364;
-  --ink-3: #545C6C;
-  --line: #E3DDD2;
-  --line-2: #EEE9E0;
-  --line-ui: #8C8579;   /* contour d'un élément que l'on manipule : 3:1 minimum sur son fond */
-  --rule: #C0B7A6;      /* filet d'un tableau : doit rester visible sans peser */
-  --head-band: #E9EDF7; /* bande d'en-tête de tableau, distincte de la cellule */
-  --zebra: #F6F2EA;     /* une ligne sur deux */
+  /* ---- couleurs : les noms du site, pris dans le socle ---- */
+  --paper: var(--lx-papier);
+  --surface: var(--feuille);
+  --surface-2: var(--lx-fond-encart);
+  --ink: var(--encre);
+  --ink-2: var(--encre-2);
+  --ink-3: var(--encre-3);
+  --line: color-mix(in srgb, var(--encre) 14%, transparent);
+  --line-2: color-mix(in srgb, var(--encre) 9%, transparent);
+  --line-ui: var(--lx-bord);   /* contour d'un élément que l'on manipule */
+  --rule: color-mix(in srgb, var(--encre) 28%, transparent);      /* filet d'un tableau */
+  --head-band: color-mix(in srgb, var(--lx-petrole) 10%, var(--surface));
+  --zebra: color-mix(in srgb, var(--encre) 4%, var(--surface));
 
-  --primary: #3B4B8C;
-  --primary-2: #2C3A70;
-  --primary-soft: #E4E8F5;
-  --primary-tint: #F1F3FA;
-  --on-primary: #FFFFFF;
+  --primary: var(--lx-petrole);
+  --primary-2: color-mix(in srgb, var(--lx-petrole) 75%, var(--encre));
+  --primary-soft: color-mix(in srgb, var(--lx-petrole) 15%, var(--surface));
+  --primary-tint: color-mix(in srgb, var(--lx-petrole) 7%, var(--surface));
+  --on-primary: var(--lx-papier);
 
-  --accent: #D08A1C;
-  --accent-ink: #7A4E07;
-  --accent-soft: #FBEFD9;
+  --accent: var(--lx-laiton-vif);
+  --accent-ink: var(--lx-laiton-fonce);
+  --accent-soft: color-mix(in srgb, var(--lx-laiton-vif) 20%, var(--surface));
 
-  --sage: #3F7D5C;
-  --sage-ink: #2F6B4B;
-  --sage-soft: #E2F0E8;
-  --brick: #B0432F;
-  --brick-ink: #9C3A29;
-  --brick-soft: #F8E4DF;
+  --sage: color-mix(in srgb, var(--sauge) 45%, var(--encre));
+  --sage-ink: color-mix(in srgb, var(--sauge) 35%, var(--encre));
+  --sage-soft: color-mix(in srgb, var(--sauge) 45%, var(--surface));
+  --brick: var(--brique);
+  --brick-ink: var(--brique);
+  --brick-soft: var(--lx-brique-pale);
 
+  --mark: color-mix(in srgb, var(--surligneur) 55%, var(--surface));
+  --focus-c: var(--lx-petrole);       /* --focus est, dans le socle, l'épaisseur du contour */
+  --focus-ring: color-mix(in srgb, var(--lx-petrole) 35%, transparent);
+  --scrim: color-mix(in srgb, var(--lx-petrole-tranche) 55%, transparent);
+
+  /* ---- couleurs propres au site ---- */
   --a1: #3F7D5C; --a2: #2E7F94; --a3: #5B5FB8; --a4: #8E4E8E;
   --a1-ink: #356B4E; --a2-ink: #256A7D; --a3-ink: #4B4FA6; --a4-ink: #7C427C;
   --a1-soft: #E2F0E8; --a2-soft: #E0F0F4; --a3-soft: #E8E8F7; --a4-soft: #F2E6F2;
@@ -81,54 +85,24 @@
   --ev-low: #A03A2A; --ev-low-bg: #F8E3DE;
   --ev-gap: #55606A; --ev-gap-bg: #E9ECEE;
 
-  --mark: #FFE9A8;
-  --focus: #B8760F;
-  --focus-ring: rgba(184, 118, 15, 0.38);
-  --scrim: rgba(30, 36, 51, 0.42);
-
-  /* données (figures) : dérivées des tokens, contraste AA sur --surface */
+  /* données (figures) : contraste AA sur --surface */
   /* palette de données validée (dataviz) : ordre fixe, 4 séries au plus par graphique */
   --d1: #3B4B8C; --d2: #B8760F; --d3: #A0489E; --d4: #1E8449; --d5: #B0432F; --d6: #1F7A8C;
   --d-muted: #9F9887; --d-grid: #C0B7A6; --d-ref: #6E7686;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Le sombre est à l'écran seulement, comme dans le socle : l'impression reste claire. */
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #14161C;
-    --surface: #1C1F27;
-    --surface-2: #232732;
-    --raised: #232732;
-    --band: #1C1F27;
-    --ink: #ECE6DA;
-    --ink-2: #BDB7AB;
-    --ink-3: #ADA79D;
-    --line: #2C303B;
-    --line-2: #252833;
-    --line-ui: #6A7180;
-    --rule: #4A5162;
-    --head-band: #262B3D;
-    --zebra: #20242E;
-
-    --primary: #A5AEEA;
-    --primary-2: #C3C9F3;
-    --primary-soft: #2A3052;
-    --primary-tint: #1F2438;
-    --on-primary: #14161C;
-
-    --accent: #E3A544;
-    --accent-ink: #F0C97F;
-    --accent-soft: #3A2C12;
-
-    --sage: #86C2A0;
-    --sage-ink: #A6D6BB;
-    --sage-soft: #1E3328;
-    --brick: #E8887A;
-    --brick-ink: #F0A79C;
-    --brick-soft: #3B1F1A;
+    --surface: color-mix(in srgb, var(--lx-papier) 70%, var(--lx-chant-clair));
+    --accent-ink: var(--lx-laiton-clair);
+    --brick: var(--corail);
+    --brick-ink: var(--corail);
+    --sage-soft: color-mix(in srgb, var(--sauge) 18%, var(--surface));   /* le sauge est clair : très dilué la nuit */
 
     --a1: #86C2A0; --a2: #79C1D3; --a3: #A9ACEC; --a4: #CD97CD;
     --a1-ink: #86C2A0; --a2-ink: #79C1D3; --a3-ink: #A9ACEC; --a4-ink: #CD97CD;
-  --a1-soft: #1E3328; --a2-soft: #1A3138; --a3-soft: #262A48; --a4-soft: #3A2438;
+    --a1-soft: #1E3328; --a2-soft: #1A3138; --a3-soft: #262A48; --a4-soft: #3A2438;
 
     --ev-est: #9BD3B2; --ev-est-bg: #1F3A2B;
     --ev-cons: #9FC0EC; --ev-cons-bg: #1F2F49;
@@ -137,71 +111,31 @@
     --ev-low: #EFA394; --ev-low-bg: #3E211B;
     --ev-gap: #B3BAC3; --ev-gap-bg: #2A2F36;
 
-    --mark: #5A4A14;
-    --focus: #E3A544;
-    --focus-ring: rgba(227, 165, 68, 0.4);
-    --scrim: rgba(0, 0, 0, 0.55);
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
-    --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.6);
-
     --d1: #6F7FD3; --d2: #C28829; --d3: #B26DB2; --d4: #3F9C67; --d5: #D26A4E; --d6: #3FA7BF;
     --d-muted: #676E7C; --d-grid: #4A5162; --d-ref: #BDB7AB;
   }
 }
 
-:root[data-theme="dark"] {
-  --paper: #14161C;
-  --surface: #1C1F27;
-  --surface-2: #232732;
-  --raised: #232732;
-  --band: #1C1F27;
-  --ink: #ECE6DA;
-  --ink-2: #BDB7AB;
-  --ink-3: #ADA79D;
-  --line: #2C303B;
-  --line-2: #252833;
-  --line-ui: #6A7180;
-  --rule: #4A5162;
-  --head-band: #262B3D;
-  --zebra: #20242E;
+@media screen {
+  :root[data-theme="dark"] {
+    --surface: color-mix(in srgb, var(--lx-papier) 70%, var(--lx-chant-clair));
+    --accent-ink: var(--lx-laiton-clair);
+    --brick: var(--corail);
+    --brick-ink: var(--corail);
+    --sage-soft: color-mix(in srgb, var(--sauge) 18%, var(--surface));   /* le sauge est clair : très dilué la nuit */
 
-  --primary: #A5AEEA;
-  --primary-2: #C3C9F3;
-  --primary-soft: #2A3052;
-  --primary-tint: #1F2438;
-  --on-primary: #14161C;
+    --a1: #86C2A0; --a2: #79C1D3; --a3: #A9ACEC; --a4: #CD97CD;
+    --a1-ink: #86C2A0; --a2-ink: #79C1D3; --a3-ink: #A9ACEC; --a4-ink: #CD97CD;
+    --a1-soft: #1E3328; --a2-soft: #1A3138; --a3-soft: #262A48; --a4-soft: #3A2438;
 
-  --accent: #E3A544;
-  --accent-ink: #F0C97F;
-  --accent-soft: #3A2C12;
+    --ev-est: #9BD3B2; --ev-est-bg: #1F3A2B;
+    --ev-cons: #9FC0EC; --ev-cons-bg: #1F2F49;
+    --ev-hyp: #E8C06A; --ev-hyp-bg: #3D2E0E;
+    --ev-exp: #C3B8F0; --ev-exp-bg: #2E2848;
+    --ev-low: #EFA394; --ev-low-bg: #3E211B;
+    --ev-gap: #B3BAC3; --ev-gap-bg: #2A2F36;
 
-  --sage: #86C2A0;
-  --sage-ink: #A6D6BB;
-  --sage-soft: #1E3328;
-  --brick: #E8887A;
-  --brick-ink: #F0A79C;
-  --brick-soft: #3B1F1A;
-
-  --a1: #86C2A0; --a2: #79C1D3; --a3: #A9ACEC; --a4: #CD97CD;
-  --a1-ink: #86C2A0; --a2-ink: #79C1D3; --a3-ink: #A9ACEC; --a4-ink: #CD97CD;
-  --a1-soft: #1E3328; --a2-soft: #1A3138; --a3-soft: #262A48; --a4-soft: #3A2438;
-
-  --ev-est: #9BD3B2; --ev-est-bg: #1F3A2B;
-  --ev-cons: #9FC0EC; --ev-cons-bg: #1F2F49;
-  --ev-hyp: #E8C06A; --ev-hyp-bg: #3D2E0E;
-  --ev-exp: #C3B8F0; --ev-exp-bg: #2E2848;
-  --ev-low: #EFA394; --ev-low-bg: #3E211B;
-  --ev-gap: #B3BAC3; --ev-gap-bg: #2A2F36;
-
-  --mark: #5A4A14;
-  --focus: #E3A544;
-  --focus-ring: rgba(227, 165, 68, 0.4);
-  --scrim: rgba(0, 0, 0, 0.55);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.6);
-
-  --d1: #6F7FD3; --d2: #C28829; --d3: #B26DB2; --d4: #3F9C67; --d5: #D26A4E; --d6: #3FA7BF;
-  --d-muted: #676E7C; --d-grid: #4A5162; --d-ref: #BDB7AB;
+    --d1: #6F7FD3; --d2: #C28829; --d3: #B26DB2; --d4: #3F9C67; --d5: #D26A4E; --d6: #3FA7BF;
+    --d-muted: #676E7C; --d-grid: #4A5162; --d-ref: #BDB7AB;
+  }
 }

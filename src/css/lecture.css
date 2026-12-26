@@ -22,9 +22,7 @@
   .brand { min-height: var(--tap); min-width: var(--tap); }
   .brand .t small { font-size: var(--fs-xs); }
   .brand .mark { font-size: 1.1875rem; }
-  .ibtn { width: var(--tap); height: var(--tap); min-width: var(--tap); }
-  #searchBtn { display: none; }
-  .search input { height: var(--tap); font-size: var(--fs-xs); padding-right: 46px; }
+  :is(#lx, .luxe) #searchBtn { display: none; }
   .search .ico { top: 12px; }
   .search .clr { width: var(--tap); height: var(--tap); top: 0; right: 0; }
   .results { top: 50px; }
@@ -32,52 +30,48 @@
   .results .r .sec { font-size: var(--fs-xs); }
   .results .r .sn, .results .empty { font-size: var(--fs-sm); }
   .rail-head a, .rail a.mod { font-size: var(--fs-sm); }
-  .rail-head small, .rail-step > .step-title, .rail-step .step-key, .rail a.mod .n, .rail a.mod.done .n::before,
+  .rail-head small, .rail-step > .step-title, .rail a.mod .n, .rail a.mod.done .n::before,
   .rail-toc .toc-h, .rail-toc a, .rail-foot, .rail-links a { font-size: var(--fs-xs); }
-  .rail-step .step-key { width: 26px; height: 26px; }
   .rail-head a { min-height: var(--tap); }
   .rail a.mod { min-height: var(--tap); align-items: center; }
   .rail-toc a { min-height: var(--tap); display: flex; align-items: center; }
   .rail-links a { display: inline-flex; align-items: center; min-height: var(--tap); }
   .crumb { row-gap: 0; }
   .rail-step > .step-title { flex-wrap: nowrap; letter-spacing: 0.03em; }
-  .rail-step .step-key { flex: none; }
   .figview .fv-title { white-space: normal; line-height: 1.3; max-height: 2.6em; overflow: hidden; }
   .crumb a { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
   .mhead .lead { font-size: 1.25rem; }
   .pager a small { font-size: var(--fs-xs); }
   .foot .build { font-size: var(--fs-xs); }
   .foot .build a { display: inline-flex; align-items: center; min-height: var(--tap); }
-  .foot .clear .lnk { min-height: var(--tap); }
-  .bottombar a, .bottombar button { font-size: max(16px, min(1rem, 4.6vw)); flex: 1 1 auto; }
-  .totop { width: var(--tap); height: var(--tap); }
+  :is(#lx, .luxe) .bottombar .lx-touche { font-size: max(16px, min(1rem, 4.6vw)); }
   .settings { max-height: calc(100dvh - var(--head-h) - 12px); overflow-y: auto; width: min(360px, calc(100vw - 20px)); }
   .settings h2 { font-size: var(--fs-base); }
   .settings .row { flex-wrap: wrap; }
-  .seg button { font-size: var(--fs-xs); min-height: var(--tap); min-width: var(--tap); }
-  .banner .btn { font-size: var(--fs-xs); min-height: var(--tap); }
-  .banner .x { min-width: var(--tap); min-height: var(--tap); }
+  /* le socle compte en rem : avec « A− », une touche garde 44 px et son texte 16 px */
+  :is(#lx, .luxe) :is(.lx-touche--petite, .lx-touche--sombre, .lx-choix, .lx-onglet) { min-height: max(var(--tap), var(--lx-hauteur-petite)); }
+  :is(#lx, .luxe) :is(.lx-touche--petite, .lx-touche--sombre, .lx-choix, .lx-onglet) { font-size: max(16px, var(--lx-corps-petit)); }
+  :is(#lx, .luxe) .lx-plaque { font-size: max(16px, var(--lx-corps-plaque)); }
+  :is(#lx, .luxe) .lx-medaillon { font-size: var(--fs-xs); }
+  :is(#lx, .luxe) .lx-onglet, :is(#lx, .luxe) .lx-choix { text-decoration: none; }
 
   /* ---------- composants ---------- */
-  .btn.s, .lnk, .chip, .wiz .wo a, .wiz .wo button, .sort .opts button, .pagenav .links a { min-height: var(--tap); }
-  .lnk { display: inline-flex; align-items: center; }
   .say [lang="mg"]::before { font-size: var(--fs-xs); }
   aside.deep { font-size: var(--fs-base); }
   aside.deep .lab, .ev, .reflist .tag, .reflist .cited, .pop .pt, .sheet .sh .kind, .gl-entry .cat,
-  .kf .k .src, .steps .branch b, .agebar a span, .axis-l, .age .lab, .qz .qn, .qz .qk, .qz .qo button .l,
+  .kf .k .src, .steps .branch b, .agebar a span, .axis-l, .age .lab, .qz .qn, .qz .qo button .l,
   .qz .qo button.ok .l::before, .qz .qo button.ko .l::before, .wiz .wtrail, .wiz:not(.js) .wnode::before,
   .segs div, .steps > li::before { font-size: var(--fs-xs); }
   .reflist li, .tip, .pop, .kf .k span, .steps .branch div, .door .dd, .toc-step ol a .td, .qz .qo button .w,
   .qz .fb, .sort .why { font-size: var(--fs-base); }
+  :is(#lx, .luxe) :is(.wiz, .sort) .lx-choix { font-size: var(--fs-sm); }
   .sort { grid-template-columns: minmax(0, 1fr); }
   .segs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); }
   .segs div { min-width: 0; overflow-wrap: break-word; }
   textarea { max-width: 100%; min-width: 0; }
   .toc-step ol a.done .n::after { font-size: 1em; }
   .pop { padding-right: 52px; }
-  .pop .x { width: var(--tap); height: var(--tap); right: 2px; top: 2px; }
   .pop .pa a, .tip .ta a, .ev-tip-l a { display: inline-flex; align-items: center; min-height: var(--tap); }
-  .sheet .x, .backbar .x { width: var(--tap); height: var(--tap); }
   .sheet .sb h2 { font-size: var(--fs-lg); }
   .sheet .sf a, .backbar a { display: inline-flex; align-items: center; min-height: var(--tap); }
   .gl-nav a, .gl-nav .off { min-width: var(--tap); height: var(--tap); }
@@ -93,7 +87,7 @@
   .hero .lead { font-size: 1.25rem; }
   .qz .qq, .wiz .wq { font-size: 1.25rem; }
   .qz .qo button .l { width: 28px; height: 28px; }
-  .qz .fb .qsec, .wiz .wtools .lnk { min-height: var(--tap); display: inline-flex; align-items: center; }
+  .qz .fb .qsec { min-height: var(--tap); display: inline-flex; align-items: center; }
   .radar { grid-template-columns: minmax(min(300px, 100%), 340px) 1fr; }
   .radar svg .t-sm { font-size: 13.5px; }
 
@@ -101,10 +95,10 @@
   figure.fig .fig-box { padding: 12px 10px; }
   figure.fig .fig-box > svg { max-height: none; }
   figure.fig .fig-note, .figview .fv-note { font-size: var(--fs-base); }
-  figure.fig .fig-zoom { width: var(--tap); height: var(--tap); margin: -9px -9px -9px 0; }
   figure.fig .fig-zoom::after { content: none; }
-  figure.fig .fig-box > .fig-zoom { margin: 0; }
-  .figview button { width: var(--tap); height: var(--tap); font-size: var(--fs-sm); }
+  :is(#lx, .luxe) figure.fig .fig-zoom { margin: -6px -6px -6px 0; }
+  :is(#lx, .luxe) figure.fig .fig-box > .fig-zoom { margin: 0 0 6px; }
+  :is(#lx, .luxe) .figview button { font-size: var(--fs-sm); }
   .figview .fv-title, .figview .fv-niveau, .figview .fv-astuce { font-size: var(--fs-xs); }
   .figview .fv-stage { place-items: safe center; }
 }
@@ -119,8 +113,7 @@
   .page > section:not(.age) > figure.fig:has(svg.large, .fh-large) { width: min(890px, calc(100vw - var(--rail-w) - 48px)); max-width: none; margin-left: 50%; transform: translateX(-50%); }
 }
 @media screen and (min-width: 1024px) {
-  .pagenav .links { gap: 6px; }
-  .pagenav .links a { padding: 8px 12px; }
+  :is(#lx, .luxe) .pagenav .lx-touche { padding: 6px 12px; }
 }
 @media screen and (min-width: 1440px) {
   .page.has-margin > section:not(.age) > figure.fig:has(svg.large, .fh-large) { width: min(890px, calc(100% + var(--aside-w) + 2.75rem)); margin-left: 0; transform: none; }
@@ -128,7 +121,7 @@
 
 /* au téléphone, « Haut » est dans la barre du bas : le bouton flottant couvrirait le texte */
 @media screen and (max-width: 1023.98px) {
-  .totop { display: none; }
+  :is(#lx, .luxe) .totop { display: none; }
   .bottombar { display: flex; }
   /* en-tête masqué au défilement : les barres collantes montent à sa place */
   body:has(> .top.is-hidden) :is(.gl-nav, .agebar, .backbar) { top: 0; }
@@ -136,32 +129,31 @@
 
 @media screen and (max-width: 640px) {
   /* la recherche devient un bouton loupe qui ouvre le champ sous l'en-tête */
-  #searchBtn { display: grid; }
+  :is(#lx, .luxe) #searchBtn { display: inline-flex; }
   .top .spacer { display: block; flex: 1 1 auto; }
-  .top .search { display: none; position: absolute; top: 100%; left: 0; right: 0; max-width: none; padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); }
+  .top .search { display: none; position: absolute; top: 100%; left: 0; right: 0; max-width: none; padding: 8px 12px; background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); }
   .top .search.open { display: block; }
   .top .search .ico { left: 24px; top: 20px; }
-  .top .search input { padding: 0 46px 0 40px; }
   .top .search .clr { top: 8px; right: 12px; }
   .top .search .results { top: 100%; left: 8px; right: 8px; max-height: calc(100dvh - var(--head-h) - 140px); }
 
   /* accueil et pied : boutons en deux colonnes, sans vide entre les rangées */
-  .pagenav .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 6px; }
+  .pagenav .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 0 6px; }
   .two { grid-template-columns: minmax(0, 1fr); }
   .pagenav .links li { margin: 0; display: flex; }
-  .pagenav .links a { width: 100%; justify-content: center; text-align: center; padding: 6px 8px; line-height: 1.3; }
+  :is(#lx, .luxe) .pagenav .lx-touche { width: 100%; margin-inline: 0; padding: 6px 8px; line-height: 1.3; }
   .pagenav { margin: var(--sp-3) 0 var(--sp-4); }
   .hero { padding: var(--sp-3) 0 0; }
   .session-card { padding: 16px 14px 14px; }
   .session-card .vignette { height: 6rem; }
   .doors, .grid2 { gap: 8px; }
 
-  .gl-nav { flex-wrap: nowrap; overflow-x: auto; }
+  :is(#lx, .luxe) .gl-nav { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
   .gl-nav a, .gl-nav .off { flex: none; }
 }
 @media screen and (max-width: 480px) {
-  .agebar { grid-template-columns: repeat(4, 1fr); gap: 4px; }
-  .agebar a { padding: 6px 2px; display: grid; place-items: center; }
+  :is(#lx, .luxe) .agebar { grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 5px 4px 8px; }
+  :is(#lx, .luxe) .agebar .lx-onglet { padding: 6px 2px; display: grid; place-items: center; }
   .agebar a b { font-family: var(--font-sans); font-size: var(--fs-xs); }
 }
 @media screen and (max-width: 340px) {

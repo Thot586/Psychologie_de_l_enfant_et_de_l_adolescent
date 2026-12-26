@@ -15,7 +15,7 @@
   aside.deep { background: #fff !important; border: 1px solid #999; border-left: 3px solid #333; page-break-inside: avoid; }
   aside.deep .lab::before { content: "ⓘ "; }
   html[data-reading="essentiel"] aside.deep { display: block; }
-  .box, .card, .kf .k, .qz, .wiz, .age, .toc-step, .session-card, .door, .sort .item { background: #fff !important; border-color: #999 !important; box-shadow: none !important; page-break-inside: avoid; }
+  .box, .card, .kf .k, .qz, .wiz, .age, .toc-step, .session-card, .door, .sort .item { background: #fff !important; border-style: solid; border-width: 1px; border-color: #999 !important; box-shadow: none !important; page-break-inside: avoid; }
   .retenir, .keep, .warn { border-left-width: 3px; }
   .safety { border: 2px solid #333; }
   .ev, .tag { border: 1px solid #666; background: #fff !important; color: #111 !important; }

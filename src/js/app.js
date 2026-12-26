@@ -45,12 +45,12 @@ function pumpBanner() {
   el.appendChild(span);
   if (b.action) {
     const btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'btn'; btn.textContent = b.action;
+    btn.type = 'button'; btn.className = 'btn lx-touche lx-touche--petite'; btn.textContent = b.action;
     btn.addEventListener('click', () => { hide(); b.onAction && b.onAction(); });
     el.appendChild(btn);
   }
   const x = document.createElement('button');
-  x.type = 'button'; x.className = 'x'; x.setAttribute('aria-label', 'Fermer'); x.textContent = '×';
+  x.type = 'button'; x.className = 'x lx-touche lx-touche--petite'; x.setAttribute('aria-label', 'Fermer'); x.textContent = '×';
   x.addEventListener('click', hide);
   el.appendChild(x);
   el.classList.add('show');
@@ -78,7 +78,7 @@ function applyTheme(t) {
   $$('meta[name="theme-color"]').forEach((m) => { if (m.media) m.remove(); });
   let meta = $('meta[name="theme-color"]:not([media])');
   if (!meta) { meta = document.createElement('meta'); meta.name = 'theme-color'; document.head.appendChild(meta); }
-  meta.content = getComputedStyle(root).getPropertyValue('--paper').trim() || (actif === 'dark' ? '#14161C' : '#F7F3EC');
+  meta.content = getComputedStyle(root).getPropertyValue('--paper').trim() || (actif === 'dark' ? '#0f1f23' : '#f6f3ec');
   if (themeBtn) themeBtn.setAttribute('aria-label', actif === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre');
 }
 applyTheme(root.dataset.theme);
