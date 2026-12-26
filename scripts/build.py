@@ -247,6 +247,12 @@ def largeur_lisible(svg):
 
 
 def load_figure(name):
+    # Une scène peinte (gouache) : l'image est dans assets/img, ses textes dans data/images.json.
+    scene = json.loads(read(ROOT / 'data' / 'images.json')).get(name)
+    if scene:
+        img = (f'<img src="../assets/img/{name}.webp" width="880" height="733" loading="lazy" decoding="async" '
+               f'alt="{esc(scene["alt"])}">')
+        return img, scene['titre'], scene['alt'], scene['note'], scene['source']
     name = FIG_ALIASES.get(name, name)
     # un dessin fait à la main dans src/figures passe avant ; sinon figures_html.py le met en page depuis data/
     if not (SRC / 'figures' / f'{name}.svg').exists():
@@ -307,7 +313,7 @@ def expand_figures(body, page):
         # la source est portée par la figure : on ne doit pas avoir à la chercher dans le texte
         if not source and not re.search(r'(19|20)[0-9]{2}', visible or ''):
             err(f'{page["out"]} : la figure « {name} » n\'indique pas d\'où viennent ses données')
-        src = f'<span class="fig-src">{esc(source if source.startswith("Schéma") else "Source : " + source)}</span>' if source else ''
+        src = f'<span class="fig-src">{esc(source if source.startswith(("Schéma", "Dessin")) else "Source : " + source)}</span>' if source else ''
         note = (f'<p class="fig-note"><span class="fig-note-l">Note.</span> {esc(visible)}{(" " + src) if src else ""}</p>'
                 if (visible or src) else '')
         return (f'<figure class="fig {classes}" id="fig-{slugify(name)}" data-fig-n="{n}">{cap}'
