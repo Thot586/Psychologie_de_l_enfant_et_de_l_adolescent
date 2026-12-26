@@ -1,5 +1,5 @@
-/* généré par scripts/build.py 2026-12-25.2336 : modifier src/css/ */
-:root { --build: "2026-12-25.2336"; }
+/* généré par scripts/build.py 2026-12-26.0009 : modifier src/css/ */
+:root { --build: "2026-12-26.0009"; }
 /* Polices auto-hébergées : Literata et Public Sans (SIL OFL 1.1). Généré par scripts/fetch_fonts.py */
 @font-face {
   font-family: 'Literata';
@@ -643,6 +643,11 @@ body.no-rail #menuBtn, body.no-rail #bbMenu { display: none; }
 .say::before { content: "« "; } .say::after { content: " »"; }
 .say [lang="mg"] { display: block; margin-top: 4px; color: var(--ink-2); font-style: normal; }
 .say [lang="mg"]::before { content: "mg · "; font-size: 0.72em; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* une phrase à dire telle quelle, sur sa ligne, dans une liste ou une carte */
+.dit { display: block; margin: 4px 0 2px; padding: 4px 12px; border-left: 3px solid var(--primary); background: var(--primary-tint); border-radius: 0 var(--r-sm) var(--r-sm) 0; color: var(--ink); font-weight: 600; }
+.ages { display: grid; gap: var(--sp-3); margin: var(--sp-3) 0 var(--sp-4); }
+.ages .card h3, .ages .card h4 { margin: 0 0 4px; font: 700 var(--fs-base)/1.35 var(--font-sans); }
 
 /* ---------- deux niveaux : Approfondir ---------- */
 aside.deep {
