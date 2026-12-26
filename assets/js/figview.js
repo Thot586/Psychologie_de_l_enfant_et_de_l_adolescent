@@ -103,7 +103,7 @@ function paysage(svg) {
 function indice() { if (vue) { const a = vue.querySelector('.fv-astuce'); a.hidden = false; setTimeout(() => { a.hidden = true; }, 5000); } }
 
 /* ce que la figure montre : sa mise en page HTML, ou le dessin seul */
-const contenu = (figure) => figure.querySelector('.fig-box > .fh-w') || figure.querySelector('.fig-box > .fg-w, .fig-box > svg');
+const contenu = (figure) => figure.querySelector('.fig-box > .fh-w') || figure.querySelector('.fig-box > .fg-w, .fig-box > svg, .fig-box > img');
 
 function ouvrir(figure) {
   let svg = contenu(figure);
@@ -132,7 +132,8 @@ function ouvrir(figure) {
   const copie = svg.cloneNode(true);
   copie.removeAttribute('id');
   copie.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
-  if (!html) {
+  const image = svg.tagName === 'IMG';      // une scène peinte garde son texte de remplacement
+  if (!html && !image) {
     copie.removeAttribute('aria-labelledby');
     copie.setAttribute('role', 'img');
     copie.setAttribute('aria-label', (titre || 'Figure') + '. ' + zoneNote.textContent);
@@ -149,7 +150,7 @@ function ouvrir(figure) {
   if (vb && Math.min(scene.clientWidth / vb[2], scene.clientHeight / vb[3]) < 1) etat.z = Math.min(MAX, Math.max(MIN + 0.002, vb[2] / scene.clientWidth));
   peindre();
   scene.focus();
-  if (!html && !deux) paysage(svg);
+  if (!html && !deux && !image) paysage(svg);
   addEventListener('keydown', clavier);
   // le bouton retour d'Android referme la vue au lieu de quitter la page
   history.pushState({ figview: true }, '');

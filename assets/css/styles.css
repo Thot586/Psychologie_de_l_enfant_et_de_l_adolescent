@@ -1,5 +1,5 @@
-/* généré par scripts/build.py 2026-12-26.1814 : modifier src/css/ */
-:root { --build: "2026-12-26.1814"; }
+/* généré par scripts/build.py 2026-12-26.1818 : modifier src/css/ */
+:root { --build: "2026-12-26.1818"; }
 /* ==========================================================================
    Jetons du site
    Les couleurs, les polices et les arrondis viennent du socle commun (vendor/socle/jetons.css et luxe-nuit.css) :
@@ -934,9 +934,10 @@ figure.fig .fig-box:not(:has(> .fh-w)) { cursor: zoom-in; }
 }
 .figview .fv-stage { position: relative; min-width: 0; overflow: auto; -webkit-overflow-scrolling: touch; background: var(--surface); display: grid; place-items: center; touch-action: pan-x pan-y pinch-zoom; }
 /* Au niveau initial la figure entière tient dans l'écran ; au-delà elle déborde et l'on s'y déplace. */
-.figview .fv-stage > svg { display: block; width: calc(var(--fv-z, 1) * 100%); min-width: 0; max-width: none; max-height: none; height: auto; color: var(--ink); font-family: var(--font-sans); margin: auto; }
+.figview .fv-stage > :is(svg, img) { display: block; width: calc(var(--fv-z, 1) * 100%); min-width: 0; max-width: none; max-height: none; height: auto; color: var(--ink); font-family: var(--font-sans); margin: auto; }
 .figview:not(.fv-fit) .fv-stage > svg.fg { max-width: calc(var(--fv-z, 1) * 900px); }
-.figview.fv-fit .fv-stage > svg { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.figview.fv-fit .fv-stage > :is(svg, img) { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.figview.fv-fit .fv-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 /* figure mise en page en HTML : on grossit le texte, et la mise en page se replie d'elle-même */
 .figview .fv-stage > .fh-w { width: 100%; max-width: 62rem; align-self: start; margin: 0 auto; padding: 16px; zoom: var(--fv-z, 1); }
 .figview .fv-astuce { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; margin: 0; padding: 8px 14px;
