@@ -1394,5 +1394,105 @@
   "language": "fr",
   "open_access": true,
   "how_found": "Article lu le 25 décembre 2026 : refonte adoptée par l'Assemblée nationale, décision de la Haute Cour constitutionnelle attendue. Ni numéro, ni peines, ni promulgation."
+ },
+ {
+  "key": "dadds2019",
+  "apa7": "Dadds, M. R., et Tully, L. A. (2019). What is it to discipline a child: What should it be? A reanalysis of time-out from the perspective of child mental health, attachment, and trauma. American Psychologist, 74(7), 794-808.",
+  "doi_or_url": "https://doi.org/10.1037/amp0000449",
+  "year": "2019",
+  "type": "article de synthèse",
+  "language": "en",
+  "open_access": false,
+  "how_found": "PubMed 30802080."
+ },
+ {
+  "key": "englandmason2023",
+  "apa7": "England-Mason, G., Andrews, K., Atkinson, L., et Gonzalez, A. (2023). Emotion socialization parenting interventions targeting emotional competence in young children: A systematic review and meta-analysis of randomized controlled trials. Clinical Psychology Review, 100, 102252.",
+  "doi_or_url": "https://doi.org/10.1016/j.cpr.2023.102252",
+  "year": "2023",
+  "type": "méta-analyse",
+  "language": "en",
+  "open_access": false,
+  "how_found": "PubMed 36706555 : 15 essais randomisés, enfants de 18 mois à 6 ans 11 mois ; compétence émotionnelle g = 0,44, comportement g = 0,34."
+ },
+ {
+  "key": "havighurst2015",
+  "apa7": "Havighurst, S. S., Kehoe, C. E., et Harley, A. E. (2015). Tuning in to teens: Improving parental responses to anger and reducing youth externalizing behavior problems. Journal of Adolescence, 42, 148-158.",
+  "doi_or_url": "https://doi.org/10.1016/j.adolescence.2015.04.005",
+  "year": "2015",
+  "type": "essai randomisé",
+  "language": "en",
+  "open_access": false,
+  "how_found": "PubMed 26005933 : écoles tirées au sort, 225 parents et 224 jeunes, questionnaires."
+ },
+ {
+  "key": "kaminski2008",
+  "apa7": "Kaminski, J. W., Valle, L. A., Filene, J. H., et Boyle, C. L. (2008). A meta-analytic review of components associated with parent training program effectiveness. Journal of Abnormal Child Psychology, 36(4), 567-589.",
+  "doi_or_url": "https://doi.org/10.1007/s10802-007-9201-9",
+  "year": "2008",
+  "type": "méta-analyse",
+  "language": "en",
+  "open_access": false,
+  "how_found": "PubMed 18205039 : 77 évaluations, enfants de 0 à 7 ans."
+ },
+ {
+  "key": "kjaervik2024",
+  "apa7": "Kjærvik, S. L., et Bushman, B. J. (2024). A meta-analytic review of anger management activities that increase or decrease arousal: What fuels or douses rage? Clinical Psychology Review, 109, 102414.",
+  "doi_or_url": "https://doi.org/10.1016/j.cpr.2024.102414",
+  "year": "2024",
+  "type": "méta-analyse",
+  "language": "en",
+  "open_access": false,
+  "how_found": "PubMed 38518585 : 154 études, 10 189 participants."
+ },
+ {
+  "key": "koestner1984",
+  "apa7": "Koestner, R., Ryan, R. M., Bernieri, F., et Holt, K. (1984). Setting limits on children's behavior: The differential effects of controlling vs. informational styles on intrinsic motivation and creativity. Journal of Personality, 52(3), 233-248.",
+  "doi_or_url": "https://doi.org/10.1111/j.1467-6494.1984.tb00879.x",
+  "year": "1984",
+  "type": "expérience",
+  "language": "en",
+  "open_access": false,
+  "how_found": "Résumé OpenAlex : 44 enfants de 1re et 2e année, activité de peinture, limites données sur un ton contrôlant, informatif, ou sans limite."
+ },
+ {
+  "key": "lambie2016",
+  "apa7": "Lambie, J. A., et Lindberg, A. (2016). The role of maternal emotional validation and invalidation on children's emotional awareness. Merrill-Palmer Quarterly, 62(2), 129-157.",
+  "doi_or_url": "https://doi.org/10.13110/merrpalmquar1982.62.2.0129",
+  "year": "2016",
+  "type": "étude observationnelle",
+  "language": "en",
+  "open_access": false,
+  "how_found": "Résumé OpenAlex : 65 couples mère-enfant, enfants de 4 à 7 ans."
+ },
+ {
+  "key": "leijten2019",
+  "apa7": "Leijten, P., Gardner, F., Melendez-Torres, G. J., van Aar, J., Hutchings, J., Schulz, S., Knerr, W., et Overbeek, G. (2019). Meta-analyses: Key parenting program components for disruptive child behavior. Journal of the American Academy of Child & Adolescent Psychiatry, 58(2), 180-190.",
+  "doi_or_url": "https://doi.org/10.1016/j.jaac.2018.07.900",
+  "year": "2019",
+  "type": "méta-analyse",
+  "language": "en",
+  "open_access": false,
+  "how_found": "PubMed 30738545 : 154 essais ; 3 techniques sur 26 associées à de plus grands effets."
+ },
+ {
+  "key": "potegal2003",
+  "apa7": "Potegal, M., Kosorok, M. R., et Davidson, R. J. (2003). Temper tantrums in young children: 2. Tantrum duration and temporal organization. Journal of Developmental & Behavioral Pediatrics, 24(3), 148-154.",
+  "doi_or_url": "https://doi.org/10.1097/00004703-200306000-00003",
+  "year": "2003",
+  "type": "étude observationnelle",
+  "language": "en",
+  "open_access": false,
+  "how_found": "PubMed 12806226 : récits de parents, 335 enfants de 18 à 60 mois."
+ },
+ {
+  "key": "vanpetegem2015",
+  "apa7": "Van Petegem, S., Soenens, B., Vansteenkiste, M., et Beyers, W. (2015). Rebels with a cause? Adolescent defiance from the perspective of reactance theory and self-determination theory. Child Development, 86(3), 903-918.",
+  "doi_or_url": "https://doi.org/10.1111/cdev.12355",
+  "year": "2015",
+  "type": "étude observationnelle",
+  "language": "en",
+  "open_access": false,
+  "how_found": "PubMed 25702962 : 4 études, 1 472 participants de 12 à 21 ans."
  }
 ]

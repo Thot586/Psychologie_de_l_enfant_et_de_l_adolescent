@@ -422,7 +422,7 @@
  "fourche-comportement": {
   "type": "fork",
   "title": "Deux lectures du même comportement, deux résultats",
-  "desc": "Un élève de 9 ans refuse de rendre son cahier et répond mal. Lecture par le caractère : je vois un enfant insolent, je punis physiquement ou j'humilie devant la classe, il n'obéit pas mieux pour autant ; à moyen terme, plus d'agressivité et de troubles du comportement, aucun gain durable d'obéissance, et l'enfant apprend que le plus fort a le droit de faire mal (Gershoff et Grogan-Kaylor, 2016 ; Heilmann et al., 2021). Lecture par le besoin : je vois un enfant qui ne veut pas montrer un cahier vide, je l'écarte du regard du groupe, je nomme l'émotion, je demande ce qui bloque, je pose une règle annoncée et une réparation ; à moyen terme, la règle tient, l'enfant sait quoi refaire, le lien est préservé (Jeong et al., 2021).",
+  "desc": "Un élève de 9 ans refuse de rendre son cahier et répond mal. Lecture par le caractère : je vois un enfant insolent, je punis physiquement ou j'humilie devant la classe, il n'obéit pas mieux pour autant ; à moyen terme, plus d'agressivité et de troubles du comportement, aucun gain durable d'obéissance, et l'enfant apprend que le plus fort a le droit de faire mal (Gershoff et Grogan-Kaylor, 2016 ; Heilmann et al., 2021). Lecture par le besoin : je vois un enfant qui ne veut pas montrer un cahier vide, je l'écarte du regard du groupe, j'accepte sa gêne, je demande ce qui bloque, le cahier sera quand même montré, la règle est annoncée et suivie d'une réparation ; à moyen terme, la règle tient, l'enfant sait quoi refaire, le lien est préservé (Jeong et al., 2021).",
   "root": {
    "title": "Un élève de 9 ans refuse de rendre son cahier et répond mal",
    "lines": [],
@@ -441,7 +441,7 @@
     "title": "Lecture par le besoin",
     "tone": "s",
     "lines": [
-     "Je vois un enfant qui ne veut pas montrer un cahier vide → je l'écarte du regard du groupe, je nomme l'émotion, je demande ce qui bloque → règle annoncée et réparation.",
+     "Je vois un enfant qui ne veut pas montrer un cahier vide → je l'écarte du regard du groupe, j'accepte sa gêne, je demande ce qui bloque, le cahier sera quand même montré → règle annoncée et réparation.",
      "À moyen terme : la règle tient, l'enfant sait quoi refaire, le lien est préservé (Jeong et al., 2021)."
     ]
    }
@@ -1128,7 +1128,7 @@
  "boucle-escalade-desescalade": {
   "type": "cycle",
   "title": "Escalade et désescalade",
-  "desc": "Deux boucles. Escalade : ordre, refus, punition, refus plus fort, et retour au début. Désescalade : nommer l'émotion, proposer un choix, laisser réparer, revenir sur ce qui s'est passé, et retour au début.",
+  "desc": "Deux boucles. Escalade : ordre, refus, punition, refus plus fort, et retour au début. Désescalade : accepter l'émotion, tenir la limite, laisser un petit choix, réparer au calme, et retour au début.",
   "cycles": [
    {
     "title": "Escalade",
@@ -1144,10 +1144,10 @@
     "title": "Désescalade",
     "tone": "s",
     "steps": [
-     "Nommer l'émotion",
-     "Proposer un choix",
-     "Laisser réparer",
-     "Revenir sur ce qui s'est passé"
+     "Accepter l'émotion",
+     "Tenir la limite",
+     "Laisser un petit choix",
+     "Réparer au calme"
     ]
    }
   ],
