@@ -7,9 +7,9 @@ const sheet = $('#sheet');
 const scrim = $('#scrim');
 const rootPath = () => { const q = $('#q'); return (q && q.dataset.root) || ''; };
 let target = null;
-let sheetPushed = false;
+let finPop = () => {};
 
-function closePop() { if (pop) pop.classList.remove('open'); target = null; }
+function closePop() { finPop(); if (pop) pop.classList.remove('open'); target = null; }
 function openSheet(key, el) {
   const r = DATA[key];
   $('#sheetKind').textContent = 'Référence';
@@ -19,25 +19,26 @@ function openSheet(key, el) {
   const p = document.createElement('p'); p.innerHTML = r.apa; body.appendChild(p);
   if (r.url) { const a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Ouvrir la source'; foot.appendChild(a); }
   const b = document.createElement('a'); b.href = rootPath() + 'references.html#ref-' + key; b.textContent = 'Voir dans la bibliographie';
-  b.addEventListener('click', () => window.peaRemember && window.peaRemember({ ref: key }));
   foot.appendChild(b);
   sheet.classList.add('open'); scrim && scrim.classList.add('open');
   document.body.style.overflow = 'hidden';
-  if (!sheetPushed) { history.pushState({ pea: 'sheet' }, ''); sheetPushed = true; }
-  const close = (fromPop) => {
+  let fin = () => {};
+  const close = () => {
+    fin();
     sheet.classList.remove('open'); scrim && scrim.classList.remove('open'); document.body.style.overflow = '';
-    if (sheetPushed && !fromPop) history.back();
-    sheetPushed = false;
     el.focus({ preventScroll: true });
-    $('#sheetx').removeEventListener('click', onX);
-    window.removeEventListener('popstate', onPop);
-    document.removeEventListener('pea:scrim', onX);
+    $('#sheetx').removeEventListener('click', close);
+    sheet.removeEventListener('keydown', surTouche);
+    sheet.removeEventListener('click', surLien);
+    document.removeEventListener('pea:scrim', close);
   };
-  const onX = () => close(false);
-  const onPop = () => { if (sheet.classList.contains('open')) { sheetPushed = false; close(true); } };
-  $('#sheetx').addEventListener('click', onX);
-  window.addEventListener('popstate', onPop);
-  document.addEventListener('pea:scrim', onX);
+  const surTouche = (e) => { if (e.key === 'Escape') close(); };
+  const surLien = (e) => { if (e.target.closest('a[href]:not([target="_blank"])')) close(); };
+  sheet.addEventListener('click', surLien);
+  if (window.peaOnFerme) fin = window.peaOnFerme(close);
+  $('#sheetx').addEventListener('click', close);
+  sheet.addEventListener('keydown', surTouche);
+  document.addEventListener('pea:scrim', close);
   setTimeout(() => sheet.focus(), 50);
 }
 function openPop(el) {
@@ -50,9 +51,10 @@ function openPop(el) {
   if (r.url) { src.style.display = ''; src.href = r.url; } else { src.style.display = 'none'; }
   const bib = $('#popbib');
   bib.href = rootPath() + 'references.html#ref-' + key;
-  bib.onclick = () => window.peaRemember && window.peaRemember({ ref: key });
+  closePop();
   pop.classList.add('open');
   target = el;
+  if (window.peaOnFerme) finPop = window.peaOnFerme(() => { closePop(); el.focus({ preventScroll: true }); });
   const rect = el.getBoundingClientRect();
   const pw = pop.offsetWidth; const ph = pop.offsetHeight;
   let left = rect.left + window.scrollX;

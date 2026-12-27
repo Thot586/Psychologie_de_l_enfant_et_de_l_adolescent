@@ -75,7 +75,7 @@ for _r in REFS:
         REFS_BY_KEY.setdefault(_a, _r)
 
 # Feuilles du socle commun (vendor/socle, copie vérifiée à ne pas modifier), chargées avant celle du site.
-SOCLE_CSS = ['polices/polices.css', 'jetons.css', 'base.css', 'luxe.css', 'luxe-nuit.css', 'barre.css']
+SOCLE_CSS = ['polices/polices.css', 'jetons.css', 'base.css', 'luxe.css', 'luxe-nuit.css', 'barre.css', 'naviguer.css']
 CSS_ORDER = ['tokens.css', 'base.css', 'layout.css', 'components.css', 'figures.css', 'lecture.css', 'illustrations.css', 'print.css']
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'use', 'stop'}
 NO_GLOSS_TAGS = {'h1', 'h2', 'h3', 'h4', 'a', 'button', 'figure', 'svg', 'code', 'pre', 'script', 'style', 'summary', 'label', 'option', 'title', 'desc'}
@@ -794,11 +794,21 @@ def site_links(page, liens):
     return ''.join(out)
 
 
+def tete_menu(titre, dit):
+    """La tête du tiroir : titre, « i », « Fermer » (naviguer.css du socle)."""
+    return (f'<div class="fenetre-tete"><h2 id="railTitle">{titre}</h2>'
+            '<button type="button" class="lx-touche lx-touche--petite fenetre-info" aria-expanded="false" aria-controls="railDit"><span>Qu’est-ce que c’est ?</span></button>'
+            '<button type="button" class="lx-touche lx-touche--petite fenetre-fermer" id="railClose">Fermer</button></div>'
+            f'<p class="fenetre-dit" id="railDit" hidden>{dit}</p>')
+
+
 def render_rail(page):
     sess = page['session']
     if not sess:
-        return f'<nav class="rail" id="rail" aria-label="Menu du site"><ul class="rail-site">{site_links(page, MENU)}</ul></nav>'
+        tete = tete_menu('Menu', 'Ce menu mène aux cours, au glossaire et aux autres pages du site.')
+        return f'<nav class="rail" id="rail" aria-label="Menu du site">{tete}<ul class="rail-site">{site_links(page, MENU)}</ul></nav>'
     out = [f'<nav class="rail" id="rail" aria-label="Sommaire du cours">',
+           tete_menu('Sommaire', 'Le sommaire mène aux modules du cours et aux pages du site. Touchez un nom pour l’ouvrir.'),
            f'<ul class="rail-site rail-site--cours" aria-label="Pages principales">{site_links(page, BARRE)}</ul>',
            f'<div class="rail-head"><a href="{rel(page["out"], sess["slug"] + "/index.html")}">{esc(sess["title"])}<small>{esc(sess["date_label"])}</small></a></div>',
            '<ol class="rail-steps">']
@@ -826,26 +836,13 @@ def render_rail(page):
 
 
 def render_retour(page):
-    """Une seule ligne vers le niveau au-dessus. Sur ordinateur, le sommaire de gauche la remplace."""
+    """Le retour de la barre mène à la page au-dessus : le sommaire du cours, sinon l'accueil."""
     if page['type'] == 'hub':
         return ''
     sess = page['session']
-    if sess and page['type'] != 'session-index':
-        cible, nom = f'{sess["slug"]}/index.html', sess['short_title']
-    else:
-        cible, nom = 'index.html', 'Accueil'
-    return (f'<nav class="retour" aria-label="Retour"><a class="plain" href="{rel(page["out"], cible)}">'
-            f'<span aria-hidden="true">‹</span> {esc(nom)}</a></nav>')
-
-
-def poser_retour(content, retour):
-    """Le retour et l'étiquette de la page partagent la première ligne du titre."""
-    if not retour:
-        return content
-    tete = re.compile(r'<header class="mhead">\s*(<p class="kicker[^"]*">.*?</p>)?', re.S)
-    if not tete.search(content):
-        return retour + content
-    return tete.sub(lambda m: f'<header class="mhead"><div class="mhead-haut">{retour}{m.group(1) or ""}</div>', content, count=1)
+    cible = f'{sess["slug"]}/index.html' if sess and page['type'] != 'session-index' else 'index.html'
+    return (f'  <a class="lx-touche lx-touche--sombre barre-retour" href="{rel(page["out"], cible)}">'
+            '<span>Retour</span></a>\n')
 
 
 # Au-delà, l'introduction dépasse 4 lignes sur un téléphone : elle passe alors après « Ce que je retiens ».
@@ -981,7 +978,7 @@ def fix_heading_order(html_fragment):
 
 
 def wrap(page, content, refs_used, gloss_used):
-    content = poser_retour(serrer_points(intro_au_telephone(habiller(fix_heading_order(content)))), render_retour(page))
+    content = serrer_points(intro_au_telephone(habiller(fix_heading_order(content))))
     root = root_prefix(page['out'])
     body_class = f'luxe page-{page["type"]}' + ('' if page['session'] else ' no-rail') + (' has-margin' if page['type'] in ('module', 'page') else '')
     head = fill(read(SHELL / 'head.html'), {
@@ -991,7 +988,8 @@ def wrap(page, content, refs_used, gloss_used):
         'theme_light': S['theme_color_light'], 'theme_dark': S['theme_color_dark'], 'root': root, 'build_id': BUILD_ID, 'body_class': body_class,
     })
     header = fill(read(SHELL / 'header.html'), {'root': root, 'site_title': esc(S['title']), 'site_short': esc(S['short_title']), 'brand_sub': esc(page['session']['short_title'] if page['session'] else 'Outils pédagogiques'),
-                                             'menu_label': 'Ouvrir le sommaire' if page['session'] else 'Ouvrir le menu', 'barre_links': site_links(page, BARRE)})
+                                             'menu_label': 'Ouvrir le sommaire' if page['session'] else 'Ouvrir le menu', 'barre_links': site_links(page, BARRE),
+                                             'retour': render_retour(page), 'accueil_cur': ' aria-current="page"' if page['type'] == 'hub' else ''})
     refs_json = json.dumps({k: {'apa': r['apa7'], 'url': r.get('url', ''), 'short': short_cite(r)} for k, r in refs_used.items()}, ensure_ascii=False)
     def gloss_source(g):
         src = dict(g.get('source') or {})
@@ -1027,7 +1025,6 @@ def render_glossary_page(page, term_usage):
         letters.setdefault(first, []).append(g)
     all_letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
     out = [f'<header class="mhead"><p class="kicker">{esc(S["title"])}</p><h1>Glossaire</h1><p class="lead">{esc(page["description"])}</p></header>',
-           '<div class="backbar lx-creux" id="backbar" hidden><a href="#" id="backlink">← Retour à votre lecture</a><button type="button" class="x lx-touche lx-touche--petite" id="backx" aria-label="Masquer">×</button></div>',
            intro,
            '<nav class="gl-nav lx-plateau" aria-label="Lettres">' + ''.join(f'<a class="lx-onglet" href="#lettre-{L}">{L}</a>' if L in letters else f'<span class="off" aria-hidden="true">{L}</span>' for L in all_letters) + '</nav>']
     if not GLOSS:
@@ -1070,7 +1067,6 @@ def render_references_page(page, ref_usage):
     chips = '<ul class="chips" data-ref-filter><li><button type="button" class="chip lx-touche lx-touche--petite" data-type="" aria-pressed="true">Toutes (' + str(len(REFS)) + ')</button></li>' + ''.join(
         f'<li><button type="button" class="chip lx-touche lx-touche--petite" data-type="{esc(t)}" aria-pressed="false">{esc(t)} ({n})</button></li>' for t, n in sorted(types.items())) + '</ul>'
     out = [f'<header class="mhead"><p class="kicker">{esc(S["title"])}</p><h1>Bibliographie</h1><p class="lead">{esc(page["description"])}</p></header>',
-           '<div class="backbar lx-creux" id="backbar" hidden><a href="#" id="backlink">← Retour au texte</a><button type="button" class="x lx-touche lx-touche--petite" id="backx" aria-label="Masquer">×</button></div>',
            intro, f'<p class="small">{len(REFS)} références.</p>', chips,
            '<div class="search" id="refsearch"><input class="lx-champ" type="search" id="refq" placeholder="Filtrer par auteur, année, titre…" aria-label="Filtrer la bibliographie" autocomplete="off"></div>',
            '<ol class="reflist" id="reflist">']
@@ -1306,7 +1302,7 @@ def main():
     # ces URL, sinon une première visite hors ligne les chercherait sous une adresse absente du cache.
     precache = ['./', 'index.html', 'hors-ligne.html', f'assets/css/styles.css?v={BUILD_ID}', f'assets/css/page-simple.css?v={BUILD_ID}', 'manifest.webmanifest', 'data/search-index.json', 'assets/icons/favicon.svg'] + \
                [f'assets/js/{p.name}?v={BUILD_ID}' for p in sorted((SRC / 'js').glob('*.js'))] + \
-               [f'vendor/socle/{n}?v={BUILD_ID}' for n in SOCLE_CSS + ['barre.js']] + [f'vendor/socle/polices/{p.name}' for p in sorted((ROOT / 'vendor' / 'socle' / 'polices').glob('*.woff2'))]
+               [f'vendor/socle/{n}?v={BUILD_ID}' for n in SOCLE_CSS + ['barre.js', 'naviguer.js']] + [f'vendor/socle/polices/{p.name}' for p in sorted((ROOT / 'vendor' / 'socle' / 'polices').glob('*.woff2'))]
     precache += [o for o in generated_outs if o.endswith('index.html') or o in ('glossaire.html', 'references.html')]
     precache = list(dict.fromkeys(precache))  # Cache.addAll() refuse les doublons : dédoublonner en gardant l'ordre
     all_pages = [o for o in generated_outs if o not in precache] + list(renvois)

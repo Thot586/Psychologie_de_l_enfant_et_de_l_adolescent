@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-build="2026-12-27.0727" data-page="references" data-session="" data-type="references">
+<html lang="fr" data-build="2026-12-27.1259" data-page="references" data-session="" data-type="references">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,37 +21,47 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="vendor/socle/polices/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/socle/polices/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vendor/socle/polices/polices.css?v=2026-12-27.0727">
-<link rel="stylesheet" href="vendor/socle/jetons.css?v=2026-12-27.0727">
-<link rel="stylesheet" href="vendor/socle/base.css?v=2026-12-27.0727">
-<link rel="stylesheet" href="vendor/socle/luxe.css?v=2026-12-27.0727">
-<link rel="stylesheet" href="vendor/socle/luxe-nuit.css?v=2026-12-27.0727">
-<link rel="stylesheet" href="vendor/socle/barre.css?v=2026-12-27.0727">
-<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-27.0727">
-<script src="assets/js/boot.js?v=2026-12-27.0727"></script>
-<script type="module" src="vendor/socle/barre.js?v=2026-12-27.0727"></script>
-<!-- généré par scripts/build.py (2026-12-27.0727) : ne pas éditer, modifier src/ et data/ puis relancer le build -->
+<link rel="stylesheet" href="vendor/socle/polices/polices.css?v=2026-12-27.1259">
+<link rel="stylesheet" href="vendor/socle/jetons.css?v=2026-12-27.1259">
+<link rel="stylesheet" href="vendor/socle/base.css?v=2026-12-27.1259">
+<link rel="stylesheet" href="vendor/socle/luxe.css?v=2026-12-27.1259">
+<link rel="stylesheet" href="vendor/socle/luxe-nuit.css?v=2026-12-27.1259">
+<link rel="stylesheet" href="vendor/socle/barre.css?v=2026-12-27.1259">
+<link rel="stylesheet" href="vendor/socle/naviguer.css?v=2026-12-27.1259">
+<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-27.1259">
+<script src="assets/js/boot.js?v=2026-12-27.1259"></script>
+<script type="module" src="vendor/socle/barre.js?v=2026-12-27.1259"></script>
+<script type="module" src="vendor/socle/naviguer.js?v=2026-12-27.1259"></script>
+<!-- généré par scripts/build.py (2026-12-27.1259) : ne pas éditer, modifier src/ et data/ puis relancer le build -->
 </head>
 <body class="luxe page-references no-rail">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="top lx-bande lx-bande--haut barre-fixe" id="top">
+  <a class="lx-touche lx-touche--sombre barre-accueil" href="index.html"><span>Accueil</span></a>
+  <a class="lx-touche lx-touche--sombre barre-retour" href="index.html"><span>Retour</span></a>
   <button class="ibtn lx-touche lx-touche--sombre" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-controls="rail" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
-  <a class="brand plain" href="index.html" aria-label="Psychologie de l&#x27;enfant et de l&#x27;adolescent : accueil">
+  <p class="brand">
     <span class="mark lx-medaillon" aria-hidden="true">Ψ</span>
     <span class="t">Psy enfant-ado<small>Outils pédagogiques</small></span>
-  </a>
+  </p>
   <nav class="nav-liens" aria-label="Pages principales"><ul><li><a class="plain" href="comprendre/index.html">Comprendre</a></li><li><a class="plain" href="harcelement-scolaire/index.html">Harcèlement</a></li><li><a class="plain" href="aide/index.html">Trouver de l&#x27;aide</a></li><li><a class="plain" href="glossaire.html">Glossaire</a></li></ul></nav>
   <div class="spacer"></div>
   <button class="ibtn lx-touche lx-touche--sombre" id="searchBtn" type="button" aria-label="Rechercher dans le site" aria-controls="search" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
   </button>
   <div class="search" id="search" role="search">
-    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input class="lx-champ" type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher dans le site" autocomplete="off" data-index="data/search-index.json" data-root="">
-    <button class="clr" id="qclr" type="button" aria-label="Effacer la recherche">×</button>
-    <div class="results lx-carte" id="results" role="listbox" aria-label="Résultats de recherche"></div>
+    <div class="champ" id="champ">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="lx-champ" type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher dans le site" autocomplete="off" data-index="data/search-index.json" data-root="">
+      <button class="clr" id="qclr" type="button" aria-label="Effacer la recherche">×</button>
+    </div>
+    <div class="panneau lx-carte" id="panneau">
+      <div class="fenetre-tete"><h2 id="searchTitle">Recherche</h2><button type="button" class="lx-touche lx-touche--petite fenetre-info" aria-expanded="false" aria-controls="searchDit"><span>Qu’est-ce que c’est ?</span></button><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" id="searchClose">Fermer</button></div>
+      <p class="fenetre-dit" id="searchDit" hidden>La recherche lit tout le site. Écrivez un mot, puis touchez un résultat.</p>
+      <div class="results" id="results" role="listbox" aria-label="Résultats de recherche"></div>
+    </div>
   </div>
   <button class="ibtn lx-touche lx-touche--sombre" id="themeBtn" type="button" aria-label="Changer de thème" title="Thème clair ou sombre">
     <svg class="theme-glyph theme-glyph-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -61,8 +71,9 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="17" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></svg>
   </button>
 </header>
-<div class="settings lx-carte" id="settings" aria-label="Réglages de lecture">
-  <h2>Réglages</h2>
+<div class="settings lx-carte" id="settings" role="dialog" aria-labelledby="settingsTitle">
+  <div class="fenetre-tete"><h2 id="settingsTitle">Réglages</h2><button type="button" class="lx-touche lx-touche--petite fenetre-info" aria-expanded="false" aria-controls="settingsDit"><span>Qu’est-ce que c’est ?</span></button><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" id="settingsClose">Fermer</button></div>
+  <p class="fenetre-dit" id="settingsDit" hidden>Ici, vous réglez la taille du texte et la lecture. Vous pouvez aussi garder le site hors ligne ou effacer vos données.</p>
   <div class="row"><span>Taille du texte</span>
     <div class="seg" role="group" aria-label="Taille du texte">
       <button class="lx-touche lx-touche--petite" type="button" data-fs="s" aria-pressed="false">A−</button>
@@ -77,16 +88,16 @@
       <button class="lx-touche lx-touche--petite" type="button" data-reading="essentiel" aria-pressed="false">Essentiel</button>
     </div>
   </div>
+  <div class="row" id="themeRang" hidden><span>Thème clair ou sombre</span></div>
   <p class="small note-lecture">« Essentiel » masque les encadrés <em>Approfondir</em> (sources, chiffres exacts, méthode). Le texte principal reste complet.</p>
   <div class="row"><span>Hors ligne</span><button type="button" class="btn lx-touche lx-touche--petite" id="offlineBtn" hidden>Rendre disponible hors ligne</button><span class="small" id="offlineState"></span></div>
   <div class="row"><span>Mes données sur cet appareil</span><button type="button" class="btn lx-touche lx-touche--petite" id="clearData">Effacer</button></div>
 </div>
 <div class="scrim" id="scrim" aria-hidden="true"></div>
 <div class="wrap">
-<nav class="rail" id="rail" aria-label="Menu du site"><ul class="rail-site"><li><a class="plain" href="index.html">Accueil</a></li><li><a class="plain" href="comprendre/index.html">Comprendre</a></li><li><a class="plain" href="harcelement-scolaire/index.html">Harcèlement</a></li><li><a class="plain" href="aide/index.html">Trouver de l&#x27;aide</a></li><li><a class="plain" href="glossaire.html">Glossaire</a></li><li><a class="plain" href="references.html" aria-current="page">Bibliographie</a></li><li><a class="plain" href="aide/methode-et-limites.html">Méthode et limites</a></li><li><a class="plain" href="aide/ethique-et-confidentialite.html">Éthique et confidentialité</a></li></ul></nav><main id="main" class="main">
+<nav class="rail" id="rail" aria-label="Menu du site"><div class="fenetre-tete"><h2 id="railTitle">Menu</h2><button type="button" class="lx-touche lx-touche--petite fenetre-info" aria-expanded="false" aria-controls="railDit"><span>Qu’est-ce que c’est ?</span></button><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" id="railClose">Fermer</button></div><p class="fenetre-dit" id="railDit" hidden>Ce menu mène aux cours, au glossaire et aux autres pages du site.</p><ul class="rail-site"><li><a class="plain" href="index.html">Accueil</a></li><li><a class="plain" href="comprendre/index.html">Comprendre</a></li><li><a class="plain" href="harcelement-scolaire/index.html">Harcèlement</a></li><li><a class="plain" href="aide/index.html">Trouver de l&#x27;aide</a></li><li><a class="plain" href="glossaire.html">Glossaire</a></li><li><a class="plain" href="references.html" aria-current="page">Bibliographie</a></li><li><a class="plain" href="aide/methode-et-limites.html">Méthode et limites</a></li><li><a class="plain" href="aide/ethique-et-confidentialite.html">Éthique et confidentialité</a></li></ul></nav><main id="main" class="main">
 <article class="page page--wide">
-<header class="mhead"><div class="mhead-haut"><nav class="retour" aria-label="Retour"><a class="plain" href="index.html"><span aria-hidden="true">‹</span> Accueil</a></nav><p class="kicker">Psychologie de l&#x27;enfant et de l&#x27;adolescent</p></div><h1>Bibliographie</h1><p class="lead">Toutes les références citées dans les cours, avec leur DOI ou leur URL.</p></header>
-<div class="backbar lx-creux" id="backbar" hidden><a href="#" id="backlink">← Retour au texte</a><button type="button" class="x lx-touche lx-touche--petite" id="backx" aria-label="Masquer">×</button></div>
+<header class="mhead"><p class="kicker">Psychologie de l&#x27;enfant et de l&#x27;adolescent</p><h1>Bibliographie</h1><p class="lead">Toutes les références citées dans les cours, avec leur DOI ou leur URL.</p></header>
 <p>Les références sont classées par ordre alphabétique et peuvent être filtrées par type ou par mots. Chaque entrée indique où elle est citée dans les cours. Les étiquettes signalent les sources de presse, institutionnelles, associatives ou non encore évaluées par les pairs ; les méta-analyses sont signalées comme telles.</p>
 
 <p class="small">383 références.</p>
@@ -486,7 +497,7 @@
     <p class="lic">Contenu sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener license">CC BY-NC-SA 4.0</a> : partage et adaptation libres pour un usage non commercial, avec attribution et sous la même licence. Cet outil pédagogique ne remplace pas une consultation.</p>
     <nav class="pagenav" aria-label="Pages du site"><ul class="links"><li><a class="lx-touche lx-touche--sombre" href="index.html">Accueil</a></li><li><a class="lx-touche lx-touche--sombre" href="comprendre/index.html">Comprendre l&#x27;enfant</a></li><li><a class="lx-touche lx-touche--sombre" href="harcelement-scolaire/index.html">Harcèlement scolaire</a></li><li><a class="lx-touche lx-touche--sombre" href="aide/index.html">Trouver de l&#x27;aide</a></li><li><a class="lx-touche lx-touche--sombre" href="glossaire.html">Glossaire</a></li><li><a class="lx-touche lx-touche--sombre" href="references.html" aria-current="page">Bibliographie</a></li><li><a class="lx-touche lx-touche--sombre" href="aide/methode-et-limites.html">Méthode et limites</a></li><li><a class="lx-touche lx-touche--sombre" href="aide/ethique-et-confidentialite.html">Éthique et confidentialité</a></li></ul></nav>
     <p class="clear"><button type="button" class="lx-touche lx-touche--sombre" data-clear-data>Effacer mes données sur cet appareil</button> <span class="small">(progression, réglages, copie hors ligne)</span></p>
-    <p class="build">Version 2026-12-27.0727 · <a href="https://github.com/Thot586/Psychologie_de_l_enfant_et_de_l_adolescent" target="_blank" rel="noopener" class="plain">code source</a></p>
+    <p class="build">Version 2026-12-27.1259 · <a href="https://github.com/Thot586/Psychologie_de_l_enfant_et_de_l_adolescent" target="_blank" rel="noopener" class="plain">code source</a></p>
   </div>
 </footer>
 <nav class="bottombar lx-socle" id="bottombar" aria-label="Navigation rapide">
@@ -497,14 +508,13 @@
 </nav>
 <button type="button" class="totop lx-touche lx-touche--petite" id="totop" aria-label="Retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="pop lx-carte" id="pop" role="dialog" aria-label="Référence" aria-modal="false">
-  <button class="x lx-touche lx-touche--petite" id="popx" type="button" aria-label="Fermer">×</button>
-  <div class="pt">Référence</div>
+  <div class="fenetre-tete"><div class="pt">Référence</div><button class="lx-touche lx-touche--petite fenetre-fermer" id="popx" type="button">Fermer</button></div>
   <div id="popb"></div>
   <div class="pa"><a href="#" id="popsrc" target="_blank" rel="noopener">Ouvrir la source</a><a href="references.html" id="popbib">Voir dans la bibliographie</a></div>
 </div>
 <div class="sheet lx-carte" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
   <div class="grip" aria-hidden="true"></div>
-  <div class="sh"><span class="kind" id="sheetKind">Glossaire</span><button class="x lx-touche lx-touche--petite" id="sheetx" type="button" aria-label="Fermer et revenir à la lecture">×</button></div>
+  <div class="sh fenetre-tete"><span class="kind" id="sheetKind">Glossaire</span><button class="lx-touche lx-touche--petite fenetre-fermer" id="sheetx" type="button">Fermer</button></div>
   <div class="sb" id="sheetBody"><h2 id="sheetTitle"></h2></div>
   <div class="sf" id="sheetFoot"></div>
 </div>
@@ -512,6 +522,6 @@
 <script type="application/json" id="refs-data">{}</script>
 <script type="application/json" id="gloss-data">{}</script>
 <script type="application/json" id="ev-data" data-methode="aide/methode-et-limites.html">{}</script>
-<script type="module" src="assets/js/app.js?v=2026-12-27.0727"></script>
+<script type="module" src="assets/js/app.js?v=2026-12-27.1259"></script>
 </body>
 </html>

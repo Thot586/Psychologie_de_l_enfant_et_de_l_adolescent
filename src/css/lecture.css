@@ -19,13 +19,12 @@
   table { font-size: var(--fs-base); }
 
   /* ---------- en-tête, rail, fil d'Ariane, pied ---------- */
-  .brand { min-height: var(--tap); min-width: var(--tap); }
   .brand .t small { font-size: var(--fs-xs); }
   .brand .mark { font-size: 1.1875rem; }
   :is(#lx, .luxe) #searchBtn { display: none; }
   .search .ico { top: 12px; }
   .search .clr { width: var(--tap); height: var(--tap); top: 0; right: 0; }
-  .results { top: calc(50px + var(--barre-ecart)); }
+  .panneau { top: calc(50px + var(--barre-ecart)); }
   .results .r { min-height: var(--tap); }
   .results .r .sec { font-size: var(--fs-xs); }
   .results .r .sn, .results .empty { font-size: var(--fs-sm); }
@@ -68,20 +67,15 @@
   .segs div { min-width: 0; overflow-wrap: break-word; }
   textarea { max-width: 100%; min-width: 0; }
   .toc-step ol a.done .n::after { font-size: 1em; }
-  .pop { padding-right: 52px; }
   .pop .pa a, .tip .ta a, .ev-tip-l a { display: inline-flex; align-items: center; min-height: var(--tap); }
   .sheet .sb h2 { font-size: var(--fs-lg); }
-  .sheet .sf a, .backbar a { display: inline-flex; align-items: center; min-height: var(--tap); }
+  .sheet .sf a { display: inline-flex; align-items: center; min-height: var(--tap); }
   .gl-nav a, .gl-nav .off { min-width: var(--tap); height: var(--tap); }
   /* sous la barre du site, une seconde bande reste collée : une ancre s'arrête aussi sous elle */
   .gl-letter, .gl-entry { scroll-margin-top: 5.25rem; }
   /* au-delà du téléphone, les 26 lettres prennent 2 rangées */
   @media (min-width: 641px) { .gl-letter, .gl-entry { scroll-margin-top: 8.25rem; } }
   .age { scroll-margin-top: 6.25rem; }
-  body:has(.backbar:not([hidden])) .reflist li { scroll-margin-top: 5.25rem; }
-  /* avec le retour à la lecture, lui seul reste collé : les lettres se placent dessous et défilent */
-  body:has(.backbar:not([hidden])) .gl-nav { position: static; }
-  body:has(.backbar:not([hidden])) :is(.gl-letter, .gl-entry) { scroll-margin-top: 5.25rem; }
   .gl-entry h3 { font-size: var(--fs-md); }
   .two > * { min-width: 0; overflow-wrap: break-word; }
   .gl-entry .ext a { display: inline-flex; align-items: center; min-height: var(--tap); max-width: 100%; overflow-wrap: anywhere; }
@@ -107,6 +101,12 @@
   :is(#lx, .luxe) .figview button { font-size: var(--fs-sm); }
   .figview .fv-title, .figview .fv-niveau, .figview .fv-astuce { font-size: var(--fs-xs); }
   .figview .fv-stage { place-items: safe center; }
+}
+
+/* au téléphone, le titre de la figure prend sa ligne : « Fermer », écrit en entier, ne le coupe pas */
+@media screen and (max-width: 480px) {
+  .figview .fv-bar { flex-wrap: wrap; justify-content: flex-end; }
+  .figview .fv-bar .fv-title { flex: 1 1 100%; max-height: none; }
 }
 
 /* petit téléphone : le cadre se serre pour que le dessin étroit (280 de large) ne soit pas réduit */
@@ -135,11 +135,11 @@
   /* la recherche devient un bouton loupe qui ouvre le champ sous l'en-tête */
   :is(#lx, .luxe) #searchBtn { display: inline-flex; }
   .top .spacer { display: block; flex: 1 1 auto; }
-  .top .search { display: none; position: absolute; top: calc(100% + var(--barre-trait)); left: 0; right: 0; max-width: none; padding: 8px 12px; background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); }
+  .top .search { display: none; position: absolute; top: calc(100% + var(--barre-trait)); left: 0; right: 0; max-width: none; background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); }
   .top .search.open { display: block; }
-  .top .search .ico { left: 24px; top: 20px; }
-  .top .search .clr { top: 8px; right: 12px; }
-  .top .search .results { top: 100%; left: 8px; right: 8px; max-height: calc(100dvh - var(--barre-haut) - 140px); }
+  /* la tête, le champ et les résultats défilent ensemble ; la tête reste en haut */
+  :is(#lx, .luxe) .top .search .panneau.lx-carte { position: static; display: block; width: auto; max-height: calc(100dvh - var(--barre-haut) - 16px); padding: 0 12px 8px; border-radius: 0; box-shadow: none; animation: none; }
+  .panneau .fenetre-tete { padding-inline: 0; }
 }
 
 @media screen and (max-width: 640px) {
@@ -238,7 +238,7 @@
 @media screen and (min-width: 1024px) {
   html:is([data-type="module"], [data-type="page"]) .main { padding-top: var(--sp-3); }
   html:is([data-type="module"], [data-type="page"]) .mhead { margin-bottom: 8px; }
-  html:is([data-type="module"], [data-type="page"]) .mhead-haut { margin-bottom: 4px; }
+  html:is([data-type="module"], [data-type="page"]) :is(#lx, .luxe) .mhead .kicker.lx-plaque { margin-bottom: 4px; }
   html:is([data-type="module"], [data-type="page"]) .mhead .lead { margin-top: 8px; line-height: 1.45; }
   html:is([data-type="module"], [data-type="page"]) .mhead + .retenir { margin-top: 8px; padding-block: 10px; }
   html:is([data-type="module"], [data-type="page"]) .retenir .bt { margin-bottom: 4px; }
@@ -247,12 +247,7 @@
 @media screen and (max-width: 640px) {
   html:is([data-type="module"], [data-type="page"]) .main { padding-top: var(--barre-ecart); }
   html:is([data-type="module"], [data-type="page"]) .mhead { margin-bottom: 8px; }
-  html:is([data-type="module"], [data-type="page"]) .mhead-haut { margin-bottom: 4px; column-gap: 10px; }
-  /* le retour et l'étiquette restent sur la même rangée, au même milieu : le retour prend 2 lignes si la place manque */
-  html[data-type="module"] .mhead-haut { column-gap: 8px; }
-  html[data-type="module"] .mhead-haut .retour { flex: 1 1 0; min-width: min-content; max-width: max-content; }
-  html[data-type="module"] .mhead-haut .retour a { font-size: max(16px, 1rem); line-height: 1.2; }
-  :is(#lx, .luxe) .mhead .mhead-haut .kicker.lx-plaque { padding-inline: 8px; }
+  :is(#lx, .luxe) .mhead .kicker.lx-plaque { margin-bottom: 4px; padding-inline: 8px; }
   html:is([data-type="module"], [data-type="page"]) .mhead h1 { font-size: 1.5rem; line-height: 1.2; }
   html:is([data-type="module"], [data-type="page"]) .mhead .lead { margin-top: 4px; font-size: var(--fs-sm); line-height: 1.4; }
   html:is([data-type="module"], [data-type="page"]) .lead--haut { display: none; }

@@ -82,6 +82,7 @@ a.term:hover, a.term:focus-visible, a.term.is-open { background: var(--accent-so
 a.term.flash { animation: termflash 1.2s var(--ease); }
 @keyframes termflash { 0%, 60% { background: var(--accent-soft); box-shadow: 0 0 0 4px var(--accent-soft); } 100% { background: transparent; box-shadow: none; } }
 .tip { position: absolute; z-index: 90; max-width: min(340px, calc(100vw - 24px)); color: var(--ink); padding: 10px 13px; font-size: var(--fs-sm); line-height: 1.5; font-family: var(--font-sans); font-style: normal; animation: rise var(--dur-fast) var(--ease); }
+.tip .fenetre-tete .tt { margin: 0; }
 .tip .tt { display: block; font-weight: 700; margin-bottom: 3px; font-family: var(--font-titre); }
 .tip .ta { display: block; margin-top: 8px; }
 .tip .ta a { font-size: var(--fs-xs); font-weight: 600; }
@@ -90,12 +91,11 @@ a.term.flash { animation: termflash 1.2s var(--ease); }
 .cite-group { white-space: normal; }
 a.cite { color: var(--primary-2); text-decoration: none; border-bottom: 1px dotted var(--primary); cursor: pointer; transition: background-color var(--dur-fast) var(--ease); border-radius: 2px; }
 a.cite:hover, a.cite:focus-visible { background: var(--primary-tint); }
-.pop { position: absolute; z-index: 90; max-width: min(440px, calc(100vw - 24px)); padding: 12px 40px 12px 14px; font-size: var(--fs-sm); line-height: 1.5; display: none; }
+.pop { position: absolute; z-index: 90; width: max-content; max-width: min(440px, calc(100vw - 24px)); box-sizing: border-box; padding: 0 14px 12px; font-size: var(--fs-sm); line-height: 1.5; display: none; }
 .pop.open { display: block; animation: rise var(--dur-fast) var(--ease); }
-.pop .pt { font-size: 0.72rem; color: var(--ink-3); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+.pop .pt { font-size: 0.72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
 .pop .pa { display: flex; gap: 6px 14px; margin-top: 10px; flex-wrap: wrap; }
 .pop .pa a { font-size: var(--fs-xs); font-weight: 600; }
-.pop .x { position: absolute; right: 4px; top: 4px; font-size: 1.25rem; }
 
 /* ---------- références ---------- */
 .refs { margin-top: var(--sp-8); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
@@ -125,7 +125,6 @@ a.cite:hover, a.cite:focus-visible { background: var(--primary-tint); }
 .sheet .sb h2 { margin-top: 0; font-size: 1.25rem; }
 .sheet .sb p { max-width: none; }
 .sheet .sf { flex: none; padding: 10px 16px; border-top: 1px solid var(--line-2); display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: var(--fs-sm); }
-.sheet .x { font-size: 1.3rem; }
 .sheet .src { font-size: var(--fs-xs); color: var(--ink-2); margin-top: var(--sp-3); padding-top: var(--sp-2); border-top: 1px dashed var(--line); }
 @media (min-width: 1024px) {
   .sheet { left: auto; right: 0; top: var(--sous-barre); bottom: 0; width: min(440px, 40vw); max-height: none; transform: translateX(100%); }
@@ -134,15 +133,8 @@ a.cite:hover, a.cite:focus-visible { background: var(--primary-tint); }
 }
 
 /* Entre la barre et ce qui reste collé dessous, le fond de la page : aucune ligne de texte ne passe dans l'intervalle. */
-.backbar::before, .gl-nav::before, .agebar::before { content: ""; position: absolute; left: -2px; right: -2px; bottom: calc(100% + 1px); height: var(--barre-ecart); background: var(--paper); pointer-events: none; }
+.gl-nav::before, .agebar::before { content: ""; position: absolute; left: -2px; right: -2px; bottom: calc(100% + 1px); height: var(--barre-ecart); background: var(--paper); pointer-events: none; }
 
-/* retour à la lecture (page glossaire / bibliographie) */
-.backbar { position: sticky; top: calc(var(--barre-haut) + var(--barre-ecart)); z-index: calc(var(--barre-rang) - 1); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--r-md); padding: 8px 12px; margin: 0 0 var(--sp-4); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-sm); }
-.backbar a { font-weight: 700; text-decoration: none; color: var(--accent-ink); display: inline-flex; align-items: center; gap: 6px; }
-.backbar a:hover { text-decoration: underline; }
-:is(#lx, .luxe) .backbar { background: var(--accent-soft); }
-.backbar .x { font-size: 1.2rem; }
-.backbar[hidden] { display: none; }
 
 /* ---------- glossaire (page) ---------- */
 .gl-nav { position: sticky; top: calc(var(--barre-haut) + var(--barre-ecart)); z-index: calc(var(--barre-rang) - 2); margin: 0 0 var(--sp-4); }
@@ -393,7 +385,7 @@ details { border: 0; }
    La pastille devient cliquable ; la bulle reprend mot pour mot la légende de la page. */
 .ev[role="button"] { cursor: help; }
 .ev[role="button"]:hover, .ev[role="button"][aria-expanded="true"] { outline: 2px solid currentColor; outline-offset: 1px; }
-.ev-tip { max-width: min(340px, calc(100vw - 24px)); padding: 10px 13px; }
+.ev-tip { max-width: min(340px, calc(100vw - 24px)); padding: 2px 13px 10px; }
 .ev-tip p { margin: 0; max-width: none; }
 .ev-tip-t { margin-bottom: 6px; }
 .ev-tip-d { font-size: var(--fs-sm); color: var(--ink); line-height: 1.5; }

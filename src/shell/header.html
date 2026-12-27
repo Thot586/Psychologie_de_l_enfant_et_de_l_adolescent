@@ -1,21 +1,28 @@
 <header class="top lx-bande lx-bande--haut barre-fixe" id="top">
-  <button class="ibtn lx-touche lx-touche--sombre" id="menuBtn" type="button" aria-label="{{menu_label}}" aria-controls="rail" aria-expanded="false">
+  <a class="lx-touche lx-touche--sombre barre-accueil" href="{{root}}index.html"{{accueil_cur}}><span>Accueil</span></a>
+{{retour}}  <button class="ibtn lx-touche lx-touche--sombre" id="menuBtn" type="button" aria-label="{{menu_label}}" aria-controls="rail" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
-  <a class="brand plain" href="{{root}}index.html" aria-label="{{site_title}} : accueil">
+  <p class="brand">
     <span class="mark lx-medaillon" aria-hidden="true">Ψ</span>
     <span class="t">{{site_short}}<small>{{brand_sub}}</small></span>
-  </a>
+  </p>
   <nav class="nav-liens" aria-label="Pages principales"><ul>{{barre_links}}</ul></nav>
   <div class="spacer"></div>
   <button class="ibtn lx-touche lx-touche--sombre" id="searchBtn" type="button" aria-label="Rechercher dans le site" aria-controls="search" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
   </button>
   <div class="search" id="search" role="search">
-    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input class="lx-champ" type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher dans le site" autocomplete="off" data-index="{{root}}data/search-index.json" data-root="{{root}}">
-    <button class="clr" id="qclr" type="button" aria-label="Effacer la recherche">×</button>
-    <div class="results lx-carte" id="results" role="listbox" aria-label="Résultats de recherche"></div>
+    <div class="champ" id="champ">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="lx-champ" type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher dans le site" autocomplete="off" data-index="{{root}}data/search-index.json" data-root="{{root}}">
+      <button class="clr" id="qclr" type="button" aria-label="Effacer la recherche">×</button>
+    </div>
+    <div class="panneau lx-carte" id="panneau">
+      <div class="fenetre-tete"><h2 id="searchTitle">Recherche</h2><button type="button" class="lx-touche lx-touche--petite fenetre-info" aria-expanded="false" aria-controls="searchDit"><span>Qu’est-ce que c’est ?</span></button><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" id="searchClose">Fermer</button></div>
+      <p class="fenetre-dit" id="searchDit" hidden>La recherche lit tout le site. Écrivez un mot, puis touchez un résultat.</p>
+      <div class="results" id="results" role="listbox" aria-label="Résultats de recherche"></div>
+    </div>
   </div>
   <button class="ibtn lx-touche lx-touche--sombre" id="themeBtn" type="button" aria-label="Changer de thème" title="Thème clair ou sombre">
     <svg class="theme-glyph theme-glyph-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -25,8 +32,9 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="17" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></svg>
   </button>
 </header>
-<div class="settings lx-carte" id="settings" aria-label="Réglages de lecture">
-  <h2>Réglages</h2>
+<div class="settings lx-carte" id="settings" role="dialog" aria-labelledby="settingsTitle">
+  <div class="fenetre-tete"><h2 id="settingsTitle">Réglages</h2><button type="button" class="lx-touche lx-touche--petite fenetre-info" aria-expanded="false" aria-controls="settingsDit"><span>Qu’est-ce que c’est ?</span></button><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" id="settingsClose">Fermer</button></div>
+  <p class="fenetre-dit" id="settingsDit" hidden>Ici, vous réglez la taille du texte et la lecture. Vous pouvez aussi garder le site hors ligne ou effacer vos données.</p>
   <div class="row"><span>Taille du texte</span>
     <div class="seg" role="group" aria-label="Taille du texte">
       <button class="lx-touche lx-touche--petite" type="button" data-fs="s" aria-pressed="false">A−</button>
@@ -41,6 +49,7 @@
       <button class="lx-touche lx-touche--petite" type="button" data-reading="essentiel" aria-pressed="false">Essentiel</button>
     </div>
   </div>
+  <div class="row" id="themeRang" hidden><span>Thème clair ou sombre</span></div>
   <p class="small note-lecture">« Essentiel » masque les encadrés <em>Approfondir</em> (sources, chiffres exacts, méthode). Le texte principal reste complet.</p>
   <div class="row"><span>Hors ligne</span><button type="button" class="btn lx-touche lx-touche--petite" id="offlineBtn" hidden>Rendre disponible hors ligne</button><span class="small" id="offlineState"></span></div>
   <div class="row"><span>Mes données sur cet appareil</span><button type="button" class="btn lx-touche lx-touche--petite" id="clearData">Effacer</button></div>

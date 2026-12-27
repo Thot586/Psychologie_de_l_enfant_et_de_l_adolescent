@@ -9,6 +9,7 @@ const ilot = document.getElementById('ev-data');
 const NIVEAUX = ilot ? JSON.parse(ilot.textContent || '{}') : {};
 const METHODE = (ilot && ilot.dataset.methode) || '';
 let bulle = null;
+let fin = () => {};
 
 function classeNiveau(el) {
   return Array.from(el.classList).find((c) => c.startsWith('ev-') && NIVEAUX[c]);
@@ -16,6 +17,7 @@ function classeNiveau(el) {
 
 function fermer() {
   if (!bulle) return;
+  fin();
   const ouvrant = document.querySelector('.ev[aria-expanded="true"]');
   if (ouvrant) ouvrant.setAttribute('aria-expanded', 'false');
   bulle.remove();
@@ -23,7 +25,9 @@ function fermer() {
   removeEventListener('keydown', surTouche);
 }
 
-function surTouche(e) { if (e.key === 'Escape') { const o = document.querySelector('.ev[aria-expanded="true"]'); fermer(); if (o) o.focus(); } }
+/* fermée par une touche : le curseur revient à la pastille */
+function rendre() { const o = document.querySelector('.ev[aria-expanded="true"]'); fermer(); if (o) o.focus({ preventScroll: true }); }
+function surTouche(e) { if (e.key === 'Escape') rendre(); }
 
 function ouvrir(el) {
   const cle = classeNiveau(el);
@@ -34,7 +38,8 @@ function ouvrir(el) {
   bulle.className = 'tip ev-tip lx-carte';
   bulle.setAttribute('role', 'dialog');
   bulle.setAttribute('aria-label', `Niveau de preuve : ${n.label}`);
-  bulle.innerHTML = `<p class="ev-tip-t"><span class="ev ${cle}">${n.label}</span></p><p class="ev-tip-d"></p>`
+  bulle.innerHTML = `<div class="fenetre-tete"><p class="ev-tip-t"><span class="ev ${cle}">${n.label}</span></p>`
+    + '<button type="button" class="lx-touche lx-touche--petite fenetre-fermer">Fermer</button></div><p class="ev-tip-d"></p>'
     + (METHODE ? `<p class="ev-tip-l"><a href="${METHODE}#niveaux">Les six niveaux, et pourquoi</a></p>` : '');
   bulle.querySelector('.ev-tip-d').textContent = n.def;
   document.body.appendChild(bulle);
@@ -47,6 +52,9 @@ function ouvrir(el) {
   bulle.style.top = `${(dessous ? r.bottom + 8 : r.top - bulle.offsetHeight - 8) + scrollY}px`;
   el.setAttribute('aria-expanded', 'true');
   addEventListener('keydown', surTouche);
+  bulle.querySelector('.fenetre-fermer').addEventListener('click', rendre);
+  bulle.querySelector('.fenetre-fermer').focus({ preventScroll: true });
+  if (window.peaOnFerme) fin = window.peaOnFerme(rendre);
 }
 
 document.addEventListener('click', (e) => {
