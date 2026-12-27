@@ -808,10 +808,16 @@ def render_rail(page):
         tete = tete_menu('Menu', 'Ce menu mène aux cours, au glossaire et aux autres pages du site.')
         return f'<nav class="rail" id="rail" aria-label="Menu du site">{tete}<ul class="rail-site">{site_links(page, MENU)}</ul></nav>'
     out = [f'<nav class="rail" id="rail" aria-label="Sommaire du cours">',
-           tete_menu('Sommaire', 'Le sommaire mène aux modules du cours et aux pages du site. Touchez un nom pour l’ouvrir.'),
+           tete_menu('Sommaire', 'Choisissez un passage de la page ou un autre module du cours.'),
            f'<ul class="rail-site rail-site--cours" aria-label="Pages principales">{site_links(page, BARRE)}</ul>',
            f'<div class="rail-head"><a href="{rel(page["out"], sess["slug"] + "/index.html")}">{esc(sess["title"])}<small>{esc(sess["date_label"])}</small></a></div>',
-           '<ol class="rail-steps">']
+           ]
+    if page.get('_h2s'):
+        out.append('<div class="rail-toc" id="toc"><p class="toc-h">Dans cette page</p><ol>')
+        for hid, txt in page['_h2s']:
+            out.append(f'<li><a href="#{esc(hid)}">{esc(txt)}</a></li>')
+        out.append('</ol></div>')
+    out.append('<ol class="rail-steps">')
     for st in sess['steps']:
         out.append(f'<li class="rail-step"><div class="step-title"><span class="step-key lx-medaillon">{esc(st["key"])}</span><span>{esc(st["title"])}</span></div><ol>')
         for slug in st['modules']:
@@ -821,11 +827,6 @@ def render_rail(page):
             out.append(f'<li><a class="mod{cur}" href="{rel(page["out"], m["out"])}" data-page="{esc(m["out"])}"{aria}><span class="n">{m["num"]}</span><span>{esc(m["short"])}</span></a></li>')
         out.append('</ol></li>')
     out.append('</ol>')
-    if page.get('_h2s'):
-        out.append('<div class="rail-toc" id="toc"><p class="toc-h">Dans cette page</p><ol>')
-        for hid, txt in page['_h2s']:
-            out.append(f'<li><a href="#{esc(hid)}">{esc(txt)}</a></li>')
-        out.append('</ol></div>')
     n = len(sess['_modules'])
     pos = f'Module {page["num"]} sur {n}' if page['type'] == 'module' else esc(page['title'])
     out.append(f'<div class="rail-foot"><div id="ptxt" aria-live="polite">{pos}</div><div class="pbar lx-piste"><i class="lx-plein" id="pfill"></i></div><div id="pdone">0 module consulté</div>')
@@ -988,7 +989,7 @@ def wrap(page, content, refs_used, gloss_used):
         'theme_light': S['theme_color_light'], 'theme_dark': S['theme_color_dark'], 'root': root, 'build_id': BUILD_ID, 'body_class': body_class,
     })
     header = fill(read(SHELL / 'header.html'), {'root': root, 'site_title': esc(S['title']), 'site_short': esc(S['short_title']), 'brand_sub': esc(page['session']['short_title'] if page['session'] else 'Outils pédagogiques'),
-                                             'menu_label': 'Ouvrir le sommaire' if page['session'] else 'Ouvrir le menu', 'barre_links': site_links(page, BARRE),
+                                             'menu_label': 'Plan du cours' if page['session'] else 'Menu du site', 'menu_texte': 'Plan' if page['session'] else 'Menu', 'barre_links': site_links(page, BARRE),
                                              'retour': render_retour(page), 'accueil_cur': ' aria-current="page"' if page['type'] == 'hub' else ''})
     refs_json = json.dumps({k: {'apa': r['apa7'], 'url': r.get('url', ''), 'short': short_cite(r)} for k, r in refs_used.items()}, ensure_ascii=False)
     def gloss_source(g):

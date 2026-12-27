@@ -1,7 +1,7 @@
 <header class="top lx-bande lx-bande--haut barre-fixe" id="top">
   <a class="lx-touche lx-touche--sombre barre-accueil" href="{{root}}index.html"{{accueil_cur}}><span>Accueil</span></a>
 {{retour}}  <button class="ibtn lx-touche lx-touche--sombre" id="menuBtn" type="button" aria-label="{{menu_label}}" aria-controls="rail" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>{{menu_texte}}</span>
   </button>
   <p class="brand">
     <span class="mark lx-medaillon" aria-hidden="true">Ψ</span>
@@ -20,7 +20,7 @@
     </div>
     <div class="panneau lx-carte" id="panneau">
       <div class="fenetre-tete"><h2 id="searchTitle">Recherche</h2><button type="button" class="lx-touche lx-touche--petite fenetre-info" aria-expanded="false" aria-controls="searchDit"><span>Qu’est-ce que c’est ?</span></button><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" id="searchClose">Fermer</button></div>
-      <p class="fenetre-dit" id="searchDit" hidden>La recherche lit tout le site. Écrivez un mot, puis touchez un résultat.</p>
+      <p class="fenetre-dit" id="searchDit" hidden>Saisissez quelques mots, puis choisissez un résultat pour l’ouvrir.</p>
       <div class="results" id="results" role="listbox" aria-label="Résultats de recherche"></div>
     </div>
   </div>
