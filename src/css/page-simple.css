@@ -6,11 +6,12 @@ body.luxe>main{margin:auto;max-width:min(560px,calc(100% - 32px))}
 .top{margin-bottom:16px}
 body.luxe{padding-bottom:16px}
 /* la barre du site, sans ses outils : la marque partout, les 4 liens quand ils tiennent (la carte les redit dessous) */
-.top{display:flex;align-items:center;gap:16px;min-height:max(56px,3.5rem);padding:0 12px}
+.top{display:flex;align-items:center;gap:12px;min-height:max(56px,3.5rem);padding:0 12px}
 :is(#lx,.luxe) .top.lx-bande{background-color:var(--lx-petrole-fonce)}
 :is(#lx,.luxe) .top a{display:inline-flex;align-items:center;min-height:44px;color:var(--lx-encre-bande);text-decoration:none;white-space:nowrap}
 :is(#lx,.luxe) .top a:hover{text-decoration:underline}
-.brand{gap:8px;font-weight:700}
+:is(#lx,.luxe) .top :is(.barre-accueil,.barre-retour){flex:none;justify-content:center;margin:0 0 5px;height:44px}
+.brand{display:flex;align-items:center;gap:8px;margin:0;min-width:0;color:var(--lx-encre-bande);font-weight:700;white-space:nowrap;overflow:hidden}
 .top .lx-medaillon{width:36px;height:36px}
 .top nav{display:none}
 .top ul{display:flex;gap:18px;margin:0;padding:0;list-style:none}

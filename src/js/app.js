@@ -15,15 +15,21 @@ const pref = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* stockage indisponible */ } },
   del(k) { try { localStorage.removeItem(k); } catch { /* ignore */ } },
 };
-const sstore = {
-  get(k, d = null) { try { const v = sessionStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } },
-};
 const ROOT = ($('#q') && $('#q').dataset.root) || '';
 const PAGE = root.dataset.page || '';
 const SESSION = root.dataset.session || '';
 const TYPE = root.dataset.type || '';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V = (($('script[src*="app.js"]') || {}).src || '').split('v=')[1] || '';
+
+/* ---------- geste « retour » du téléphone ----------
+   quandOnFerme du socle. L'adresse importée est celle de la balise de la page, version comprise : sinon le module
+   serait chargé 2 fois et « i » s'ouvrirait puis se refermerait. */
+let quandOnFerme = () => () => {};
+import(`../../vendor/socle/naviguer.js${V ? '?v=' + V : ''}`).then((m) => { quandOnFerme = m.quandOnFerme; }).catch(() => { /* sans lui, Échap et « Fermer » restent */ });
+window.peaOnFerme = (ferme) => quandOnFerme(ferme);
+/* un panneau refermé oublie son « i » : naviguer.js écoute « close », que seul un <dialog> envoie de lui-même */
+const replie = (el) => el.dispatchEvent(new Event('close'));
 
 /* ---------- bandeaux : un seul à la fois, file d'attente ---------- */
 const bannerQueue = [];
@@ -50,7 +56,7 @@ function pumpBanner() {
     el.appendChild(btn);
   }
   const x = document.createElement('button');
-  x.type = 'button'; x.className = 'x lx-touche lx-touche--petite'; x.setAttribute('aria-label', 'Fermer'); x.textContent = '×';
+  x.type = 'button'; x.className = 'x lx-touche lx-touche--petite fenetre-fermer'; x.textContent = 'Fermer';
   x.addEventListener('click', hide);
   el.appendChild(x);
   el.classList.add('show');
@@ -104,14 +110,28 @@ addEventListener('storage', (e) => {
 /* ---------- réglages ---------- */
 const settings = $('#settings');
 const settingsBtn = $('#settingsBtn');
-function closeSettings() { if (settings) { settings.classList.remove('open'); settingsBtn.setAttribute('aria-expanded', 'false'); } }
+let finSettings = () => {};
+/* le curseur revient à la touche, sauf si le geste l'a déjà posé ailleurs (un champ, un lien) */
+const rendre = (panneau, touche) => { const a = document.activeElement; if (touche && (!a || a === document.body || panneau.contains(a))) touche.focus({ preventScroll: true }); };
+function closeSettings() {
+  if (!settings || !settings.classList.contains('open')) return;
+  finSettings();
+  rendre(settings, settingsBtn);
+  settings.classList.remove('open');
+  settingsBtn.setAttribute('aria-expanded', 'false');
+  replie(settings);
+}
 if (settings && settingsBtn) {
   settingsBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    const open = settings.classList.toggle('open');
-    settingsBtn.setAttribute('aria-expanded', String(open));
-    if (open) $('button', settings).focus();
+    if (settings.classList.contains('open')) { closeSettings(); return; }
+    setSearch(false); closeRail();                // jamais une fenêtre par-dessus une autre
+    settings.classList.add('open');
+    settingsBtn.setAttribute('aria-expanded', 'true');
+    finSettings = quandOnFerme(closeSettings);
+    $('.fenetre-fermer', settings).focus();
   });
+  $('#settingsClose').addEventListener('click', closeSettings);
   document.addEventListener('click', (e) => { if (settings.classList.contains('open') && !e.target.closest('#settings') && !e.target.closest('#settingsBtn')) closeSettings(); });
   const paint = () => {
     $$('[data-fs]', settings).forEach((b) => b.setAttribute('aria-pressed', String((root.dataset.fs || '') === b.dataset.fs)));
@@ -164,27 +184,34 @@ if (location.hash) { settleHash(); window.addEventListener('load', settleHash); 
 const rail = $('#rail');
 const scrim = $('#scrim');
 const menuBtn = $('#menuBtn');
-let railPushed = false;
-function openRail() {
+let finRail = () => {};
+let ouvreur = null;
+const railOuvert = () => !!rail && rail.classList.contains('open');
+function openRail(touche) {
   if (!rail) return;
+  setSearch(false);
+  ouvreur = touche;
   rail.classList.add('open'); scrim && scrim.classList.add('open');
   menuBtn && menuBtn.setAttribute('aria-expanded', 'true');
-  if (!railPushed) { history.pushState({ pea: 'rail' }, ''); railPushed = true; }
-  const cur = $('.rail a.cur', rail) || $('a', rail);
+  finRail = quandOnFerme(() => closeRail());
+  const cur = $('a.mod.cur', rail) || $('a', rail);
   cur && cur.focus({ preventScroll: true });
 }
-function closeRail(fromPop) {
-  if (!rail || !rail.classList.contains('open')) return;
+/* garder : un lien du tiroir a été suivi, le curseur part avec lui */
+function closeRail(garder) {
+  if (!railOuvert()) return;
+  finRail();
+  if (!garder) rendre(rail, ouvreur);
   rail.classList.remove('open'); scrim && scrim.classList.remove('open');
   menuBtn && menuBtn.setAttribute('aria-expanded', 'false');
-  if (railPushed && !fromPop) history.back();
-  railPushed = false;
-  menuBtn && menuBtn.focus({ preventScroll: true });
+  replie(rail);
 }
-menuBtn && menuBtn.addEventListener('click', () => (rail && rail.classList.contains('open') ? closeRail() : openRail()));
-$('#bbMenu') && $('#bbMenu').addEventListener('click', () => (rail && rail.classList.contains('open') ? closeRail() : openRail()));
+[menuBtn, $('#bbMenu')].forEach((b) => b && b.addEventListener('click', () => (railOuvert() ? closeRail() : openRail(b))));
+if (rail) {
+  $('#railClose') && $('#railClose').addEventListener('click', () => closeRail());
+  rail.addEventListener('click', (e) => { if (e.target.closest('a[href]')) closeRail(true); });
+}
 scrim && scrim.addEventListener('click', () => { closeRail(); document.dispatchEvent(new CustomEvent('pea:scrim')); });
-window.addEventListener('popstate', () => { if (rail && rail.classList.contains('open')) { railPushed = false; closeRail(true); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeRail(); closeSettings(); } });
 
 /* ---------- reprise : la progression d'avant les 3 cours, reportée sous les nouveaux noms ----------
@@ -316,39 +343,6 @@ function flashHash() {
 window.addEventListener('hashchange', flashHash);
 if (location.hash) setTimeout(flashHash, 200);
 
-/* ---------- retour à la lecture (pages glossaire et bibliographie) ---------- */
-const backbar = $('#backbar');
-if (backbar) {
-  const params = new URLSearchParams(location.search);
-  const ret = sstore.get('readingReturn');
-  const from = params.get('de') || (ret && ret.url);
-  if (from) {
-    const a = $('#backlink');
-    a.href = from;
-    a.textContent = '← Retour à votre lecture' + (ret && ret.title ? ' : ' + ret.title : '');
-    backbar.hidden = false;
-    a.addEventListener('click', (e) => {
-      if (ret && ret.url && (ret.url === from || from.indexOf(ret.url.split('#')[0]) >= 0)) {
-        e.preventDefault();
-        sstore.set('readingRestore', { y: ret.y, term: ret.term, ref: ret.ref });
-        location.href = ret.url;
-      }
-    });
-    $('#backx').addEventListener('click', () => { backbar.hidden = true; });
-  }
-}
-const restore = sstore.get('readingRestore');
-if (restore) {
-  try { sessionStorage.removeItem('readingRestore'); } catch { /* ignore */ }
-  window.addEventListener('load', () => {
-    if (typeof restore.y === 'number') window.scrollTo({ top: restore.y, behavior: 'auto' });
-    const sel = restore.term ? `a.term[data-term="${restore.term}"]` : restore.ref ? `a.cite[data-ref="${restore.ref}"]` : null;
-    const el = sel && $(sel);
-    if (el) { el.classList.add('flash'); el.focus({ preventScroll: true }); setTimeout(() => el.classList.remove('flash'), 1400); }
-  });
-}
-window.peaRemember = (extra) => sstore.set('readingReturn', { url: location.pathname + location.hash, title: document.title.split(' · ')[0], y: window.scrollY, ...extra });
-
 /* ---------- lettre active du glossaire ---------- */
 const glnav = $('.gl-nav');
 if (glnav && 'IntersectionObserver' in window) {
@@ -374,8 +368,6 @@ if (reflist) {
 }
 
 /* ---------- chargement conditionnel ---------- */
-const script = $('script[src*="app.js"]');
-const V = script ? (script.src.split('v=')[1] || '') : '';
 const imp = (name) => import(`./${name}.js${V ? '?v=' + V : ''}`).catch((e) => console.warn('module ' + name, e));
 if ($('a.term') || $('#gloss-data')) imp('glossary');
 if ($('a.cite')) imp('cite');
@@ -385,21 +377,51 @@ if ($('figure.fig .fig-box')) imp('figview');
 if ($('#ev-data') && $('.ev')) imp('evidence');
 if ($('.wiz[data-start]')) imp('wizard');
 if ($('[data-sort], [data-sim], [data-compare], [data-radar], [data-engagement], .agebar')) imp('interactives');
-/* ---------- recherche au téléphone : la loupe ouvre le champ sous l'en-tête ---------- */
+/* ---------- barre trop étroite (écran de 280 px, texte très agrandi) : le thème passe dans les réglages ----------
+   La largeur se compte en rem, avec le texte tel qu'il est affiché. */
+const barre = $('#top');
+const themeRang = $('#themeRang');
+function rangerTheme() {
+  if (!barre || !themeRang || !themeBtn) return;
+  const serre = barre.clientWidth < 18.5 * parseFloat(getComputedStyle(root).fontSize);
+  if (serre === barre.classList.contains('top--serre')) return;
+  barre.classList.toggle('top--serre', serre);
+  themeRang.hidden = !serre;
+  if (serre) themeRang.appendChild(themeBtn); else $('#settingsBtn').before(themeBtn);
+}
+rangerTheme();
+addEventListener('resize', rangerTheme, { passive: true });
+/* le texte agrandi ne change pas la largeur de la barre, seulement sa hauteur */
+if (barre && 'ResizeObserver' in window) new ResizeObserver(rangerTheme).observe(barre);
+
+/* ---------- recherche au téléphone : la loupe ouvre le champ sous l'en-tête ----------
+   La fenêtre réunit la tête, le champ et les résultats : le champ y entre au téléphone, et revient dans la barre
+   sur un écran large, où seuls les résultats font une fenêtre (search.js). */
 const searchBox = $('#search');
 const searchBtn = $('#searchBtn');
+const champ = $('#champ');
+let finSearch = () => {};
+const searchOpen = () => !!searchBox && searchBox.classList.contains('open');
 function setSearch(open) {
-  if (!searchBox || !searchBtn) return;
+  if (!searchBox || !searchBtn || open === searchOpen()) return;
   searchBox.classList.toggle('open', open);
   searchBtn.setAttribute('aria-expanded', String(open));
-  if (open) { closeSettings(); $('#q').focus(); }
-  else { const r = $('#results'); r && r.classList.remove('open'); }
+  if (open) { closeSettings(); closeRail(); finSearch = quandOnFerme(() => setSearch(false)); $('#q').focus(); }
+  else {
+    finSearch(); rendre(searchBox, searchBtn);
+    const r = $('#results'); r && r.classList.remove('open');
+    replie(searchBox);
+  }
 }
-const searchOpen = () => !!searchBox && searchBox.classList.contains('open');
-if (searchBox && searchBtn) {
+if (searchBox && searchBtn && champ) {
+  const etroit = matchMedia('(max-width: 959.98px)');
+  const ranger = () => { if (etroit.matches) $('#results').before(champ); else { setSearch(false); $('#panneau').before(champ); } };
+  ranger();
+  etroit.addEventListener('change', ranger);
   searchBtn.addEventListener('click', () => setSearch(!searchOpen()));
-  // Échap dans le champ ferme le panneau et rend la main à la loupe
-  $('#q').addEventListener('keydown', (e) => { if (e.key === 'Escape' && searchOpen()) { setSearch(false); searchBtn.focus(); } });
+  $('#searchClose').addEventListener('click', () => setSearch(false));
+  // Échap ferme le panneau et rend la main à la loupe
+  searchBox.addEventListener('keydown', (e) => { if (e.key === 'Escape' && searchOpen()) setSearch(false); });
   document.addEventListener('click', (e) => { if (searchOpen() && (e.target.closest('.results a') || !e.target.closest('#search, #searchBtn'))) setSearch(false); });
   searchBox.addEventListener('focusout', (e) => { const n = e.relatedTarget; if (searchOpen() && n && n !== searchBtn && !searchBox.contains(n)) setSearch(false); });
 }

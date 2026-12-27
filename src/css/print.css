@@ -7,7 +7,7 @@
   @page { margin: 1.4cm; }
   html { font-size: 11pt; scroll-padding-top: 0; }
   html, body { background: #fff !important; color: #111 !important; }
-  .top, .rail, .scrim, .bottombar, .banner, .totop, .settings, .search, .pop, .sheet, .backbar, .skip, .pager, .retour, .lead--bas, .wtools, .foot .clear, .gl-nav, .agebar, .chips { display: none !important; }
+  .top, .rail, .scrim, .bottombar, .banner, .totop, .settings, .search, .pop, .sheet, .skip, .pager, .lead--bas, .wtools, .foot .clear, .gl-nav, .agebar, .chips { display: none !important; }
   .wrap { padding-top: 0; display: block; }
   .main { margin: 0 !important; padding: 0 !important; }
   .page, .page.has-margin { max-width: none; padding: 0; }
@@ -21,7 +21,7 @@
   .ev, .tag { border: 1px solid #666; background: #fff !important; color: #111 !important; }
   a { color: #111 !important; text-decoration: none; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #555; word-break: break-all; }
-  a.term::after, a.cite::after, .reflist a::after, .pager a::after, .retour a::after { content: none; }
+  a.term::after, a.cite::after, .reflist a::after, .pager a::after { content: none; }
   a.term { text-decoration: underline dotted #666; }
   a.cite { border-bottom: 0; }
   .reflist li { font-size: 9.5pt; line-height: 1.4; border-bottom: 1px dotted #ccc; }

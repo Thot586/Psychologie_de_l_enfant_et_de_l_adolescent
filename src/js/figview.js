@@ -2,8 +2,7 @@
 
    Le dessin est un SVG ou une mise en page HTML : l'un et l'autre s'agrandissent sans flou.
    On clone la figure sans la déplacer : la page garde la sienne pendant l'affichage.
-   Fermeture : le bouton, Échap, ou le bouton retour d'Android. L'ouverture pose une entrée
-   d'historique, comme le panneau du glossaire, pour que le geste habituel referme la vue. */
+   Fermeture : « Fermer », Échap, ou le geste « retour » d'Android (quandOnFerme du socle). */
 
 const PALIERS = [1, 1.5, 2, 3, 4, 6];
 const MIN = PALIERS[0];
@@ -18,12 +17,12 @@ function construire() {
   d.setAttribute('role', 'dialog');
   d.setAttribute('aria-modal', 'true');
   d.setAttribute('aria-label', 'Figure en plein écran');
-  d.innerHTML = `<div class="fv-bar">
+  d.innerHTML = `<div class="fv-bar fenetre-tete">
       <p class="fv-title" id="fv-title"></p>
       <button type="button" class="fv-moins lx-touche lx-touche--petite" aria-label="Réduire">−</button>
       <span class="fv-niveau" aria-live="polite"></span>
       <button type="button" class="fv-plus lx-touche lx-touche--petite" aria-label="Grossir">+</button>
-      <button type="button" class="fv-close lx-touche lx-touche--petite" aria-label="Fermer le plein écran">✕</button>
+      <button type="button" class="fv-close lx-touche lx-touche--petite fenetre-fermer">Fermer</button>
     </div>
     <div class="fv-stage" tabindex="0"><p class="fv-astuce" hidden>Tournez votre téléphone : cette figure est plus large que haute.</p></div>
     <p class="fv-note"></p>`;
@@ -152,25 +151,21 @@ function ouvrir(figure) {
   scene.focus();
   if (!html && !deux && !image) paysage(svg);
   addEventListener('keydown', clavier);
-  // le bouton retour d'Android referme la vue au lieu de quitter la page
-  history.pushState({ figview: true }, '');
-  addEventListener('popstate', surRetour);
+  // le geste « retour » d'Android referme la vue au lieu de quitter la page
+  if (window.peaOnFerme) etat.fin = window.peaOnFerme(fermer);
 }
 
-function surRetour() { if (vue && !vue.hidden) fermer(true); }
-
-function fermer(depuisHistorique) {
+function fermer() {
   if (!vue || vue.hidden) return;
+  if (etat && etat.fin) etat.fin();
   vue.hidden = true;
   const sv = vue.querySelector('.fv-stage > :not(.fv-astuce)');
   if (sv) sv.remove();
   document.body.classList.remove('fv-open');
   removeEventListener('keydown', clavier);
-  removeEventListener('popstate', surRetour);
   if (etat && etat.tourne) { try { screen.orientation.unlock(); } catch { /* non supporté */ } }
   if (document.fullscreenElement) { try { document.exitFullscreen(); } catch { /* ignore */ } }
   vue.querySelector('.fv-astuce').hidden = true;
-  if (!depuisHistorique && history.state && history.state.figview) history.back();
   if (etat && etat.depuis && etat.depuis.focus) etat.depuis.focus();
   etat = null;
 }

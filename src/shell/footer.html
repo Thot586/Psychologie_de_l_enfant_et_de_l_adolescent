@@ -16,14 +16,13 @@
 </nav>
 <button type="button" class="totop lx-touche lx-touche--petite" id="totop" aria-label="Retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="pop lx-carte" id="pop" role="dialog" aria-label="Référence" aria-modal="false">
-  <button class="x lx-touche lx-touche--petite" id="popx" type="button" aria-label="Fermer">×</button>
-  <div class="pt">Référence</div>
+  <div class="fenetre-tete"><div class="pt">Référence</div><button class="lx-touche lx-touche--petite fenetre-fermer" id="popx" type="button">Fermer</button></div>
   <div id="popb"></div>
   <div class="pa"><a href="#" id="popsrc" target="_blank" rel="noopener">Ouvrir la source</a><a href="{{root}}references.html" id="popbib">Voir dans la bibliographie</a></div>
 </div>
 <div class="sheet lx-carte" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
   <div class="grip" aria-hidden="true"></div>
-  <div class="sh"><span class="kind" id="sheetKind">Glossaire</span><button class="x lx-touche lx-touche--petite" id="sheetx" type="button" aria-label="Fermer et revenir à la lecture">×</button></div>
+  <div class="sh fenetre-tete"><span class="kind" id="sheetKind">Glossaire</span><button class="lx-touche lx-touche--petite fenetre-fermer" id="sheetx" type="button">Fermer</button></div>
   <div class="sb" id="sheetBody"><h2 id="sheetTitle"></h2></div>
   <div class="sf" id="sheetFoot"></div>
 </div>

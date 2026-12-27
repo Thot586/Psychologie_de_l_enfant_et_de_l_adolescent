@@ -41,7 +41,16 @@ function snippet(item, words) {
   words.forEach((w) => { if (w.length < 2) return; const re = new RegExp('(' + w.split('').map((ch) => ({ a: '[aàáâä]', e: '[eèéêë]', i: '[iìíîï]', o: '[oòóôö]', u: '[uùúûü]', c: '[cç]', "'": "['’]" }[ch] || ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))).join('') + ')', 'gi'); s = s.replace(re, '<mark>$1</mark>'); });
   return s;
 }
-function close() { results.classList.remove('open'); active = -1; }
+let fin = () => {};
+let muet = false;
+function close() { fin(); results.classList.remove('open'); active = -1; if (!box.classList.contains('open')) box.dispatchEvent(new Event('close')); }   // « close » : naviguer.js referme le « i »
+/* Ouvre les résultats. Au téléphone, le geste « retour » est déjà pris par la fenêtre qui les porte. */
+function open() {
+  if (!results.classList.contains('open') && !box.classList.contains('open') && window.peaOnFerme) fin = window.peaOnFerme(close);
+  results.classList.add('open');
+}
+/* Le curseur revient au champ sans rouvrir ce qu'on vient de fermer. */
+function reviens() { muet = true; q.focus(); muet = false; }
 function pageHref(item) { return (item.local ? '' : ROOT) + item.p + (item.s ? '#' + item.s : ''); }
 async function run() {
   const raw = q.value.trim();
@@ -59,28 +68,29 @@ async function run() {
   scored.sort((a, b) => b[0] - a[0]);
   hits = scored.slice(0, 40).map((x) => x[1]);
   active = -1;
-  if (!hits.length) { results.innerHTML = `<div class="empty">Aucun résultat pour « ${esc(raw)} ». Essayez un autre mot : un nom d'auteur, un chiffre, un terme du glossaire.</div>`; results.classList.add('open'); return; }
+  if (!hits.length) { results.innerHTML = `<div class="empty">Aucun résultat pour « ${esc(raw)} ». Essayez un autre mot : un nom d'auteur, un chiffre, un terme du glossaire.</div>`; open(); return; }
   let html = `<div class="rh">${hits.length} résultat${hits.length > 1 ? 's' : ''}${scored.length > 40 ? ' (40 premiers affichés)' : ''}</div>`;
   hits.forEach((it, i) => { html += `<a class="r" role="option" href="${esc(pageHref(it))}" data-i="${i}"><span class="sec">${it.c && it.c !== it.t ? esc(it.c) + ' › ' : ''}${esc(it.t)}${it.sh && it.sh !== it.t ? ' › ' + esc(it.sh) : ''}</span><span class="sn">${snippet(it, words)}</span></a>`; });
   results.innerHTML = html;
-  results.classList.add('open');
+  open();
 }
 let t;
 q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 140); });
-q.addEventListener('focus', () => { if (q.value.trim().length >= 2) run(); });
+q.addEventListener('focus', () => { if (!muet && q.value.trim().length >= 2) run(); });
 q.addEventListener('keydown', (e) => {
   const items = $$('.r', results);
   if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); active = Math.min(items.length - 1, active + 1); items[active].focus(); }
   else if (e.key === 'Enter' && items.length) { e.preventDefault(); items[Math.max(0, active)].click(); }
-  else if (e.key === 'Escape') { if (q.value) { q.value = ''; box.classList.remove('has'); } close(); q.blur(); }
+  else if (e.key === 'Escape') { if (q.value) { q.value = ''; box.classList.remove('has'); } close(); }
 });
 results.addEventListener('keydown', (e) => {
   const items = $$('.r', results); const cur = items.indexOf(document.activeElement);
   if (e.key === 'ArrowDown') { e.preventDefault(); (items[cur + 1] || items[0]).focus(); }
   else if (e.key === 'ArrowUp') { e.preventDefault(); if (cur <= 0) q.focus(); else items[cur - 1].focus(); }
-  else if (e.key === 'Escape') { close(); q.focus(); }
+  else if (e.key === 'Escape') { close(); reviens(); }
 });
 results.addEventListener('click', () => setTimeout(close, 50));
 clr.addEventListener('click', () => { q.value = ''; box.classList.remove('has'); close(); q.focus(); });
 document.addEventListener('click', (e) => { if (!e.target.closest('#search')) close(); });
+$('#searchClose').addEventListener('click', () => { const large = !box.classList.contains('open') && results.classList.contains('open'); close(); if (large) reviens(); });
 if (q.value.trim().length >= 2) run();

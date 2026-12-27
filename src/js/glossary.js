@@ -10,23 +10,36 @@ const coarse = matchMedia('(pointer: coarse)').matches;
 let tip = null;
 let tipFor = null;
 let sheetOpener = null;
-let sheetPushed = false;
+let finSheet = () => {};
+let finTip = () => {};
+let muet = false;                       // le curseur revient au mot sans rouvrir sa bulle
 
 /* ---------- infobulle ---------- */
-function hideTip() { if (tip) { tip.remove(); tip = null; } if (tipFor) { tipFor.classList.remove('is-open'); tipFor.removeAttribute('aria-describedby'); tipFor = null; } }
+function hideTip() { finTip(); if (tip) { tip.remove(); tip = null; } if (tipFor) { tipFor.classList.remove('is-open'); tipFor.removeAttribute('aria-describedby'); tipFor = null; } }
 function showTip(el) {
   hideTip();
   const def = el.dataset.def;
   if (!def) return;
   tip = document.createElement('div');
-  tip.className = 'tip lx-carte'; tip.id = 'tip'; tip.setAttribute('role', 'tooltip');
+  tip.className = 'tip lx-carte'; tip.id = 'tip'; tip.setAttribute('role', coarse ? 'dialog' : 'tooltip');
   const t = document.createElement('span'); t.className = 'tt'; t.textContent = (DATA[el.dataset.term] && DATA[el.dataset.term].terme) || el.textContent;
   const d = document.createElement('span'); d.textContent = def;
   const a = document.createElement('span'); a.className = 'ta';
   const link = document.createElement('a'); link.href = el.getAttribute('href'); link.textContent = 'Définition complète →';
   link.addEventListener('click', (e) => { e.preventDefault(); openSheet(el); });
   a.appendChild(link);
-  tip.append(t, d, a);
+  /* au doigt, la bulle reste ouverte : elle porte « Fermer ». À la souris, elle part avec le pointeur. */
+  if (coarse) {
+    const tete = document.createElement('div'); tete.className = 'fenetre-tete';
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'lx-touche lx-touche--petite fenetre-fermer'; x.textContent = 'Fermer';
+    x.addEventListener('click', () => { hideTip(); muet = true; el.focus({ preventScroll: true }); muet = false; });
+    tip.setAttribute('aria-label', t.textContent);
+    tete.append(t, x);
+    tip.append(tete, d, a);
+    finTip = window.peaOnFerme ? window.peaOnFerme(hideTip) : finTip;
+  } else {
+    tip.append(t, d, a);
+  }
   document.body.appendChild(tip);
   el.setAttribute('aria-describedby', 'tip');
   el.classList.add('is-open');
@@ -56,7 +69,7 @@ function renderEntry(id) {
   if (g.source && (g.source.citation || g.source.texte)) {
     const src = document.createElement('p'); src.className = 'src';
     src.textContent = 'Source : ' + (g.source.citation || g.source.texte);
-    if (g.source.refId) { const a = document.createElement('a'); a.href = rootPath() + 'references.html#ref-' + g.source.refId; a.textContent = ' (voir la référence)'; a.addEventListener('click', () => window.peaRemember && window.peaRemember({ term: id })); src.appendChild(a); }
+    if (g.source.refId) { const a = document.createElement('a'); a.href = rootPath() + 'references.html#ref-' + g.source.refId; a.textContent = ' (voir la référence)'; src.appendChild(a); }
     body.appendChild(src);
   }
   if (g.voirAussi && g.voirAussi.length) {
@@ -72,37 +85,36 @@ function renderEntry(id) {
   }
   (g.liens || []).forEach((l) => { const a = document.createElement('a'); a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = l.label; foot.appendChild(a); });
   const full = document.createElement('a'); full.href = rootPath() + 'glossaire.html#' + id; full.textContent = 'Ouvrir la page glossaire';
-  full.addEventListener('click', () => window.peaRemember && window.peaRemember({ term: id }));
   foot.appendChild(full);
 }
 function rootPath() { const q = $('#q'); return (q && q.dataset.root) || ''; }
 function openSheet(el) {
   const id = el.dataset.term;
-  if (!DATA[id] || !sheet) { window.peaRemember && window.peaRemember({ term: id }); location.href = el.getAttribute('href'); return; }
+  if (!DATA[id] || !sheet) { location.href = el.getAttribute('href'); return; }
   hideTip();
   sheetOpener = el;
   $('#sheetKind').textContent = 'Glossaire';
   renderEntry(id);
   sheet.classList.add('open');
   scrim && scrim.classList.add('open');
-  if (!sheetPushed) { history.pushState({ pea: 'sheet' }, ''); sheetPushed = true; }
+  finSheet = window.peaOnFerme ? window.peaOnFerme(() => closeSheet()) : finSheet;
   document.body.style.overflow = 'hidden';
   setTimeout(() => sheet.focus(), 50);
 }
-export function closeSheet(fromPop) {
+export function closeSheet() {
   if (!sheet || !sheet.classList.contains('open')) return;
+  finSheet();
   sheet.classList.remove('open');
   scrim && scrim.classList.remove('open');
   document.body.style.overflow = '';
-  if (sheetPushed && !fromPop) history.back();
-  sheetPushed = false;
-  if (sheetOpener) { sheetOpener.classList.add('flash'); sheetOpener.focus({ preventScroll: true }); setTimeout(() => sheetOpener && sheetOpener.classList.remove('flash'), 1300); }
+  if (sheetOpener) { sheetOpener.classList.add('flash'); muet = true; sheetOpener.focus({ preventScroll: true }); muet = false; setTimeout(() => sheetOpener && sheetOpener.classList.remove('flash'), 1300); }
   sheetOpener = null;
 }
 window.peaCloseSheet = closeSheet;
 if (sheet) {
   $('#sheetx').addEventListener('click', () => closeSheet());
-  window.addEventListener('popstate', () => { if (sheet.classList.contains('open')) { sheetPushed = false; closeSheet(true); } });
+  // un lien suivi dans la feuille la ferme : au retour, la page est telle qu'on l'a quittée
+  sheet.addEventListener('click', (e) => { const a = e.target.closest('a[href]'); if (a && !e.defaultPrevented && a.target !== '_blank') closeSheet(); });
   document.addEventListener('pea:scrim', () => closeSheet());
   sheet.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { e.preventDefault(); closeSheet(); }
@@ -121,7 +133,7 @@ if (sheet) {
 /* ---------- événements sur les termes ---------- */
 document.addEventListener('mouseover', (e) => { if (coarse) return; const el = e.target.closest('a.term'); if (el && el !== tipFor) showTip(el); });
 document.addEventListener('mouseout', (e) => { if (coarse) return; const el = e.target.closest('a.term'); if (el && !(e.relatedTarget && (e.relatedTarget.closest('#tip') || e.relatedTarget === el))) setTimeout(() => { if (tip && !tip.matches(':hover') && tipFor === el && !el.matches(':hover')) hideTip(); }, 120); });
-document.addEventListener('focusin', (e) => { const el = e.target.closest('a.term'); if (el) showTip(el); else if (!e.target.closest('#tip')) hideTip(); });
+document.addEventListener('focusin', (e) => { const el = e.target.closest('a.term'); if (el) { if (!muet) showTip(el); } else if (!e.target.closest('#tip')) hideTip(); });
 document.addEventListener('click', (e) => {
   const el = e.target.closest('a.term');
   if (el) {
