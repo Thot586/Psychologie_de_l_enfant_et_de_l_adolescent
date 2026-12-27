@@ -1,11 +1,23 @@
-:root{color-scheme:light dark;--paper:#F7F3EC;--ink:#1E2433;--ink-2:#4B5364;--line:#E3DDD2;--primary:#3B4B8C;--surface:#FFFDF9}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#14161C;--ink:#ECE6DA;--ink-2:#BDB7AB;--line:#2C303B;--primary:#A5AEEA;--surface:#1C1F27}}
-:root[data-theme="dark"]{--paper:#14161C;--ink:#ECE6DA;--ink-2:#BDB7AB;--line:#2C303B;--primary:#A5AEEA;--surface:#1C1F27}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:'Public Sans','Segoe UI',system-ui,sans-serif;line-height:1.6;display:grid;min-height:100vh;place-items:center;padding:24px}
-.card{max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px}
-h1{font-family:Literata,Georgia,serif;font-size:1.6rem;margin:0 0 10px;line-height:1.25}
-p{color:var(--ink-2);margin:0 0 12px}
-a{color:var(--primary)}
-.links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px}
-.auteur { margin-top: 16px; font-size: .85rem; }
-@media screen{p,li{font-size:1.1875rem}.auteur{font-size:max(16px,1rem)}.links a{display:inline-flex;align-items:center;min-height:44px}}
+/* Pages sans script : 404, hors ligne et anciennes adresses. La carte, les touches, les polices et les couleurs
+   viennent du socle (vendor/socle), qui suit le thème de l'appareil ; ne reste ici que la mise en place. */
+body.luxe{margin:0;min-height:100vh;display:flex;flex-direction:column}
+.card{box-sizing:border-box;max-width:560px;padding:26px 28px}
+body.luxe>main{margin:auto;max-width:min(560px,calc(100% - 32px))}
+.top{margin-bottom:16px}
+body.luxe{padding-bottom:16px}
+/* la barre du site, sans ses outils : la marque partout, les 4 liens quand ils tiennent (la carte les redit dessous) */
+.top{display:flex;align-items:center;gap:16px;min-height:max(56px,3.5rem);padding:0 12px}
+:is(#lx,.luxe) .top.lx-bande{background-color:var(--lx-petrole-fonce)}
+:is(#lx,.luxe) .top a{display:inline-flex;align-items:center;min-height:44px;color:var(--lx-encre-bande);text-decoration:none;white-space:nowrap}
+:is(#lx,.luxe) .top a:hover{text-decoration:underline}
+.brand{gap:8px;font-weight:700}
+.top .lx-medaillon{width:36px;height:36px}
+.top nav{display:none}
+.top ul{display:flex;gap:18px;margin:0;padding:0;list-style:none}
+@media screen and (min-width:46rem){.top nav{display:block}}
+@media print{.top{display:none}}
+h1{font-size:1.6rem;margin:0 0 10px}
+p{margin:0 0 12px}
+.links{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:18px}
+.auteur{margin-top:12px}
+@media screen{:is(#lx,.luxe) .links .lx-touche{margin:0 0 12px}.auteur{font-size:max(16px,.95rem)}}

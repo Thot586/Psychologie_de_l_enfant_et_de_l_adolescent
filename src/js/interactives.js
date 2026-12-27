@@ -47,7 +47,7 @@ $$('[data-sim]').forEach((sim) => {
       const r = $(`[data-r="${b.dataset.c}"]`, t);
       r.hidden = false;
       if (b.dataset.good === 'true') { good += 1; b.classList.add('ok'); } else { b.classList.add('ko'); }
-      const next = document.createElement('button'); next.type = 'button'; next.className = 'btn s'; next.textContent = n + 1 < turns.length - 1 ? 'Tour suivant →' : 'Voir le bilan →';
+      const next = document.createElement('button'); next.type = 'button'; next.className = 'btn lx-touche lx-touche--petite'; next.textContent = n + 1 < turns.length - 1 ? 'Tour suivant →' : 'Voir le bilan →';
       next.style.marginTop = '8px';
       next.addEventListener('click', () => { i = n + 1; show(i); });
       r.appendChild(next);

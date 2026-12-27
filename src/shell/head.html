@@ -19,10 +19,17 @@
 <link rel="icon" href="{{root}}assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{root}}assets/icons/icon-192.png">
 <link rel="manifest" href="{{root}}manifest.webmanifest">
-<link rel="preload" href="{{root}}assets/fonts/public-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{root}}assets/fonts/literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{root}}vendor/socle/polices/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{root}}vendor/socle/polices/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}vendor/socle/polices/polices.css?v={{build_id}}">
+<link rel="stylesheet" href="{{root}}vendor/socle/jetons.css?v={{build_id}}">
+<link rel="stylesheet" href="{{root}}vendor/socle/base.css?v={{build_id}}">
+<link rel="stylesheet" href="{{root}}vendor/socle/luxe.css?v={{build_id}}">
+<link rel="stylesheet" href="{{root}}vendor/socle/luxe-nuit.css?v={{build_id}}">
+<link rel="stylesheet" href="{{root}}vendor/socle/barre.css?v={{build_id}}">
 <link rel="stylesheet" href="{{root}}assets/css/styles.css?v={{build_id}}">
 <script src="{{root}}assets/js/boot.js?v={{build_id}}"></script>
+<script type="module" src="{{root}}vendor/socle/barre.js?v={{build_id}}"></script>
 <!-- généré par scripts/build.py ({{build_id}}) : ne pas éditer, modifier src/ et data/ puis relancer le build -->
 </head>
 <body class="{{body_class}}">

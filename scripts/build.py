@@ -74,7 +74,9 @@ for _r in REFS:
     for _a in _r.get('aliases', []):
         REFS_BY_KEY.setdefault(_a, _r)
 
-CSS_ORDER = ['fonts.css', 'tokens.css', 'base.css', 'layout.css', 'components.css', 'figures.css', 'lecture.css', 'illustrations.css', 'print.css']
+# Feuilles du socle commun (vendor/socle, copie vérifiée à ne pas modifier), chargées avant celle du site.
+SOCLE_CSS = ['polices/polices.css', 'jetons.css', 'base.css', 'luxe.css', 'luxe-nuit.css', 'barre.css']
+CSS_ORDER = ['tokens.css', 'base.css', 'layout.css', 'components.css', 'figures.css', 'lecture.css', 'illustrations.css', 'print.css']
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'use', 'stop'}
 NO_GLOSS_TAGS = {'h1', 'h2', 'h3', 'h4', 'a', 'button', 'figure', 'svg', 'code', 'pre', 'script', 'style', 'summary', 'label', 'option', 'title', 'desc'}
 NO_GLOSS_CLASS = {'no-gloss', 'mhead', 'refs', 'say', 'cite-group', 'kicker', 'objectifs'}
@@ -304,7 +306,7 @@ def expand_figures(body, page):
 
     def bloc(name, classes, n, svg, title, visible, source=''):
         # Le bouton d'agrandissement se pose sur la ligne de légende, jamais sur le dessin.
-        agrandir = ('<button type="button" class="fig-zoom" title="Agrandir" aria-label="Agrandir la figure ' + esc(title or str(n))
+        agrandir = ('<button type="button" class="fig-zoom lx-touche lx-touche--petite" title="Agrandir" aria-label="Agrandir la figure ' + esc(title or str(n))
                     + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M4 15v5h5M20 9V4h-5"/></svg></button>')
         cap = (f'<figcaption class="fig-cap"><span class="fig-lib"><span class="fig-n">Figure&nbsp;{n}</span>'
                f'<span class="fig-t">{esc(title)}</span></span>{agrandir}</figcaption>') if title else ''
@@ -315,7 +317,7 @@ def expand_figures(body, page):
         note = (f'<p class="fig-note"><span class="fig-note-l">Note.</span> {esc(visible)}{(" " + src) if src else ""}</p>'
                 if (visible or src) else '')
         return (f'<figure class="fig {classes}" id="fig-{slugify(name)}" data-fig-n="{n}">{cap}'
-                f'<div class="fig-box">{svg}{"" if title else agrandir}</div>{note}</figure>')
+                f'<div class="fig-box lx-carte">{svg}{"" if title else agrandir}</div>{note}</figure>')
 
     def marker(m):
         name = m.group(1).strip()
@@ -337,7 +339,7 @@ def expand_figures(body, page):
         if svg is None:
             err(f'{page["out"]} : figure introuvable « {name} »')
             return m.group(0)
-        return f'<figure{attrs} data-fig-n="{prochain(name)}"><div class="fig-box">{svg}</div>{inner}</figure>'
+        return f'<figure{attrs} data-fig-n="{prochain(name)}"><div class="fig-box lx-carte">{svg}</div>{inner}</figure>'
     body = re.sub(r'<figure((?:\s[^>]*)?\sdata-figure="[^"]+"[^>]*)>(.*?)</figure>', explicit, body, flags=re.S)
 
     def appel(m):
@@ -370,17 +372,17 @@ def render_quiz(page):
     out.append('<p class="qprog" id="qprog" aria-live="polite" hidden></p>')
     out.append('<noscript><style>.qz .fb{display:block}.qz .fb::before{content:"Réponse : ";font-weight:700}.qz .qo button .w{display:block}</style></noscript>')
     for i, it in enumerate(qs):
-        kind = f'<span class="qk">{esc(kinds.get(it.get("kind", ""), ""))}</span>' if it.get('kind') in kinds else ''
-        out.append(f'<div class="qz" data-q="{i}" data-a="{it["a"]}"><p class="qn">Question {i + 1} sur {len(qs)}{kind}</p><p class="qq">{it["q"]}</p><ul class="qo">')
+        kind = f'<span class="qk lx-plaque">{esc(kinds.get(it.get("kind", ""), ""))}</span>' if it.get('kind') in kinds else ''
+        out.append(f'<div class="qz lx-carte" data-q="{i}" data-a="{it["a"]}"><p class="qn">Question {i + 1} sur {len(qs)}{kind}</p><p class="qq">{it["q"]}</p><ul class="qo">')
         whys = it.get('why') or []
         for j, opt in enumerate(it['o']):
             w = f'<span class="w">{whys[j]}</span>' if j < len(whys) and whys[j] else ''
-            out.append(f'<li><button type="button" data-i="{j}"><span class="l" aria-hidden="true">{letters[j]}</span><span class="ot">{opt}{w}</span></button></li>')
+            out.append(f'<li><button type="button" class="lx-choix" data-i="{j}"><span class="l" aria-hidden="true">{letters[j]}</span><span class="ot">{opt}{w}</span></button></li>')
         sec = it.get('section') or ''
         link = f' <a href="#{esc(sec)}" class="qsec">Revoir la section</a>' if sec else ''
-        out.append(f'</ul><div class="fb">{it["x"]}{link}</div></div>')
-    out.append('<div class="score" id="score" aria-live="polite"></div>')
-    out.append('<p class="wtools"><button type="button" class="lnk" data-quiz-reset hidden>Recommencer le quiz</button></p>')
+        out.append(f'</ul><div class="fb lx-creux">{it["x"]}{link}</div></div>')
+    out.append('<div class="score lx-creux" id="score" aria-live="polite"></div>')
+    out.append('<p class="wtools"><button type="button" class="lx-touche lx-touche--petite" data-quiz-reset hidden>Recommencer le quiz</button></p>')
     out.append('</section>')
     return chr(10).join(out)
 
@@ -391,7 +393,7 @@ def render_wizard(page):
         return ''
     start = WIZARD.get('start')
     nodes = WIZARD.get('nodes', {})
-    out = [f'<div class="wiz" id="wiz" data-start="{esc(start)}" aria-label="Assistant de repérage">']
+    out = [f'<div class="wiz lx-carte" id="wiz" data-start="{esc(start)}" aria-label="Assistant de repérage">']
     if WIZARD.get('intro'):
         out.append(f'<p class="small">{WIZARD["intro"]}</p>')
     n = 0
@@ -400,12 +402,12 @@ def render_wizard(page):
             n += 1
             out.append(f'<div class="wnode" id="w-{esc(key)}" data-node="{esc(key)}" data-label="Question {n}"><p class="wq">{node["q"]}</p><ul class="wo">')
             for label, nxt in node['o']:
-                out.append(f'<li><a href="#w-{esc(nxt)}" data-next="{esc(nxt)}">{label}</a></li>')
+                out.append(f'<li><a class="lx-choix" href="#w-{esc(nxt)}" data-next="{esc(nxt)}">{label}</a></li>')
             out.append('</ul></div>')
         else:
-            urg = ' urg' if node.get('urg') else ''
-            out.append(f'<div class="wnode" id="w-{esc(key)}" data-node="{esc(key)}" data-label="Conclusion"><div class="wout{urg}">{node["t"]}</div></div>')
-    out.append('<p class="wtrail" id="wtrail" aria-live="polite"></p><div class="wtools"><button type="button" class="lnk" id="wreset" hidden>Recommencer</button></div></div>')
+            urg = ' urg lx-creux--garde' if node.get('urg') else ''
+            out.append(f'<div class="wnode" id="w-{esc(key)}" data-node="{esc(key)}" data-label="Conclusion"><div class="wout lx-creux{urg}">{node["t"]}</div></div>')
+    out.append('<p class="wtrail" id="wtrail" aria-live="polite"></p><div class="wtools"><button type="button" class="lx-touche lx-touche--petite" id="wreset" hidden>Recommencer</button></div></div>')
     return '\n'.join(out)
 
 
@@ -449,9 +451,9 @@ def render_sort(key, page):
     if d.get('intro'):
         out.append(f'<p>{d["intro"]}</p>')
     for i, it in enumerate(d['items']):
-        out.append(f'<div class="item" data-a="{it["a"]}"><p class="sit">{i + 1}. {it["sit"]}</p><div class="opts">')
+        out.append(f'<div class="item lx-carte" data-a="{it["a"]}"><p class="sit">{i + 1}. {it["sit"]}</p><div class="opts">')
         for j, o in enumerate(d['options']):
-            out.append(f'<button type="button" data-i="{j}">{esc(o)}</button>')
+            out.append(f'<button type="button" class="lx-choix" data-i="{j}">{esc(o)}</button>')
         crit = it.get('crit')
         segs = ''
         if crit:
@@ -466,19 +468,19 @@ def render_simulator(key, page):
     if not d:
         err(f'{page["out"]} : simulateur inconnu « {key} »')
         return ''
-    out = [f'<div class="wiz sim" data-sim="{esc(key)}">']
+    out = [f'<div class="wiz sim lx-carte" data-sim="{esc(key)}">']
     if d.get('intro'):
         out.append(f'<p class="small">{d["intro"]}</p>')
     for i, t in enumerate(d['turns']):
         out.append(f'<div class="wnode" data-turn="{i}" data-label="Tour {i + 1}"><p class="wq">{t["prompt"]}</p><ul class="wo">')
         for j, c in enumerate(t['choices']):
-            out.append(f'<li><button type="button" data-c="{j}" data-good="{str(bool(c.get("good"))).lower()}">{c["text"]}</button></li>')
+            out.append(f'<li><button type="button" class="lx-choix" data-c="{j}" data-good="{str(bool(c.get("good"))).lower()}">{c["text"]}</button></li>')
         out.append('</ul><div class="reactions">')
         for j, c in enumerate(t['choices']):
-            out.append(f'<div class="wout{"" if c.get("good") else " urg"}" data-r="{j}" hidden><b>{esc(c["text"])}</b> {c["reaction"]}</div>')
+            out.append(f'<div class="wout lx-creux{"" if c.get("good") else " urg lx-creux--garde"}" data-r="{j}" hidden><b>{esc(c["text"])}</b> {c["reaction"]}</div>')
         out.append('</div></div>')
-    out.append(f'<div class="wnode" data-turn="end" data-label="Bilan"><div class="wout">{d.get("end", "")}</div></div>')
-    out.append('<div class="wtools"><button type="button" class="lnk" data-sim-reset hidden>Recommencer</button></div></div>')
+    out.append(f'<div class="wnode" data-turn="end" data-label="Bilan"><div class="wout lx-creux">{d.get("end", "")}</div></div>')
+    out.append('<div class="wtools"><button type="button" class="lx-touche lx-touche--petite" data-sim-reset hidden>Recommencer</button></div></div>')
     return '\n'.join(out)
 
 
@@ -507,7 +509,7 @@ def render_kicker(page):
         texte = f'Étape {page["step"]} · Module {page["num"]}'
     else:
         texte = f'{sess["date_label"]} · {nombre(len(sess["_modules"]), "module")} en {nombre(len(sess["steps"]), "étape")}'
-    return f'<p class="kicker">{esc(texte)}</p>'
+    return f'<p class="kicker lx-plaque">{esc(texte)}</p>'
 
 
 def render_quiz_steps(page):
@@ -771,15 +773,37 @@ def validate_body(page, body):
 
 
 # ------------------------------------------------------------------ coquille
+# Les liens de la barre fixe : les mêmes et à la même place sur toutes les pages.
+BARRE = [('comprendre/index.html', 'Comprendre'), ('harcelement-scolaire/index.html', 'Harcèlement'),
+         ('aide/index.html', "Trouver de l'aide"), ('glossaire.html', 'Glossaire')]
+# Le menu des pages qui ne sont pas dans un cours.
+MENU = [('index.html', 'Accueil')] + BARRE + [('references.html', 'Bibliographie'), (METHODE, 'Méthode et limites'),
+                                              (ETHIQUE, 'Éthique et confidentialité')]
+
+
+def site_links(page, liens):
+    """La page ouverte porte aria-current="page" ; le cours où l'on est, aria-current="true"."""
+    out = []
+    for target, label in liens:
+        cur = ''
+        if target == page['out']:
+            cur = ' aria-current="page"'
+        elif page['session'] and target == f'{page["session"]["slug"]}/index.html':
+            cur = ' aria-current="true"'
+        out.append(f'<li><a class="plain" href="{rel(page["out"], target)}"{cur}>{esc(label)}</a></li>')
+    return ''.join(out)
+
+
 def render_rail(page):
     sess = page['session']
     if not sess:
-        return ''
+        return f'<nav class="rail" id="rail" aria-label="Menu du site"><ul class="rail-site">{site_links(page, MENU)}</ul></nav>'
     out = [f'<nav class="rail" id="rail" aria-label="Sommaire du cours">',
+           f'<ul class="rail-site rail-site--cours" aria-label="Pages principales">{site_links(page, BARRE)}</ul>',
            f'<div class="rail-head"><a href="{rel(page["out"], sess["slug"] + "/index.html")}">{esc(sess["title"])}<small>{esc(sess["date_label"])}</small></a></div>',
            '<ol class="rail-steps">']
     for st in sess['steps']:
-        out.append(f'<li class="rail-step"><div class="step-title"><span class="step-key">{esc(st["key"])}</span><span>{esc(st["title"])}</span></div><ol>')
+        out.append(f'<li class="rail-step"><div class="step-title"><span class="step-key lx-medaillon">{esc(st["key"])}</span><span>{esc(st["title"])}</span></div><ol>')
         for slug in st['modules']:
             m = next(p for p in sess['_seq'] if p['slug'] == slug)
             cur = ' cur' if m['slug'] == page['slug'] else ''
@@ -794,38 +818,68 @@ def render_rail(page):
         out.append('</ol></div>')
     n = len(sess['_modules'])
     pos = f'Module {page["num"]} sur {n}' if page['type'] == 'module' else esc(page['title'])
-    out.append(f'<div class="rail-foot"><div id="ptxt" aria-live="polite">{pos}</div><div class="pbar"><i id="pfill"></i></div><div id="pdone">0 module consulté</div>')
+    out.append(f'<div class="rail-foot"><div id="ptxt" aria-live="polite">{pos}</div><div class="pbar lx-piste"><i class="lx-plein" id="pfill"></i></div><div id="pdone">0 module consulté</div>')
     links = [(rel(page['out'], f'{sess["slug"]}/index.html'), 'Sommaire'), (rel(page['out'], 'index.html'), 'Tous les cours'), (rel(page['out'], 'glossaire.html'), 'Glossaire'),
              (rel(page['out'], 'references.html'), 'Bibliographie'), (rel(page['out'], METHODE), 'Méthode et limites'), (rel(page['out'], ETHIQUE), 'Éthique')]
     out.append('<div class="rail-links">' + ''.join(f'<a href="{h}">{t}</a>' for h, t in links) + '</div></div></nav>')
     return '\n'.join(out)
 
 
-def render_crumb(page):
+def render_retour(page):
+    """Une seule ligne vers le niveau au-dessus. Sur ordinateur, le sommaire de gauche la remplace."""
     if page['type'] == 'hub':
         return ''
-    items = [(rel(page['out'], 'index.html'), 'Accueil')]
     sess = page['session']
-    if sess:
-        if page['type'] == 'session-index':
-            items.append((None, sess['short_title']))
-        else:
-            items.append((rel(page['out'], f'{sess["slug"]}/index.html'), sess['short_title']))
-            if page['type'] == 'module':
-                st = sess['_step_of'].get(page['slug'])
-                if st:
-                    items.append((rel(page['out'], f'{sess["slug"]}/index.html') + f'#etape-{st["key"].lower()}', f'Étape {st["key"]} · {st["title"]}'))
-                items.append((None, f'Module {page["num"]}'))
-            else:
-                items.append((None, page['title']))
+    if sess and page['type'] != 'session-index':
+        cible, nom = f'{sess["slug"]}/index.html', sess['short_title']
     else:
-        items.append((None, page['title']))
-    parts = []
-    for i, (href, label) in enumerate(items):
-        if i:
-            parts.append('<span class="sep" aria-hidden="true">›</span>')
-        parts.append(f'<a href="{href}">{esc(label)}</a>' if href else f'<span aria-current="page">{esc(label)}</span>')
-    return '<nav class="crumb" aria-label="Fil d\'Ariane">' + ''.join(parts) + '</nav>'
+        cible, nom = 'index.html', 'Accueil'
+    return (f'<nav class="retour" aria-label="Retour"><a class="plain" href="{rel(page["out"], cible)}">'
+            f'<span aria-hidden="true">‹</span> {esc(nom)}</a></nav>')
+
+
+def poser_retour(content, retour):
+    """Le retour et l'étiquette de la page partagent la première ligne du titre."""
+    if not retour:
+        return content
+    tete = re.compile(r'<header class="mhead">\s*(<p class="kicker[^"]*">.*?</p>)?', re.S)
+    if not tete.search(content):
+        return retour + content
+    return tete.sub(lambda m: f'<header class="mhead"><div class="mhead-haut">{retour}{m.group(1) or ""}</div>', content, count=1)
+
+
+# Au-delà, l'introduction dépasse 4 lignes sur un téléphone : elle passe alors après « Ce que je retiens ».
+INTRO_COURTE = 155
+# Au-delà, les 2 premiers points ne tiennent pas sur un téléphone à 19 px : l'encadré passe à 17 px.
+POINTS_LONGS = 700
+
+
+def serrer_points(content):
+    box = re.search(r'<div class="box retenir[^"]*">(.*?)</div>', content, re.S)
+    points = re.findall(r'<li[^>]*>(.*?)</li>', box.group(1), re.S)[:2] if box else []
+    if sum(len(strip_tags(p)) for p in points) <= POINTS_LONGS:
+        return content
+    return content.replace('<div class="box retenir', '<div class="box retenir retenir--long', 1)
+
+
+def intro_au_telephone(content):
+    """L'introduction longue est écrite aux deux places ; la feuille de styles n'en montre qu'une, si bien que
+    l'ordre lu et l'ordre du clavier restent celui de l'écran."""
+    intro = re.search(r'<p class="lead">(.*?)</p>', content, re.S)
+    debut = content.find('<div class="box retenir')
+    if not intro or debut < intro.end():
+        return content
+    # « Sécurité d'abord » avant l'encadré : il reste en tête, serré au téléphone, et l'introduction passe après,
+    # quelle que soit sa longueur. La phrase qui prévient du sujet reste avant.
+    entre = content[intro.end():debut]
+    securite = 'class="box safety' in entre
+    if not securite and (entre.strip() != '</header>' or len(strip_tags(intro.group(1))) <= INTRO_COURTE):
+        return content
+    fin = content.index('</div>', debut) + len('</div>')
+    assert '<div' not in content[debut + 4:fin], 'encadré « Ce que je retiens » avec un bloc imbriqué'
+    return (content[:intro.start()] + f'<p class="lead lead--haut">{intro.group(1)}</p>'
+            + content[intro.end():fin].replace('class="box safety', 'class="box safety safety--tete')
+            + f'<p class="lead lead--bas">{intro.group(1)}</p>' + content[fin:])
 
 
 def page_label(p):
@@ -842,9 +896,9 @@ def render_pager(page):
         return ''
     out = ['<nav class="pager" aria-label="Navigation entre les pages">']
     if prev:
-        out.append(f'<a class="prev" href="{rel(page["out"], prev["out"])}" rel="prev"><small>← Précédent · {esc(page_label(prev))}</small><span class="pt">{esc(prev["title"])}</span></a>')
+        out.append(f'<a class="prev lx-carte lx-carte--touche" href="{rel(page["out"], prev["out"])}" rel="prev"><small>← Précédent · {esc(page_label(prev))}</small><span class="pt">{esc(prev["title"])}</span></a>')
     if nxt:
-        out.append(f'<a class="next" href="{rel(page["out"], nxt["out"])}" rel="next"><small>Suivant · {esc(page_label(nxt))} →</small><span class="pt">{esc(nxt["title"])}</span></a>')
+        out.append(f'<a class="next lx-carte lx-carte--touche" href="{rel(page["out"], nxt["out"])}" rel="next"><small>Suivant · {esc(page_label(nxt))} →</small><span class="pt">{esc(nxt["title"])}</span></a>')
     out.append('</nav>')
     return '\n'.join(out)
 
@@ -853,8 +907,8 @@ def bottom_link(page, target, kind):
     ico = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>' if kind == 'prev' else '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
     label = 'Précédent' if kind == 'prev' else 'Suivant'
     if not target:
-        return f'<a href="#" aria-disabled="true" tabindex="-1">{ico}{label}</a>'
-    return f'<a href="{rel(page["out"], target["out"])}" rel="{kind}">{ico}{label}</a>'
+        return f'<a class="lx-touche lx-touche--petite" href="#" aria-disabled="true" tabindex="-1">{ico}{label}</a>'
+    return f'<a class="lx-touche lx-touche--petite" href="{rel(page["out"], target["out"])}" rel="{kind}">{ico}{label}</a>'
 
 
 def shared_links(page):
@@ -864,21 +918,44 @@ def shared_links(page):
                                                   (METHODE, 'Méthode et limites'), (ETHIQUE, 'Éthique et confidentialité')]
 
 
-def nav_items(page):
+def nav_items(page, variante='petite'):
     out = []
     for target, label in shared_links(page):
         cur = ' aria-current="page"' if target == page['out'] else ''
-        out.append(f'<li><a href="{rel(page["out"], target)}"{cur}>{esc(label)}</a></li>')
+        out.append(f'<li><a class="lx-touche lx-touche--{variante}" href="{rel(page["out"], target)}"{cur}>{esc(label)}</a></li>')
     return ''.join(out)
 
 
 def footer_links(page):
-    return nav_items(page)
+    return nav_items(page, 'sombre')
 
 
 def render_pagenav(page):
     """Barre de pages, pour un corps qui la demande (marqueur pagenav)."""
     return f'<nav class="pagenav" aria-label="Pages du site"><ul class="links">{nav_items(page)}</ul></nav>'
+
+
+def habiller(html):
+    """Donne aux blocs du corps les classes en relief du socle (vendor/socle/luxe.css)."""
+    def classes(m):
+        balise, avant, cl = m.group(1), m.group(2), m.group(3).split()
+        plus = []
+        if 'box' in cl:
+            plus = ['lx-creux'] + (['lx-creux--garde'] if {'warn', 'safety'} & set(cl) else [])
+        elif 'deep' in cl and balise == 'aside':
+            plus = ['lx-creux']
+        elif 'card' in cl or 'age' in cl or cl == ['k']:
+            plus = ['lx-carte']
+        elif 'door' in cl:
+            plus = ['lx-carte', 'lx-carte--touche']
+        elif 'agebar' in cl:
+            plus = ['lx-plateau']
+        elif balise == 'a' and cl in (['a1'], ['a2'], ['a3'], ['a4']):
+            plus = ['lx-onglet']
+        return f'<{balise}{avant}class="{" ".join(cl + plus)}"' if plus else m.group(0)
+    html = re.sub(r'<(aside|div|a|section|nav)\b([^>]*?\s)class="([^"]*)"', classes, html)
+    # les images d'une suite d'étapes sont posées dans une niche
+    return re.sub(r'<ol class="steps steps-img">.*?</ol>', lambda m: m.group(0).replace('<img ', '<img class="lx-niche lx-niche--petite" '), html, flags=re.S)
 
 
 def title_tag(page):
@@ -904,16 +981,17 @@ def fix_heading_order(html_fragment):
 
 
 def wrap(page, content, refs_used, gloss_used):
-    content = fix_heading_order(content)
+    content = poser_retour(serrer_points(intro_au_telephone(habiller(fix_heading_order(content)))), render_retour(page))
     root = root_prefix(page['out'])
-    body_class = f'page-{page["type"]}' + ('' if page['session'] else ' no-rail') + (' has-margin' if page['type'] in ('module', 'page') else '')
+    body_class = f'luxe page-{page["type"]}' + ('' if page['session'] else ' no-rail') + (' has-margin' if page['type'] in ('module', 'page') else '')
     head = fill(read(SHELL / 'head.html'), {
         'slug': page['slug'], 'session': page['session']['slug'] if page['session'] else '', 'type': page['type'],
         'title_tag': esc(title_tag(page)), 'description': esc(page['description']), 'author_short': esc(S['author_short']),
         'canonical': S['base_url'] + '/' + ('' if page['out'] == 'index.html' else page['out']), 'site_title': esc(S['title']),
         'theme_light': S['theme_color_light'], 'theme_dark': S['theme_color_dark'], 'root': root, 'build_id': BUILD_ID, 'body_class': body_class,
     })
-    header = fill(read(SHELL / 'header.html'), {'root': root, 'site_title': esc(S['title']), 'site_short': esc(S['short_title']), 'brand_sub': esc(page['session']['short_title'] if page['session'] else 'Outils pédagogiques')})
+    header = fill(read(SHELL / 'header.html'), {'root': root, 'site_title': esc(S['title']), 'site_short': esc(S['short_title']), 'brand_sub': esc(page['session']['short_title'] if page['session'] else 'Outils pédagogiques'),
+                                             'menu_label': 'Ouvrir le sommaire' if page['session'] else 'Ouvrir le menu', 'barre_links': site_links(page, BARRE)})
     refs_json = json.dumps({k: {'apa': r['apa7'], 'url': r.get('url', ''), 'short': short_cite(r)} for k, r in refs_used.items()}, ensure_ascii=False)
     def gloss_source(g):
         src = dict(g.get('source') or {})
@@ -934,7 +1012,7 @@ def wrap(page, content, refs_used, gloss_used):
         'methode_url': root + METHODE,
         'refs_json': refs_json.replace('</', '<\\/'), 'gloss_json': gloss_json.replace('</', '<\\/'),
     })
-    main = ['<main id="main" class="main">', render_crumb(page), f'<article class="page{" has-margin" if page["type"] in ("module", "page") else ""}{" page--wide" if page["type"] in ("glossaire", "references", "session-index", "hub") else ""}">', content, '</article>', render_pager(page), '</main>']
+    main = ['<main id="main" class="main">', f'<article class="page{" has-margin" if page["type"] in ("module", "page") else ""}{" page--wide" if page["type"] in ("glossaire", "references", "session-index", "hub") else ""}">', content, '</article>', render_pager(page), '</main>']
     return head + header + render_rail(page) + '\n'.join(main) + footer
 
 
@@ -949,9 +1027,9 @@ def render_glossary_page(page, term_usage):
         letters.setdefault(first, []).append(g)
     all_letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
     out = [f'<header class="mhead"><p class="kicker">{esc(S["title"])}</p><h1>Glossaire</h1><p class="lead">{esc(page["description"])}</p></header>',
-           '<div class="backbar" id="backbar" hidden><a href="#" id="backlink">← Retour à votre lecture</a><button type="button" class="x" id="backx" aria-label="Masquer">×</button></div>',
+           '<div class="backbar lx-creux" id="backbar" hidden><a href="#" id="backlink">← Retour à votre lecture</a><button type="button" class="x lx-touche lx-touche--petite" id="backx" aria-label="Masquer">×</button></div>',
            intro,
-           '<nav class="gl-nav" aria-label="Lettres">' + ''.join(f'<a href="#lettre-{L}">{L}</a>' if L in letters else f'<span class="off" aria-hidden="true">{L}</span>' for L in all_letters) + '</nav>']
+           '<nav class="gl-nav lx-plateau" aria-label="Lettres">' + ''.join(f'<a class="lx-onglet" href="#lettre-{L}">{L}</a>' if L in letters else f'<span class="off" aria-hidden="true">{L}</span>' for L in all_letters) + '</nav>']
     if not GLOSS:
         out.append('<p class="muted">Le glossaire est en cours de constitution.</p>')
     for L, items in letters.items():
@@ -989,12 +1067,12 @@ def render_references_page(page, ref_usage):
     for r in REFS:
         types.setdefault(r.get('type', 'autre'), 0)
         types[r.get('type', 'autre')] += 1
-    chips = '<ul class="chips" data-ref-filter><li><button type="button" class="chip" data-type="" aria-pressed="true">Toutes (' + str(len(REFS)) + ')</button></li>' + ''.join(
-        f'<li><button type="button" class="chip" data-type="{esc(t)}" aria-pressed="false">{esc(t)} ({n})</button></li>' for t, n in sorted(types.items())) + '</ul>'
+    chips = '<ul class="chips" data-ref-filter><li><button type="button" class="chip lx-touche lx-touche--petite" data-type="" aria-pressed="true">Toutes (' + str(len(REFS)) + ')</button></li>' + ''.join(
+        f'<li><button type="button" class="chip lx-touche lx-touche--petite" data-type="{esc(t)}" aria-pressed="false">{esc(t)} ({n})</button></li>' for t, n in sorted(types.items())) + '</ul>'
     out = [f'<header class="mhead"><p class="kicker">{esc(S["title"])}</p><h1>Bibliographie</h1><p class="lead">{esc(page["description"])}</p></header>',
-           '<div class="backbar" id="backbar" hidden><a href="#" id="backlink">← Retour au texte</a><button type="button" class="x" id="backx" aria-label="Masquer">×</button></div>',
+           '<div class="backbar lx-creux" id="backbar" hidden><a href="#" id="backlink">← Retour au texte</a><button type="button" class="x lx-touche lx-touche--petite" id="backx" aria-label="Masquer">×</button></div>',
            intro, f'<p class="small">{len(REFS)} références.</p>', chips,
-           '<div class="search" id="refsearch"><input type="search" id="refq" placeholder="Filtrer par auteur, année, titre…" aria-label="Filtrer la bibliographie" autocomplete="off"></div>',
+           '<div class="search" id="refsearch"><input class="lx-champ" type="search" id="refq" placeholder="Filtrer par auteur, année, titre…" aria-label="Filtrer la bibliographie" autocomplete="off"></div>',
            '<ol class="reflist" id="reflist">']
     for r in sorted(REFS, key=lambda r: strip_accents(strip_tags(r['apa7'])).lower()):
         cited = ''
@@ -1011,7 +1089,7 @@ def render_references_page(page, ref_usage):
 def render_session_toc(sess, page, visited_attr=True):
     out = ['<ol class="toc-steps">']
     for st in sess['steps']:
-        out.append(f'<li class="toc-step" id="etape-{st["key"].lower()}"><div class="st"><span class="step-key">{esc(st["key"])}</span><h3>{esc(st["title"])}</h3></div><ol>')
+        out.append(f'<li class="toc-step lx-carte" id="etape-{st["key"].lower()}"><div class="st"><span class="step-key lx-medaillon">{esc(st["key"])}</span><h3>{esc(st["title"])}</h3></div><ol>')
         for slug in st['modules']:
             m = next(p for p in sess['_seq'] if p['slug'] == slug)
             out.append(f'<li><a href="{rel(page["out"], m["out"])}" data-page="{esc(m["out"])}"><span class="n">{m["num"]}</span><span class="tt">{esc(m["title"])}<span class="td">{esc(m["description"])}</span></span></a></li>')
@@ -1031,9 +1109,9 @@ def render_vignette(nom):
 def render_course_cards(page):
     out = ['<div class="courses">']
     for sess in site['sessions']:
-        out.append(f'<a class="session-card plain" href="{rel(page["out"], sess["slug"] + "/index.html")}">{render_vignette(sess.get("vignette"))}'
+        out.append(f'<a class="session-card plain lx-carte lx-carte--touche" href="{rel(page["out"], sess["slug"] + "/index.html")}">{render_vignette(sess.get("vignette"))}'
                    f'<h2 id="cours-{esc(sess["slug"])}">{esc(sess["title"])}</h2><p>{esc(sess["card"])}</p>'
-                   f'<span class="meta"><span>{nombre(len(sess["_modules"]), "module")}</span><span class="go">Ouvrir →</span></span></a>')
+                   f'<span class="meta"><span>{nombre(len(sess["_modules"]), "module")}</span><span class="go"><span class="go-mot">Ouvrir </span><span aria-hidden="true">→</span></span></span></a>')
     out.append('</div>')
     return '\n'.join(out)
 
@@ -1060,7 +1138,7 @@ def render_redirections(rendered):
         pages[ancienne] = fill(tpl, {
             'url': rel(ancienne, vers), 'titre': esc(par_out[vers]['title']), 'canonical': S['base_url'] + '/' + vers,
             'ancres': esc(json.dumps({a: rel(ancienne, c) for a, c in cibles[1:]})),
-            'autres': ''.join(f'<a href="{rel(ancienne, c)}">{esc(par_out[c]["title"])}</a>' for c in autres),
+            'autres': ''.join(f'<a class="lx-touche lx-touche--petite" href="{rel(ancienne, c)}">{esc(par_out[c]["title"])}</a>' for c in autres),
             'site_title': esc(S['title']), 'root': root_prefix(ancienne), 'build_id': BUILD_ID})
     return pages
 
@@ -1219,13 +1297,16 @@ def main():
     changed += write_if_changed(ROOT / '.nojekyll', '')
     # pages spéciales
     off = read(SHELL / 'offline.html')
+    liens = ''.join(f'<li><a href="{S["base_path"]}{t}">{esc(n)}</a></li>' for t, n in BARRE)
+    off = off.replace('{{barre_links}}', liens).replace('{{site_short}}', esc(S['short_title']))
     changed += write_if_changed(ROOT / 'hors-ligne.html', insecables(fill(off, {'build_id': BUILD_ID, 'title': 'Hors ligne', 'site_title': esc(S['title']), 'heading': 'Vous êtes hors ligne', 'text': 'Cette page n\'a pas encore été enregistrée sur votre appareil. Les pages déjà consultées restent disponibles ; reconnectez-vous pour ouvrir celle-ci, ou rendez tout le site disponible hors ligne depuis les réglages.', 'base_path': S['base_path'], 'author': esc(S['author'])})))
     changed += write_if_changed(ROOT / '404.html', insecables(fill(off, {'build_id': BUILD_ID, 'title': 'Page introuvable', 'site_title': esc(S['title']), 'heading': 'Page introuvable', 'text': 'L\'adresse demandée n\'existe pas ou a changé. Utilisez les liens ci-dessous ou la recherche du site.', 'base_path': S['base_path'], 'author': esc(S['author'])})))
     # service worker
     # Les pages demandent la feuille et les modules avec « ?v=BUILD_ID » : on pré-cache exactement
     # ces URL, sinon une première visite hors ligne les chercherait sous une adresse absente du cache.
     precache = ['./', 'index.html', 'hors-ligne.html', f'assets/css/styles.css?v={BUILD_ID}', f'assets/css/page-simple.css?v={BUILD_ID}', 'manifest.webmanifest', 'data/search-index.json', 'assets/icons/favicon.svg'] + \
-               [f'assets/js/{p.name}?v={BUILD_ID}' for p in sorted((SRC / 'js').glob('*.js'))] + [f'assets/fonts/{p.name}' for p in sorted((ROOT / 'assets' / 'fonts').glob('*.woff2'))]
+               [f'assets/js/{p.name}?v={BUILD_ID}' for p in sorted((SRC / 'js').glob('*.js'))] + \
+               [f'vendor/socle/{n}?v={BUILD_ID}' for n in SOCLE_CSS + ['barre.js']] + [f'vendor/socle/polices/{p.name}' for p in sorted((ROOT / 'vendor' / 'socle' / 'polices').glob('*.woff2'))]
     precache += [o for o in generated_outs if o.endswith('index.html') or o in ('glossaire.html', 'references.html')]
     precache = list(dict.fromkeys(precache))  # Cache.addAll() refuse les doublons : dédoublonner en gardant l'ordre
     all_pages = [o for o in generated_outs if o not in precache] + list(renvois)

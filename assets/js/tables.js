@@ -12,7 +12,9 @@ function headTop() {
   const top = document.querySelector('.top');
   if (!top) return 0;
   const r = top.getBoundingClientRect();
-  return Math.max(0, r.bottom);      // l'en-tête du site se masque au défilement : on suit sa position réelle
+  // la barre défile avec la page dans une fenêtre basse : on suit sa position réelle, avec son trait et de l'air dessous
+  const ecart = 0.75 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+  return Math.max(0, r.bottom + ecart);
 }
 
 function mesurer(t) {

@@ -20,10 +20,10 @@ function construire() {
   d.setAttribute('aria-label', 'Figure en plein écran');
   d.innerHTML = `<div class="fv-bar">
       <p class="fv-title" id="fv-title"></p>
-      <button type="button" class="fv-moins" aria-label="Réduire">−</button>
+      <button type="button" class="fv-moins lx-touche lx-touche--petite" aria-label="Réduire">−</button>
       <span class="fv-niveau" aria-live="polite"></span>
-      <button type="button" class="fv-plus" aria-label="Grossir">+</button>
-      <button type="button" class="fv-close" aria-label="Fermer le plein écran">✕</button>
+      <button type="button" class="fv-plus lx-touche lx-touche--petite" aria-label="Grossir">+</button>
+      <button type="button" class="fv-close lx-touche lx-touche--petite" aria-label="Fermer le plein écran">✕</button>
     </div>
     <div class="fv-stage" tabindex="0"><p class="fv-astuce" hidden>Tournez votre téléphone : cette figure est plus large que haute.</p></div>
     <p class="fv-note"></p>`;

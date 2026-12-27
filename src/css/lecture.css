@@ -22,66 +22,66 @@
   .brand { min-height: var(--tap); min-width: var(--tap); }
   .brand .t small { font-size: var(--fs-xs); }
   .brand .mark { font-size: 1.1875rem; }
-  .ibtn { width: var(--tap); height: var(--tap); min-width: var(--tap); }
-  #searchBtn { display: none; }
-  .search input { height: var(--tap); font-size: var(--fs-xs); padding-right: 46px; }
+  :is(#lx, .luxe) #searchBtn { display: none; }
   .search .ico { top: 12px; }
   .search .clr { width: var(--tap); height: var(--tap); top: 0; right: 0; }
-  .results { top: 50px; }
+  .results { top: calc(50px + var(--barre-ecart)); }
   .results .r { min-height: var(--tap); }
   .results .r .sec { font-size: var(--fs-xs); }
   .results .r .sn, .results .empty { font-size: var(--fs-sm); }
   .rail-head a, .rail a.mod { font-size: var(--fs-sm); }
-  .rail-head small, .rail-step > .step-title, .rail-step .step-key, .rail a.mod .n, .rail a.mod.done .n::before,
+  .rail-head small, .rail-step > .step-title, .rail a.mod .n, .rail a.mod.done .n::before,
   .rail-toc .toc-h, .rail-toc a, .rail-foot, .rail-links a { font-size: var(--fs-xs); }
-  .rail-step .step-key { width: 26px; height: 26px; }
   .rail-head a { min-height: var(--tap); }
   .rail a.mod { min-height: var(--tap); align-items: center; }
   .rail-toc a { min-height: var(--tap); display: flex; align-items: center; }
   .rail-links a { display: inline-flex; align-items: center; min-height: var(--tap); }
-  .crumb { row-gap: 0; }
   .rail-step > .step-title { flex-wrap: nowrap; letter-spacing: 0.03em; }
-  .rail-step .step-key { flex: none; }
   .figview .fv-title { white-space: normal; line-height: 1.3; max-height: 2.6em; overflow: hidden; }
-  .crumb a { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
   .mhead .lead { font-size: 1.25rem; }
   .pager a small { font-size: var(--fs-xs); }
   .foot .build { font-size: var(--fs-xs); }
   .foot .build a { display: inline-flex; align-items: center; min-height: var(--tap); }
-  .foot .clear .lnk { min-height: var(--tap); }
-  .bottombar a, .bottombar button { font-size: max(16px, min(1rem, 4.6vw)); flex: 1 1 auto; }
-  .totop { width: var(--tap); height: var(--tap); }
-  .settings { max-height: calc(100dvh - var(--head-h) - 12px); overflow-y: auto; width: min(360px, calc(100vw - 20px)); }
+  :is(#lx, .luxe) .bottombar .lx-touche { font-size: max(16px, min(1rem, 4.6vw)); }
+  .settings { max-height: calc(100dvh - var(--barre-place) - 2 * var(--barre-ecart)); overflow-y: auto; width: min(360px, calc(100vw - 20px)); }
   .settings h2 { font-size: var(--fs-base); }
   .settings .row { flex-wrap: wrap; }
-  .seg button { font-size: var(--fs-xs); min-height: var(--tap); min-width: var(--tap); }
-  .banner .btn { font-size: var(--fs-xs); min-height: var(--tap); }
-  .banner .x { min-width: var(--tap); min-height: var(--tap); }
+  /* le socle compte en rem : avec « A− », une touche garde 44 px et son texte 16 px */
+  :is(#lx, .luxe) :is(.lx-touche--petite, .lx-touche--sombre, .lx-choix, .lx-onglet) { min-height: max(var(--tap), var(--lx-hauteur-petite)); }
+  :is(#lx, .luxe) :is(.lx-touche--petite, .lx-touche--sombre, .lx-choix, .lx-onglet) { font-size: max(16px, var(--lx-corps-petit)); }
+  :is(#lx, .luxe) .lx-plaque { font-size: max(16px, var(--lx-corps-plaque)); }
+  :is(#lx, .luxe) .lx-medaillon { font-size: var(--fs-xs); }
+  :is(#lx, .luxe) .lx-onglet, :is(#lx, .luxe) .lx-choix { text-decoration: none; }
 
   /* ---------- composants ---------- */
-  .btn.s, .lnk, .chip, .wiz .wo a, .wiz .wo button, .sort .opts button, .pagenav .links a { min-height: var(--tap); }
-  .lnk { display: inline-flex; align-items: center; }
   .say [lang="mg"]::before { font-size: var(--fs-xs); }
   aside.deep { font-size: var(--fs-base); }
   aside.deep .lab, .ev, .reflist .tag, .reflist .cited, .pop .pt, .sheet .sh .kind, .gl-entry .cat,
-  .kf .k .src, .steps .branch b, .agebar a span, .axis-l, .age .lab, .qz .qn, .qz .qk, .qz .qo button .l,
+  .kf .k .src, .steps .branch b, .agebar a span, .axis-l, .age .lab, .qz .qn, .qz .qo button .l,
   .qz .qo button.ok .l::before, .qz .qo button.ko .l::before, .wiz .wtrail, .wiz:not(.js) .wnode::before,
   .segs div, .steps > li::before { font-size: var(--fs-xs); }
   .reflist li, .tip, .pop, .kf .k span, .steps .branch div, .door .dd, .toc-step ol a .td, .qz .qo button .w,
   .qz .fb, .sort .why { font-size: var(--fs-base); }
+  :is(#lx, .luxe) :is(.wiz, .sort) .lx-choix { font-size: var(--fs-sm); }
   .sort { grid-template-columns: minmax(0, 1fr); }
   .segs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); }
   .segs div { min-width: 0; overflow-wrap: break-word; }
   textarea { max-width: 100%; min-width: 0; }
   .toc-step ol a.done .n::after { font-size: 1em; }
   .pop { padding-right: 52px; }
-  .pop .x { width: var(--tap); height: var(--tap); right: 2px; top: 2px; }
   .pop .pa a, .tip .ta a, .ev-tip-l a { display: inline-flex; align-items: center; min-height: var(--tap); }
-  .sheet .x, .backbar .x { width: var(--tap); height: var(--tap); }
   .sheet .sb h2 { font-size: var(--fs-lg); }
   .sheet .sf a, .backbar a { display: inline-flex; align-items: center; min-height: var(--tap); }
   .gl-nav a, .gl-nav .off { min-width: var(--tap); height: var(--tap); }
-  .gl-letter, .gl-entry { scroll-margin-top: calc(var(--head-h) + 72px); }
+  /* sous la barre du site, une seconde bande reste collée : une ancre s'arrête aussi sous elle */
+  .gl-letter, .gl-entry { scroll-margin-top: 5.25rem; }
+  /* au-delà du téléphone, les 26 lettres prennent 2 rangées */
+  @media (min-width: 641px) { .gl-letter, .gl-entry { scroll-margin-top: 8.25rem; } }
+  .age { scroll-margin-top: 6.25rem; }
+  body:has(.backbar:not([hidden])) .reflist li { scroll-margin-top: 5.25rem; }
+  /* avec le retour à la lecture, lui seul reste collé : les lettres se placent dessous et défilent */
+  body:has(.backbar:not([hidden])) .gl-nav { position: static; }
+  body:has(.backbar:not([hidden])) :is(.gl-letter, .gl-entry) { scroll-margin-top: 5.25rem; }
   .gl-entry h3 { font-size: var(--fs-md); }
   .two > * { min-width: 0; overflow-wrap: break-word; }
   .gl-entry .ext a { display: inline-flex; align-items: center; min-height: var(--tap); max-width: 100%; overflow-wrap: anywhere; }
@@ -93,7 +93,7 @@
   .hero .lead { font-size: 1.25rem; }
   .qz .qq, .wiz .wq { font-size: 1.25rem; }
   .qz .qo button .l { width: 28px; height: 28px; }
-  .qz .fb .qsec, .wiz .wtools .lnk { min-height: var(--tap); display: inline-flex; align-items: center; }
+  .qz .fb .qsec { min-height: var(--tap); display: inline-flex; align-items: center; }
   .radar { grid-template-columns: minmax(min(300px, 100%), 340px) 1fr; }
   .radar svg .t-sm { font-size: 13.5px; }
 
@@ -101,10 +101,10 @@
   figure.fig .fig-box { padding: 12px 10px; }
   figure.fig .fig-box > svg { max-height: none; }
   figure.fig .fig-note, .figview .fv-note { font-size: var(--fs-base); }
-  figure.fig .fig-zoom { width: var(--tap); height: var(--tap); margin: -9px -9px -9px 0; }
   figure.fig .fig-zoom::after { content: none; }
-  figure.fig .fig-box > .fig-zoom { margin: 0; }
-  .figview button { width: var(--tap); height: var(--tap); font-size: var(--fs-sm); }
+  :is(#lx, .luxe) figure.fig .fig-zoom { margin: -6px -6px -6px 0; }
+  :is(#lx, .luxe) figure.fig .fig-box > .fig-zoom { margin: 0 0 6px; }
+  :is(#lx, .luxe) .figview button { font-size: var(--fs-sm); }
   .figview .fv-title, .figview .fv-niveau, .figview .fv-astuce { font-size: var(--fs-xs); }
   .figview .fv-stage { place-items: safe center; }
 }
@@ -119,8 +119,7 @@
   .page > section:not(.age) > figure.fig:has(svg.large, .fh-large) { width: min(890px, calc(100vw - var(--rail-w) - 48px)); max-width: none; margin-left: 50%; transform: translateX(-50%); }
 }
 @media screen and (min-width: 1024px) {
-  .pagenav .links { gap: 6px; }
-  .pagenav .links a { padding: 8px 12px; }
+  :is(#lx, .luxe) .pagenav .lx-touche { padding: 6px 12px; }
 }
 @media screen and (min-width: 1440px) {
   .page.has-margin > section:not(.age) > figure.fig:has(svg.large, .fh-large) { width: min(890px, calc(100% + var(--aside-w) + 2.75rem)); margin-left: 0; transform: none; }
@@ -128,42 +127,144 @@
 
 /* au téléphone, « Haut » est dans la barre du bas : le bouton flottant couvrirait le texte */
 @media screen and (max-width: 1023.98px) {
-  .totop { display: none; }
+  :is(#lx, .luxe) .totop { display: none; }
   .bottombar { display: flex; }
-  /* en-tête masqué au défilement : les barres collantes montent à sa place */
-  body:has(> .top.is-hidden) :is(.gl-nav, .agebar, .backbar) { top: 0; }
+}
+
+@media screen and (max-width: 959.98px) {
+  /* la recherche devient un bouton loupe qui ouvre le champ sous l'en-tête */
+  :is(#lx, .luxe) #searchBtn { display: inline-flex; }
+  .top .spacer { display: block; flex: 1 1 auto; }
+  .top .search { display: none; position: absolute; top: calc(100% + var(--barre-trait)); left: 0; right: 0; max-width: none; padding: 8px 12px; background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); }
+  .top .search.open { display: block; }
+  .top .search .ico { left: 24px; top: 20px; }
+  .top .search .clr { top: 8px; right: 12px; }
+  .top .search .results { top: 100%; left: 8px; right: 8px; max-height: calc(100dvh - var(--barre-haut) - 140px); }
 }
 
 @media screen and (max-width: 640px) {
-  /* la recherche devient un bouton loupe qui ouvre le champ sous l'en-tête */
-  #searchBtn { display: grid; }
-  .top .spacer { display: block; flex: 1 1 auto; }
-  .top .search { display: none; position: absolute; top: 100%; left: 0; right: 0; max-width: none; padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); }
-  .top .search.open { display: block; }
-  .top .search .ico { left: 24px; top: 20px; }
-  .top .search input { padding: 0 46px 0 40px; }
-  .top .search .clr { top: 8px; right: 12px; }
-  .top .search .results { top: 100%; left: 8px; right: 8px; max-height: calc(100dvh - var(--head-h) - 140px); }
-
   /* accueil et pied : boutons en deux colonnes, sans vide entre les rangées */
-  .pagenav .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 6px; }
+  .pagenav .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 0 6px; }
   .two { grid-template-columns: minmax(0, 1fr); }
   .pagenav .links li { margin: 0; display: flex; }
-  .pagenav .links a { width: 100%; justify-content: center; text-align: center; padding: 6px 8px; line-height: 1.3; }
+  :is(#lx, .luxe) .pagenav .lx-touche { width: 100%; margin-inline: 0; padding: 6px 8px; line-height: 1.3; }
   .pagenav { margin: var(--sp-3) 0 var(--sp-4); }
   .hero { padding: var(--sp-3) 0 0; }
   .session-card { padding: 16px 14px 14px; }
   .session-card .vignette { --haut: 6rem; }
   .doors, .grid2 { gap: 8px; }
 
-  .gl-nav { flex-wrap: nowrap; overflow-x: auto; }
+  :is(#lx, .luxe) .gl-nav { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
   .gl-nav a, .gl-nav .off { flex: none; }
 }
 @media screen and (max-width: 480px) {
-  .agebar { grid-template-columns: repeat(4, 1fr); gap: 4px; }
-  .agebar a { padding: 6px 2px; display: grid; place-items: center; }
+  :is(#lx, .luxe) .agebar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 5px 4px 8px; }
+  :is(#lx, .luxe) .agebar .lx-onglet { padding: 6px 2px; display: grid; place-items: center; }
   .agebar a b { font-family: var(--font-sans); font-size: var(--fs-xs); }
 }
 @media screen and (max-width: 340px) {
   html { font-size: 100%; }
+}
+
+/* ---------- accueil : les cartes en rangées dès que 3 colonnes ne tiennent plus ----------
+   L'essentiel (le titre et les 3 cours) tient sur un écran : les espaces et le titre suivent la hauteur visible
+   (svh), la largeur suit la place disponible (cqi). Les seuils sont en rem : un texte agrandi les déplace avec lui. */
+@media screen {
+  html[data-type="hub"] .page { container: accueil / inline-size; }
+
+  @container accueil (max-width: 40.49rem) {
+    html[data-type="hub"] .hero { padding: clamp(0px, 0.6svh, 8px) 0 0; }
+    html[data-type="hub"] .hero .kicker { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    html[data-type="hub"] .hero h1 { margin: 0; font-size: clamp(1.375rem, min(7.4cqi, 5.2svh), 2.4rem); line-height: 1.15; text-wrap: balance; }
+    html[data-type="hub"] .hero .lead { margin: clamp(4px, 0.8svh, 10px) 0 0; font-size: 1rem; line-height: 1.4; letter-spacing: -0.01em; }
+    html[data-type="hub"] .courses { grid-template-columns: minmax(0, 1fr); gap: clamp(6px, 1.2svh, 14px); margin-top: clamp(8px, 1.4svh, 16px); }
+
+    html[data-type="hub"] .session-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 12px; min-height: var(--tap); padding: clamp(9px, 1.4svh, 16px) 10px clamp(6px, 1.1svh, 14px); }
+    html[data-type="hub"] .session-card .vignette { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: min(31cqi, 26svh); margin: 0; }
+    html[data-type="hub"] .session-card h2 { grid-column: 2; align-self: end; margin: 0; font-size: max(18px, 1.125rem); line-height: 1.2; }
+    html[data-type="hub"] .session-card p { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    html[data-type="hub"] .session-card .meta { grid-column: 2; align-self: start; margin-top: 4px; font-size: 1rem; line-height: 1.3; }
+    html[data-type="hub"] .session-card .go-mot { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+
+  /* texte très agrandi : la vignette passe au-dessus, le titre garde toute la largeur */
+  @container accueil (max-width: 17rem) {
+    html[data-type="hub"] .session-card { grid-template-columns: minmax(0, 1fr); }
+    html[data-type="hub"] .session-card .vignette { grid-row: auto; justify-self: center; width: min(100%, 12rem); margin-bottom: 6px; }
+    html[data-type="hub"] .session-card h2, html[data-type="hub"] .session-card .meta { grid-column: 1; }
+  }
+}
+
+/* écran bas et assez large (téléphone à l'horizontale) : 3 colonnes serrées, sans la phrase de description */
+@media screen and (max-height: 31rem) and (min-width: 36rem) {
+  html[data-type="hub"] .hero { padding: 0; }
+  html[data-type="hub"] .hero .kicker { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html[data-type="hub"] .hero h1 { margin: 0; font-size: clamp(1.25rem, 6svh, 2.4rem); line-height: 1.15; text-wrap: balance; }
+  html[data-type="hub"] .hero .lead { margin: 4px 0 0; font-size: 1rem; line-height: 1.35; }
+  html[data-type="hub"] .courses { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  html[data-type="hub"] .session-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; min-height: var(--tap); padding: 9px 8px 6px; }
+  html[data-type="hub"] .session-card .vignette { grid-column: 1; grid-row: auto; justify-self: center; width: min(100%, 22svh); margin: 0 0 4px; }
+  html[data-type="hub"] .session-card h2 { grid-column: 1; align-self: start; margin: 0; font-size: max(18px, 1.125rem); line-height: 1.2; }
+  html[data-type="hub"] .session-card p { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html[data-type="hub"] .session-card .meta { grid-column: 1; align-self: end; margin-top: 4px; font-size: 1rem; line-height: 1.3; }
+  html[data-type="hub"] .session-card .go-mot { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* ---------- accueil sur ordinateur : les 3 cours et les 4 besoins se voient sans défiler ----------
+   Les marges, le titre et la vignette suivent la hauteur visible (svh) ; le texte garde 16 px au moins. */
+@media screen and (min-width: 1024px) and (min-height: 31rem) {
+  html[data-type="hub"] .main { padding-top: var(--sp-3); }
+  html[data-type="hub"] .page { max-width: 1240px; }
+  html[data-type="hub"] .hero { padding: 0; }
+  html[data-type="hub"] .hero h1 { margin: 0; font-size: clamp(1.75rem, 4.8svh, 2.5rem); line-height: 1.15; }
+  html[data-type="hub"] .hero .lead { margin: 2px 0 0; font-size: 1.0625rem; line-height: 1.4; }
+  html[data-type="hub"] .courses { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(8px, 1.4svh, 18px) 0 0; }
+  html[data-type="hub"] .session-card { padding: clamp(10px, 1.6svh, 20px) 16px clamp(8px, 1.2svh, 16px); }
+  /* la vignette à gauche du titre, la phrase dessous sur toute la largeur */
+  html[data-type="hub"] .session-card { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 14px; }
+  html[data-type="hub"] .session-card .vignette { grid-column: 1; grid-row: 1; align-self: center; width: clamp(8.125rem, 11vw, 9.375rem); margin: 0; }
+  html[data-type="hub"] .session-card h2 { grid-column: 2; grid-row: 1; align-self: center; margin: 0; font-size: clamp(1.125rem, 1.6vw, 1.25rem); line-height: 1.2; text-wrap: balance; }
+  html[data-type="hub"] .session-card p { grid-column: 1 / -1; grid-row: 2; margin: 10px 0 8px; line-height: 1.45; }
+  html[data-type="hub"] .session-card .meta { grid-column: 1 / -1; grid-row: 3; align-self: end; }
+  /* la ligne « Reprendre » prend la place de la phrase au-dessus du titre : les 4 besoins restent à l'écran */
+  html[data-type="hub"] .resume { margin: 6px 0 0; line-height: 1.35; }
+  html[data-type="hub"] .page:has(.resume:not([hidden])) .hero .kicker { display: none; }
+  html[data-type="hub"] h2#besoin-h { margin-top: clamp(10px, 1.8svh, 28px); padding-top: 0; }
+  html[data-type="hub"] .doors--besoins { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 8px; }
+  html[data-type="hub"] .doors--besoins .door { padding: 10px 14px 10px 16px; }
+}
+
+/* ---------- haut d'un module : « Ce que je retiens » se voit dès l'ouverture ---------- */
+@media screen and (min-width: 1024px) {
+  html:is([data-type="module"], [data-type="page"]) .main { padding-top: var(--sp-3); }
+  html:is([data-type="module"], [data-type="page"]) .mhead { margin-bottom: 8px; }
+  html:is([data-type="module"], [data-type="page"]) .mhead-haut { margin-bottom: 4px; }
+  html:is([data-type="module"], [data-type="page"]) .mhead .lead { margin-top: 8px; line-height: 1.45; }
+  html:is([data-type="module"], [data-type="page"]) .mhead + .retenir { margin-top: 8px; padding-block: 10px; }
+  html:is([data-type="module"], [data-type="page"]) .retenir .bt { margin-bottom: 4px; }
+  html:is([data-type="module"], [data-type="page"]) .retenir li { margin: 2px 0; line-height: 1.45; }
+}
+@media screen and (max-width: 640px) {
+  html:is([data-type="module"], [data-type="page"]) .main { padding-top: var(--barre-ecart); }
+  html:is([data-type="module"], [data-type="page"]) .mhead { margin-bottom: 8px; }
+  html:is([data-type="module"], [data-type="page"]) .mhead-haut { margin-bottom: 4px; column-gap: 10px; }
+  /* le retour et l'étiquette restent sur la même rangée, au même milieu : le retour prend 2 lignes si la place manque */
+  html[data-type="module"] .mhead-haut { column-gap: 8px; }
+  html[data-type="module"] .mhead-haut .retour { flex: 1 1 0; min-width: min-content; max-width: max-content; }
+  html[data-type="module"] .mhead-haut .retour a { font-size: max(16px, 1rem); line-height: 1.2; }
+  :is(#lx, .luxe) .mhead .mhead-haut .kicker.lx-plaque { padding-inline: 8px; }
+  html:is([data-type="module"], [data-type="page"]) .mhead h1 { font-size: 1.5rem; line-height: 1.2; }
+  html:is([data-type="module"], [data-type="page"]) .mhead .lead { margin-top: 4px; font-size: var(--fs-sm); line-height: 1.4; }
+  html:is([data-type="module"], [data-type="page"]) .lead--haut { display: none; }
+  html:is([data-type="module"], [data-type="page"]) .lead--bas { display: block; color: var(--ink-2); }
+  html:is([data-type="module"], [data-type="page"]) .retenir { margin-top: 8px; padding: 8px 10px; }
+  html:is([data-type="module"], [data-type="page"]) .retenir .bt { margin-bottom: 2px; }
+  html:is([data-type="module"], [data-type="page"]) .retenir ol { padding-left: 1.2rem; }
+  html:is([data-type="module"], [data-type="page"]) .retenir li { margin: 4px 0; line-height: 1.4; }
+  html:is([data-type="module"], [data-type="page"]) .retenir--long li { font-size: var(--fs-sm); line-height: 1.35; }
+  /* « Sécurité d'abord » en tête de page : mêmes mots, moins de place, pour que ses 2 paragraphes commencent à l'écran */
+  html:is([data-type="module"], [data-type="page"]) .safety--tete { margin-block: 8px; padding: 8px 10px; }
+  html:is([data-type="module"], [data-type="page"]) .safety--tete .bt { margin-bottom: 2px; }
+  html:is([data-type="module"], [data-type="page"]) .safety--tete p { margin-block: 8px 0; font-size: var(--fs-sm); line-height: 1.45; }
+  html:is([data-type="module"], [data-type="page"]) .mhead + .small { margin-block: 0 8px; line-height: 1.4; }
 }

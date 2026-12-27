@@ -29,7 +29,7 @@ figure.fig .fig-cap { display: flex; align-items: baseline; gap: 10px; font-size
 figure.fig .fig-lib { flex: 1 1 auto; min-width: 0; }
 figure.fig .fig-n { font-weight: 700; font-family: var(--font-sans); letter-spacing: 0.01em; }
 figure.fig .fig-n::after { content: "."; }
-figure.fig .fig-t { font-family: var(--font-serif); font-style: italic; margin-left: 0.4em; }
+figure.fig .fig-t { font-family: var(--font-titre); font-style: italic; margin-left: 0.4em; }
 figure.fig .fig-note { font-size: var(--fs-xs); color: var(--ink-2); margin: 8px 0 0; line-height: 1.5; max-width: none; }
 figure.fig .fig-note-l { font-style: italic; color: var(--ink); }
 figure.fig .fig-src { display: block; margin-top: 4px; color: var(--ink-2); }
@@ -42,14 +42,10 @@ a.figref::before { content: "("; }
 a.figref::after { content: ")"; }
 a.figref:hover, a.figref:focus-visible { background: var(--primary-tint); }
 
-/* Bouton d'agrandissement : une icône nue au bout de la ligne de légende, hors du dessin.
-   Toute la boîte est cliquable ; le bouton n'est là que pour l'annoncer. Zone tactile de 44 px. */
-.fig-zoom { position: relative; flex: none; align-self: center; width: 26px; height: 26px; display: grid; place-items: center;
-  border: 0; background: none; color: var(--ink-3); padding: 0; cursor: zoom-in;
-  transition: color var(--dur-fast) var(--ease); }
-.fig-zoom::after { content: ""; position: absolute; inset: -9px; }   /* zone tactile de 44 px, sans boîte visible */
+/* Bouton d'agrandissement : une petite touche au bout de la ligne de légende, hors du dessin.
+   Toute la boîte est cliquable ; le bouton n'est là que pour l'annoncer. 44 px de côté. */
+.fig-zoom { position: relative; flex: none; align-self: center; cursor: zoom-in; }
 figure.fig .fig-zoom svg, .fig-zoom svg { width: 17px; height: 17px; min-width: 0; max-height: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
-.fig-zoom:hover, .fig-zoom:focus-visible { color: var(--primary); }
 figure.fig .fig-box .fig-zoom { position: absolute; right: 8px; top: 8px; align-self: auto; }  /* figure sans titre : dans le coin */
 figure.fig .fig-box:not(:has(> .fh-w)) { cursor: zoom-in; }
 @media print { .fig-zoom { display: none; } }
@@ -69,16 +65,11 @@ figure.fig .fig-box:not(:has(> .fh-w)) { cursor: zoom-in; }
   border-bottom: 1px solid var(--line); background: var(--surface); }
 .figview .fv-title { flex: 1 1 auto; min-width: 0; font-size: var(--fs-sm); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .figview .fv-title b { font-weight: 700; }
-.figview button { flex: none; width: clamp(36px, 9vmin, 44px); height: clamp(36px, 9vmin, 44px);
-  border: 1px solid var(--line-ui); background: var(--surface); color: var(--ink); border-radius: 10px;
-  font-size: clamp(0.95rem, 3.4vmin, 1.15rem); line-height: 1; display: grid; place-items: center; }
-.figview button:hover { border-color: var(--primary); background: var(--primary-tint); }
-.figview button[disabled] { opacity: 0.45; }
+.figview button { font-size: clamp(0.95rem, 3.4vmin, 1.15rem); }
 .figview .fv-close { margin-left: 2px; }
 .figview .fv-niveau { min-width: 4.2em; text-align: center; font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; }
 @media (max-width: 420px), (max-height: 420px) {
   .figview .fv-title { font-size: var(--fs-xs); }
-  .figview button { width: 34px; height: 34px; }
   /* le niveau reste annoncé aux lecteurs d'écran, mais cesse de disputer la place au titre */
   .figview .fv-niveau { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); min-width: 0; }
 }

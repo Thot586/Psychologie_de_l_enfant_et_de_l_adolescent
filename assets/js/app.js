@@ -45,12 +45,12 @@ function pumpBanner() {
   el.appendChild(span);
   if (b.action) {
     const btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'btn'; btn.textContent = b.action;
+    btn.type = 'button'; btn.className = 'btn lx-touche lx-touche--petite'; btn.textContent = b.action;
     btn.addEventListener('click', () => { hide(); b.onAction && b.onAction(); });
     el.appendChild(btn);
   }
   const x = document.createElement('button');
-  x.type = 'button'; x.className = 'x'; x.setAttribute('aria-label', 'Fermer'); x.textContent = '×';
+  x.type = 'button'; x.className = 'x lx-touche lx-touche--petite'; x.setAttribute('aria-label', 'Fermer'); x.textContent = '×';
   x.addEventListener('click', hide);
   el.appendChild(x);
   el.classList.add('show');
@@ -78,7 +78,7 @@ function applyTheme(t) {
   $$('meta[name="theme-color"]').forEach((m) => { if (m.media) m.remove(); });
   let meta = $('meta[name="theme-color"]:not([media])');
   if (!meta) { meta = document.createElement('meta'); meta.name = 'theme-color'; document.head.appendChild(meta); }
-  meta.content = getComputedStyle(root).getPropertyValue('--paper').trim() || (actif === 'dark' ? '#14161C' : '#F7F3EC');
+  meta.content = getComputedStyle(root).getPropertyValue('--paper').trim() || (actif === 'dark' ? '#0f1f23' : '#f6f3ec');
   if (themeBtn) themeBtn.setAttribute('aria-label', actif === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre');
 }
 applyTheme(root.dataset.theme);
@@ -268,8 +268,10 @@ if (resume) {
   }
 }
 
-/* ---------- en-tête et barre basse masqués au défilement ; retour en haut ; TOC active ---------- */
-const top = $('#top');
+/* ---------- barre basse masquée au défilement ; retour en haut ; TOC active ---------- */
+/* L'en-tête est la barre fixe du socle : vendor/socle/barre.js, chargé avant ce module, la suit. */
+/* Ce qui reste collé en haut de l'écran, mesuré par barre.js (0 quand la barre défile avec la page). */
+const hautBarre = () => Math.round(parseFloat(root.style.getPropertyValue('--barre-haut')) || 0);
 const bottombar = $('#bottombar');
 const totop = $('#totop');
 let lastY = window.scrollY;
@@ -279,14 +281,9 @@ window.addEventListener('scroll', () => {
   ticking = true;
   requestAnimationFrame(() => {
     const y = window.scrollY;
-    const mobile = window.innerWidth < 1024;
-    if (mobile && Math.abs(y - lastY) > 12) {
-      const down = y > lastY && y > 80;
-      top && top.classList.toggle('is-hidden', down && !$('.results.open') && !$('.search.open'));
-      bottombar && !$('.banner.show') && bottombar.classList.toggle('is-hidden', down);
+    if (window.innerWidth < 1024 && Math.abs(y - lastY) > 12) {
+      bottombar && !$('.banner.show') && bottombar.classList.toggle('is-hidden', y > lastY && y > 80);
       lastY = y;
-    } else if (!mobile) {
-      top && top.classList.remove('is-hidden');
     }
     totop && totop.classList.toggle('show', y > 700);
     ticking = false;
@@ -303,7 +300,7 @@ if (tocLinks.length && 'IntersectionObserver' in window) {
   let active = null;
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { active && active.classList.remove('active'); active = map.get(en.target.id); active && active.classList.add('active'); } });
-  }, { rootMargin: '-56px 0px -70% 0px', threshold: 0 });
+  }, { rootMargin: `-${hautBarre()}px 0px -70% 0px`, threshold: 0 });
   heads.forEach((h) => io.observe(h));
 }
 
@@ -359,7 +356,7 @@ if (glnav && 'IntersectionObserver' in window) {
   const links = new Map($$('a', glnav).map((a) => [a.getAttribute('href').slice(1), a]));
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { $$('a.active', glnav).forEach((a) => a.classList.remove('active')); const l = links.get(en.target.id); if (l) { l.classList.add('active'); glnav.scrollTo({ left: l.offsetLeft - glnav.clientWidth / 2 }); } } });
-  }, { rootMargin: '-56px 0px -80% 0px' });
+  }, { rootMargin: `-${hautBarre()}px 0px -80% 0px` });
   letters.forEach((h) => io.observe(h));
 }
 
@@ -395,7 +392,7 @@ function setSearch(open) {
   if (!searchBox || !searchBtn) return;
   searchBox.classList.toggle('open', open);
   searchBtn.setAttribute('aria-expanded', String(open));
-  if (open) { top && top.classList.remove('is-hidden'); closeSettings(); $('#q').focus(); }
+  if (open) { closeSettings(); $('#q').focus(); }
   else { const r = $('#results'); r && r.classList.remove('open'); }
 }
 const searchOpen = () => !!searchBox && searchBox.classList.contains('open');

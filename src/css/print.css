@@ -7,7 +7,7 @@
   @page { margin: 1.4cm; }
   html { font-size: 11pt; scroll-padding-top: 0; }
   html, body { background: #fff !important; color: #111 !important; }
-  .top, .rail, .scrim, .bottombar, .banner, .totop, .settings, .search, .pop, .sheet, .backbar, .skip, .pager, .crumb, .wtools, .foot .clear, .gl-nav, .agebar, .chips { display: none !important; }
+  .top, .rail, .scrim, .bottombar, .banner, .totop, .settings, .search, .pop, .sheet, .backbar, .skip, .pager, .retour, .lead--bas, .wtools, .foot .clear, .gl-nav, .agebar, .chips { display: none !important; }
   .wrap { padding-top: 0; display: block; }
   .main { margin: 0 !important; padding: 0 !important; }
   .page, .page.has-margin { max-width: none; padding: 0; }
@@ -15,13 +15,13 @@
   aside.deep { background: #fff !important; border: 1px solid #999; border-left: 3px solid #333; page-break-inside: avoid; }
   aside.deep .lab::before { content: "ⓘ "; }
   html[data-reading="essentiel"] aside.deep { display: block; }
-  .box, .card, .kf .k, .qz, .wiz, .age, .toc-step, .session-card, .door, .sort .item { background: #fff !important; border-color: #999 !important; box-shadow: none !important; page-break-inside: avoid; }
+  .box, .card, .kf .k, .qz, .wiz, .age, .toc-step, .session-card, .door, .sort .item { background: #fff !important; border-style: solid; border-width: 1px; border-color: #999 !important; box-shadow: none !important; page-break-inside: avoid; }
   .retenir, .keep, .warn { border-left-width: 3px; }
   .safety { border: 2px solid #333; }
   .ev, .tag { border: 1px solid #666; background: #fff !important; color: #111 !important; }
   a { color: #111 !important; text-decoration: none; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #555; word-break: break-all; }
-  a.term::after, a.cite::after, .reflist a::after, .pager a::after, .crumb a::after { content: none; }
+  a.term::after, a.cite::after, .reflist a::after, .pager a::after, .retour a::after { content: none; }
   a.term { text-decoration: underline dotted #666; }
   a.cite { border-bottom: 0; }
   .reflist li { font-size: 9.5pt; line-height: 1.4; border-bottom: 1px dotted #ccc; }
