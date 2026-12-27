@@ -245,6 +245,12 @@ def largeur_lisible(svg):
 
 
 def load_figure(name):
+    # Une scène peinte (gouache) : l'image est dans assets/img, ses textes dans data/images.json.
+    scene = json.loads(read(ROOT / 'data' / 'images.json')).get(name)
+    if scene:
+        img = (f'<img src="../assets/img/{name}.webp" width="880" height="{scene.get("hauteur", 733)}" loading="lazy" decoding="async" '
+               f'alt="{esc(scene["alt"])}">')
+        return img, scene['titre'], scene['alt'], scene['note'], scene['source']
     name = FIG_ALIASES.get(name, name)
     # un dessin fait à la main dans src/figures passe avant ; sinon figures_html.py le met en page depuis data/
     if not (SRC / 'figures' / f'{name}.svg').exists():
@@ -305,7 +311,7 @@ def expand_figures(body, page):
         # la source est portée par la figure : on ne doit pas avoir à la chercher dans le texte
         if not source and not re.search(r'(19|20)[0-9]{2}', visible or ''):
             err(f'{page["out"]} : la figure « {name} » n\'indique pas d\'où viennent ses données')
-        src = f'<span class="fig-src">{esc(source if source.startswith("Schéma") else "Source : " + source)}</span>' if source else ''
+        src = f'<span class="fig-src">{esc(source if source.startswith(("Schéma", "Dessin", "Pièces")) else "Source : " + source)}</span>' if source else ''
         note = (f'<p class="fig-note"><span class="fig-note-l">Note.</span> {esc(visible)}{(" " + src) if src else ""}</p>'
                 if (visible or src) else '')
         return (f'<figure class="fig {classes}" id="fig-{slugify(name)}" data-fig-n="{n}">{cap}'
@@ -1015,13 +1021,10 @@ def render_session_toc(sess, page, visited_attr=True):
 
 
 def render_vignette(nom):
-    """Petit dessin de la carte d'un cours, décoratif. Sans fichier, la carte se dessine sans."""
-    for cand in (SRC / 'figures' / f'{nom}.svg', SRC / 'figures' / 'gen' / f'{nom}.svg'):
-        if nom and cand.exists():
-            svg = re.sub(r'<\?xml[^>]*>\s*|<!--.*?-->|<title\b.*?</title>|<desc\b.*?</desc>', '', read(cand), flags=re.S).strip()
-            tete = re.match(r'<svg\b[^>]*>', svg).group(0)
-            neuve = re.sub(r'\s(role|aria-labelledby|aria-label|aria-hidden|focusable)="[^"]*"', '', tete)
-            return f'<span class="vignette" aria-hidden="true">{neuve[:-1]} aria-hidden="true" focusable="false">{svg[len(tete):]}</span>'
+    """Détail d'une scène peinte sur la carte d'un cours, décoratif. Sans image, la carte se dessine sans."""
+    if nom and (ROOT / 'assets' / 'img' / f'{nom}.webp').exists():
+        return (f'<span class="vignette" aria-hidden="true">'
+                f'<img src="assets/img/{nom}.webp" width="640" height="360" alt="" decoding="async"></span>')
     return ''
 
 

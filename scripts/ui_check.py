@@ -117,9 +117,9 @@ def main():
         evaluate(ws, 'document.querySelector("figure.fig .fig-box").click()')
         time.sleep(0.6)
         ouvert = evaluate(ws, '''JSON.stringify({ouvert: !!document.querySelector('.figview:not([hidden])'),
-            svg: !!document.querySelector('.figview .fv-stage svg'), titre: (document.querySelector('.fv-title')||{}).textContent||''})''')
+            image: !!document.querySelector('.figview .fv-stage :is(svg, img)'), titre: (document.querySelector('.fv-title')||{}).textContent||''})''')
         d = json.loads(ouvert)
-        dit('le plein écran s’ouvre avec le dessin', d['ouvert'] and d['svg'], d['titre'][:52])
+        dit('le plein écran s’ouvre avec le dessin', d['ouvert'] and d['image'], d['titre'][:52])
         evaluate(ws, 'document.querySelector(".fv-plus").click()')
         time.sleep(0.4)
         z = evaluate(ws, 'getComputedStyle(document.querySelector(".figview")).getPropertyValue("--fv-z").trim()')

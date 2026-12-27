@@ -1,5 +1,5 @@
-/* généré par scripts/build.py 2026-12-26.1047 : modifier src/css/ */
-:root { --build: "2026-12-26.1047"; }
+/* généré par scripts/build.py 2026-12-27.0543 : modifier src/css/ */
+:root { --build: "2026-12-27.0543"; }
 /* Polices auto-hébergées : Literata et Public Sans (SIL OFL 1.1). Généré par scripts/fetch_fonts.py */
 @font-face {
   font-family: 'Literata';
@@ -849,8 +849,9 @@ html[data-type="hub"] .main { padding-top: var(--sp-3); }
 .session-card { display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 20px 18px 16px; position: relative; overflow: hidden; transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease); }
 .session-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3), var(--a4)); }
 .session-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--primary); color: var(--ink); }
-.session-card .vignette { display: flex; justify-content: center; height: clamp(4.5rem, 13vh, 9rem); margin-bottom: var(--sp-2); }
-.session-card .vignette svg { width: 100%; height: 100%; }
+/* la vignette peinte, entière en 16:9 : sa hauteur est bornée pour que les cartes tiennent à l'écran, et une carte étroite la réduit */
+.session-card .vignette { --haut: clamp(4.5rem, 13vh, 9rem); align-self: center; width: min(100%, var(--haut) * 16 / 9); aspect-ratio: 16 / 9; margin-bottom: var(--sp-2); }
+.session-card .vignette img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: var(--r-lg, 12px); }
 .session-card h2 { margin: 0 0 8px; padding: 0; border: 0; font-size: var(--fs-md); line-height: 1.25; }
 .session-card p { color: var(--ink-2); margin: 0 0 var(--sp-3); }
 .session-card .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; margin-top: auto; font-size: var(--fs-sm); color: var(--ink-3); }
@@ -1083,9 +1084,10 @@ figure.fig .fig-box:not(:has(> .fh-w)) { cursor: zoom-in; }
 }
 .figview .fv-stage { position: relative; min-width: 0; overflow: auto; -webkit-overflow-scrolling: touch; background: var(--surface); display: grid; place-items: center; touch-action: pan-x pan-y pinch-zoom; }
 /* Au niveau initial la figure entière tient dans l'écran ; au-delà elle déborde et l'on s'y déplace. */
-.figview .fv-stage > svg { display: block; width: calc(var(--fv-z, 1) * 100%); min-width: 0; max-width: none; max-height: none; height: auto; color: var(--ink); font-family: var(--font-sans); margin: auto; }
+.figview .fv-stage > :is(svg, img) { display: block; width: calc(var(--fv-z, 1) * 100%); min-width: 0; max-width: none; max-height: none; height: auto; color: var(--ink); font-family: var(--font-sans); margin: auto; }
 .figview:not(.fv-fit) .fv-stage > svg.fg { max-width: calc(var(--fv-z, 1) * 900px); }
-.figview.fv-fit .fv-stage > svg { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.figview.fv-fit .fv-stage > :is(svg, img) { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.figview.fv-fit .fv-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 /* figure mise en page en HTML : on grossit le texte, et la mise en page se replie d'elle-même */
 .figview .fv-stage > .fh-w { width: 100%; max-width: 62rem; align-self: start; margin: 0 auto; padding: 16px; zoom: var(--fv-z, 1); }
 .figview .fv-astuce { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; margin: 0; padding: 8px 14px;
@@ -1478,7 +1480,7 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
   .pagenav { margin: var(--sp-3) 0 var(--sp-4); }
   .hero { padding: var(--sp-3) 0 0; }
   .session-card { padding: 16px 14px 14px; }
-  .session-card .vignette { height: 6rem; }
+  .session-card .vignette { --haut: 6rem; }
   .doors, .grid2 { gap: 8px; }
 
   .gl-nav { flex-wrap: nowrap; overflow-x: auto; }
@@ -1495,17 +1497,12 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
 
 
 /* ==========================================================================
-   Illustrations au feutre (scripts/illustrations.py) : encre, papier, aplats pastel.
+   L’iceberg au feutre (scripts/illustrations.py) : encre, papier, aplats pastel.
    Le papier est la couleur de la boîte de figure, pour que les pièces se masquent entre elles.
    ========================================================================== */
 :root {
   --il-encre: #141818;
   --il-papier: var(--surface);
-  --il-ciel: #B6D3F0;    /* l'enfant dont on parle */
-  --il-sauge: #C1DECB;   /* l'adulte ou le camarade qui aide */
-  --il-gris: #E4DFD3;    /* décor, objets, personne à distance */
-  --il-peche: #F6D2C2;   /* bois, petits objets chauds */
-  --il-nuit: #A9BBE0;
   --il-eau: #C6DDF5;
   --il-fond: #DCEAFA;    /* glace sous l'eau */
   --il-glace: #F4F8FD;
@@ -1514,31 +1511,23 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --il-encre: #E4E9EE; --il-ciel: #2F4D72; --il-sauge: #2E5442; --il-gris: #3B3F4A; --il-peche: #6B3D2C;
-    --il-nuit: #25365E; --il-eau: #1B3050; --il-fond: #2B4568; --il-glace: #4A6185; --il-ombre: #364C70;
+    --il-encre: #E4E9EE; --il-eau: #1B3050; --il-fond: #2B4568; --il-glace: #4A6185; --il-ombre: #364C70;
   }
 }
 
 :root[data-theme="dark"] {
-  --il-encre: #E4E9EE; --il-ciel: #2F4D72; --il-sauge: #2E5442; --il-gris: #3B3F4A; --il-peche: #6B3D2C;
-  --il-nuit: #25365E; --il-eau: #1B3050; --il-fond: #2B4568; --il-glace: #4A6185; --il-ombre: #364C70;
+  --il-encre: #E4E9EE; --il-eau: #1B3050; --il-fond: #2B4568; --il-glace: #4A6185; --il-ombre: #364C70;
 }
 
 @media print {
   :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
-    --il-encre: #141818; --il-papier: #FFFFFF; --il-ciel: #B6D3F0; --il-sauge: #C1DECB; --il-gris: #E4DFD3; --il-peche: #F6D2C2;
-    --il-nuit: #A9BBE0; --il-eau: #C6DDF5; --il-fond: #DCEAFA; --il-glace: #F4F8FD; --il-ombre: #D9E5F3;
+    --il-encre: #141818; --il-papier: #FFFFFF; --il-eau: #C6DDF5; --il-fond: #DCEAFA; --il-glace: #F4F8FD; --il-ombre: #D9E5F3;
   }
   .illu { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 .illu .il-e { fill: var(--il-encre); }
 .illu .il-pa { fill: var(--il-papier); }
-.illu .il-ciel { fill: var(--il-ciel); }
-.illu .il-sauge { fill: var(--il-sauge); }
-.illu .il-gris { fill: var(--il-gris); }
-.illu .il-peche { fill: var(--il-peche); }
-.illu .il-nuit { fill: var(--il-nuit); }
 .illu .il-eau { fill: var(--il-eau); }
 .illu .il-fond { fill: var(--il-fond); }
 .illu .il-glace { fill: var(--il-glace); }
@@ -1555,7 +1544,7 @@ figure.fig .fig-box > svg.illu.illu { min-width: 0; max-width: 440px; max-height
 }
 
 /* dessins en hauteur : plus étroits sur grand écran, pour tenir dans la fenêtre */
-figure.fig[id^="fig-iceberg"] .fig-box > svg.illu.illu, figure.fig[id^="fig-arreter"] .fig-box > svg.illu.illu { max-width: 356px; }
+figure.fig[id^="fig-iceberg"] .fig-box > svg.illu.illu { max-width: 356px; }
 
 
 /* ==========================================================================
