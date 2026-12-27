@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-build="2026-12-27.0548" data-page="index" data-session="comprendre" data-type="session-index">
+<html lang="fr" data-build="2026-12-27.0612" data-page="index" data-session="comprendre" data-type="session-index">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,18 +21,20 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../vendor/socle/polices/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../vendor/socle/polices/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../vendor/socle/polices/polices.css?v=2026-12-27.0548">
-<link rel="stylesheet" href="../vendor/socle/jetons.css?v=2026-12-27.0548">
-<link rel="stylesheet" href="../vendor/socle/base.css?v=2026-12-27.0548">
-<link rel="stylesheet" href="../vendor/socle/luxe.css?v=2026-12-27.0548">
-<link rel="stylesheet" href="../vendor/socle/luxe-nuit.css?v=2026-12-27.0548">
-<link rel="stylesheet" href="../assets/css/styles.css?v=2026-12-27.0548">
-<script src="../assets/js/boot.js?v=2026-12-27.0548"></script>
-<!-- généré par scripts/build.py (2026-12-27.0548) : ne pas éditer, modifier src/ et data/ puis relancer le build -->
+<link rel="stylesheet" href="../vendor/socle/polices/polices.css?v=2026-12-27.0612">
+<link rel="stylesheet" href="../vendor/socle/jetons.css?v=2026-12-27.0612">
+<link rel="stylesheet" href="../vendor/socle/base.css?v=2026-12-27.0612">
+<link rel="stylesheet" href="../vendor/socle/luxe.css?v=2026-12-27.0612">
+<link rel="stylesheet" href="../vendor/socle/luxe-nuit.css?v=2026-12-27.0612">
+<link rel="stylesheet" href="../vendor/socle/barre.css?v=2026-12-27.0612">
+<link rel="stylesheet" href="../assets/css/styles.css?v=2026-12-27.0612">
+<script src="../assets/js/boot.js?v=2026-12-27.0612"></script>
+<script type="module" src="../vendor/socle/barre.js?v=2026-12-27.0612"></script>
+<!-- généré par scripts/build.py (2026-12-27.0612) : ne pas éditer, modifier src/ et data/ puis relancer le build -->
 </head>
 <body class="luxe page-session-index">
 <a class="skip" href="#main">Aller au contenu</a>
-<header class="top lx-bande lx-bande--haut" id="top">
+<header class="top lx-bande lx-bande--haut barre-fixe" id="top">
   <button class="ibtn lx-touche lx-touche--sombre" id="menuBtn" type="button" aria-label="Ouvrir le sommaire" aria-controls="rail" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
@@ -40,13 +42,14 @@
     <span class="mark lx-medaillon" aria-hidden="true">Ψ</span>
     <span class="t">Psy enfant-ado<small>Comprendre l&#x27;enfant</small></span>
   </a>
+  <nav class="nav-liens" aria-label="Pages principales"><ul><li><a class="plain" href="index.html" aria-current="page">Comprendre</a></li><li><a class="plain" href="../harcelement-scolaire/index.html">Harcèlement</a></li><li><a class="plain" href="../aide/index.html">Trouver de l&#x27;aide</a></li><li><a class="plain" href="../glossaire.html">Glossaire</a></li></ul></nav>
   <div class="spacer"></div>
   <button class="ibtn lx-touche lx-touche--sombre" id="searchBtn" type="button" aria-label="Rechercher dans le site" aria-controls="search" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
   </button>
   <div class="search" id="search" role="search">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input class="lx-champ" type="search" id="q" placeholder="Rechercher dans le site…" aria-label="Rechercher dans le site" autocomplete="off" data-index="../data/search-index.json" data-root="../">
+    <input class="lx-champ" type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher dans le site" autocomplete="off" data-index="../data/search-index.json" data-root="../">
     <button class="clr" id="qclr" type="button" aria-label="Effacer la recherche">×</button>
     <div class="results lx-carte" id="results" role="listbox" aria-label="Résultats de recherche"></div>
   </div>
@@ -81,6 +84,7 @@
 <div class="scrim" id="scrim" aria-hidden="true"></div>
 <div class="wrap">
 <nav class="rail" id="rail" aria-label="Sommaire du cours">
+<ul class="rail-site rail-site--cours" aria-label="Pages principales"><li><a class="plain" href="index.html" aria-current="page">Comprendre</a></li><li><a class="plain" href="../harcelement-scolaire/index.html">Harcèlement</a></li><li><a class="plain" href="../aide/index.html">Trouver de l&#x27;aide</a></li><li><a class="plain" href="../glossaire.html">Glossaire</a></li></ul>
 <div class="rail-head"><a href="index.html">Comprendre l&#x27;enfant et l&#x27;adolescent<small>Publié le 5 septembre 2026</small></a></div>
 <ol class="rail-steps">
 <li class="rail-step"><div class="step-title"><span class="step-key lx-medaillon">A</span><span>Grandir</span></div><ol>
@@ -159,7 +163,7 @@
     <p class="lic">Contenu sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener license">CC BY-NC-SA 4.0</a> : partage et adaptation libres pour un usage non commercial, avec attribution et sous la même licence. Cet outil pédagogique ne remplace pas une consultation.</p>
     <nav class="pagenav" aria-label="Pages du site"><ul class="links"><li><a class="lx-touche lx-touche--sombre" href="../index.html">Accueil</a></li><li><a class="lx-touche lx-touche--sombre" href="index.html" aria-current="page">Comprendre l&#x27;enfant</a></li><li><a class="lx-touche lx-touche--sombre" href="../harcelement-scolaire/index.html">Harcèlement scolaire</a></li><li><a class="lx-touche lx-touche--sombre" href="../aide/index.html">Trouver de l&#x27;aide</a></li><li><a class="lx-touche lx-touche--sombre" href="../glossaire.html">Glossaire</a></li><li><a class="lx-touche lx-touche--sombre" href="../references.html">Bibliographie</a></li><li><a class="lx-touche lx-touche--sombre" href="../aide/methode-et-limites.html">Méthode et limites</a></li><li><a class="lx-touche lx-touche--sombre" href="../aide/ethique-et-confidentialite.html">Éthique et confidentialité</a></li></ul></nav>
     <p class="clear"><button type="button" class="lx-touche lx-touche--sombre" data-clear-data>Effacer mes données sur cet appareil</button> <span class="small">(progression, réglages, copie hors ligne)</span></p>
-    <p class="build">Version 2026-12-27.0548 · <a href="https://github.com/Thot586/Psychologie_de_l_enfant_et_de_l_adolescent" target="_blank" rel="noopener" class="plain">code source</a></p>
+    <p class="build">Version 2026-12-27.0612 · <a href="https://github.com/Thot586/Psychologie_de_l_enfant_et_de_l_adolescent" target="_blank" rel="noopener" class="plain">code source</a></p>
   </div>
 </footer>
 <nav class="bottombar lx-socle" id="bottombar" aria-label="Navigation rapide">
@@ -185,6 +189,6 @@
 <script type="application/json" id="refs-data">{"mada360_2026urgences": {"apa": "Mada360. (2026). <i>Annuaire des services essentiels à Antananarivo et Madagascar (2026) : santé, banques, ambassades, urgences<\/i>. Consulté le 5 septembre 2026, à l'adresse.", "url": "https://www.mada360.mg/guide/services-madagascar/", "short": "Mada360, 2026"}, "usdos2026madagascar": {"apa": "U.S. Department of State. (s. d.). <i>Madagascar travel advisory<\/i>. Consulté le 25 décembre 2026.", "url": "https://travel.state.gov/en/international-travel/travel-advisories/madagascar.html", "short": "U.S. Department of State, s. d."}}</script>
 <script type="application/json" id="gloss-data">{}</script>
 <script type="application/json" id="ev-data" data-methode="../aide/methode-et-limites.html">{}</script>
-<script type="module" src="../assets/js/app.js?v=2026-12-27.0548"></script>
+<script type="module" src="../assets/js/app.js?v=2026-12-27.0612"></script>
 </body>
 </html>

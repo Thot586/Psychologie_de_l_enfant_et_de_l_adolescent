@@ -45,7 +45,7 @@
   .foot .build { font-size: var(--fs-xs); }
   .foot .build a { display: inline-flex; align-items: center; min-height: var(--tap); }
   :is(#lx, .luxe) .bottombar .lx-touche { font-size: max(16px, min(1rem, 4.6vw)); }
-  .settings { max-height: calc(100dvh - var(--head-h) - 12px); overflow-y: auto; width: min(360px, calc(100vw - 20px)); }
+  .settings { max-height: calc(100dvh - var(--barre-place) - 12px); overflow-y: auto; width: min(360px, calc(100vw - 20px)); }
   .settings h2 { font-size: var(--fs-base); }
   .settings .row { flex-wrap: wrap; }
   /* le socle compte en rem : avec « A− », une touche garde 44 px et son texte 16 px */
@@ -75,7 +75,12 @@
   .sheet .sb h2 { font-size: var(--fs-lg); }
   .sheet .sf a, .backbar a { display: inline-flex; align-items: center; min-height: var(--tap); }
   .gl-nav a, .gl-nav .off { min-width: var(--tap); height: var(--tap); }
-  .gl-letter, .gl-entry { scroll-margin-top: calc(var(--head-h) + 72px); }
+  /* sous la barre du site, une seconde bande reste collée : une ancre s'arrête aussi sous elle */
+  .gl-letter, .gl-entry { scroll-margin-top: 4.5rem; }
+  /* au-delà du téléphone, les 26 lettres prennent 2 rangées */
+  @media (min-width: 641px) { .gl-letter, .gl-entry { scroll-margin-top: 7.5rem; } }
+  .age { scroll-margin-top: 5.5rem; }
+  body:has(.backbar:not([hidden])) .reflist li { scroll-margin-top: 4.5rem; }
   .gl-entry h3 { font-size: var(--fs-md); }
   .two > * { min-width: 0; overflow-wrap: break-word; }
   .gl-entry .ext a { display: inline-flex; align-items: center; min-height: var(--tap); max-width: 100%; overflow-wrap: anywhere; }
@@ -123,11 +128,9 @@
 @media screen and (max-width: 1023.98px) {
   :is(#lx, .luxe) .totop { display: none; }
   .bottombar { display: flex; }
-  /* en-tête retiré dans une fenêtre très basse : les barres collantes montent à sa place */
-  body:has(> .top.is-hidden) :is(.gl-nav, .agebar, .backbar) { top: 0; }
 }
 
-@media screen and (max-width: 640px) {
+@media screen and (max-width: 959.98px) {
   /* la recherche devient un bouton loupe qui ouvre le champ sous l'en-tête */
   :is(#lx, .luxe) #searchBtn { display: inline-flex; }
   .top .spacer { display: block; flex: 1 1 auto; }
@@ -135,8 +138,10 @@
   .top .search.open { display: block; }
   .top .search .ico { left: 24px; top: 20px; }
   .top .search .clr { top: 8px; right: 12px; }
-  .top .search .results { top: 100%; left: 8px; right: 8px; max-height: calc(100dvh - var(--head-h) - 140px); }
+  .top .search .results { top: 100%; left: 8px; right: 8px; max-height: calc(100dvh - var(--barre-haut) - 140px); }
+}
 
+@media screen and (max-width: 640px) {
   /* accueil et pied : boutons en deux colonnes, sans vide entre les rangées */
   .pagenav .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 0 6px; }
   .two { grid-template-columns: minmax(0, 1fr); }
@@ -152,7 +157,7 @@
   .gl-nav a, .gl-nav .off { flex: none; }
 }
 @media screen and (max-width: 480px) {
-  :is(#lx, .luxe) .agebar { grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 5px 4px 8px; }
+  :is(#lx, .luxe) .agebar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 5px 4px 8px; }
   :is(#lx, .luxe) .agebar .lx-onglet { padding: 6px 2px; display: grid; place-items: center; }
   .agebar a b { font-family: var(--font-sans); font-size: var(--fs-xs); }
 }
@@ -202,4 +207,25 @@
   html[data-type="hub"] .session-card p { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   html[data-type="hub"] .session-card .meta { grid-column: 1; align-self: end; margin-top: 4px; font-size: 1rem; line-height: 1.3; }
   html[data-type="hub"] .session-card .go-mot { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* ---------- accueil sur ordinateur : les 3 cours et les 4 besoins se voient sans défiler ----------
+   Les marges, le titre et la vignette suivent la hauteur visible (svh) ; le texte garde 16 px au moins. */
+@media screen and (min-width: 1024px) and (min-height: 31rem) {
+  html[data-type="hub"] .main { padding-top: var(--sp-3); }
+  html[data-type="hub"] .page { max-width: 1080px; }
+  html[data-type="hub"] .hero { padding: 0; }
+  html[data-type="hub"] .hero h1 { margin: 0; font-size: clamp(1.75rem, 4.8svh, 2.5rem); line-height: 1.15; }
+  html[data-type="hub"] .hero .lead { margin: 2px 0 0; font-size: 1.0625rem; line-height: 1.4; }
+  html[data-type="hub"] .courses { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(8px, 1.4svh, 18px) 0 0; }
+  html[data-type="hub"] .session-card { padding: clamp(10px, 1.6svh, 20px) 16px clamp(8px, 1.2svh, 16px); }
+  html[data-type="hub"] .session-card .vignette { --haut: clamp(4rem, 12svh, 9rem); margin-bottom: 4px; }
+  html[data-type="hub"] .session-card h2 { margin-bottom: 4px; }
+  html[data-type="hub"] .session-card p { margin-bottom: 6px; line-height: 1.45; }
+  /* la ligne « Reprendre » prend la place de la phrase au-dessus du titre : les 4 besoins restent à l'écran */
+  html[data-type="hub"] .resume { margin: 6px 0 0; line-height: 1.35; }
+  html[data-type="hub"] .page:has(.resume:not([hidden])) .hero .kicker { display: none; }
+  html[data-type="hub"] h2#besoin-h { margin-top: clamp(10px, 1.8svh, 28px); padding-top: 0; }
+  html[data-type="hub"] .doors--besoins { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 8px; }
+  html[data-type="hub"] .doors--besoins .door { padding: 10px 14px 10px 16px; }
 }

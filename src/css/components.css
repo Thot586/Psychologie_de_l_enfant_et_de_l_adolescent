@@ -128,13 +128,13 @@ a.cite:hover, a.cite:focus-visible { background: var(--primary-tint); }
 .sheet .x { font-size: 1.3rem; }
 .sheet .src { font-size: var(--fs-xs); color: var(--ink-2); margin-top: var(--sp-3); padding-top: var(--sp-2); border-top: 1px dashed var(--line); }
 @media (min-width: 1024px) {
-  .sheet { left: auto; right: 0; top: var(--head-h); bottom: 0; width: min(440px, 40vw); max-height: none; transform: translateX(100%); }
+  .sheet { left: auto; right: 0; top: var(--barre-haut); bottom: 0; width: min(440px, 40vw); max-height: none; transform: translateX(100%); }
   :is(#lx, .luxe) .sheet { border-radius: 0; }
   .sheet .grip { display: none; }
 }
 
 /* retour à la lecture (page glossaire / bibliographie) */
-.backbar { position: sticky; top: var(--head-h); z-index: 40; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--r-md); padding: 8px 12px; margin: 0 0 var(--sp-4); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-sm); }
+.backbar { position: sticky; top: var(--barre-haut); z-index: 40; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--r-md); padding: 8px 12px; margin: 0 0 var(--sp-4); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-sm); }
 .backbar a { font-weight: 700; text-decoration: none; color: var(--accent-ink); display: inline-flex; align-items: center; gap: 6px; }
 .backbar a:hover { text-decoration: underline; }
 :is(#lx, .luxe) .backbar { background: var(--accent-soft); }
@@ -142,7 +142,7 @@ a.cite:hover, a.cite:focus-visible { background: var(--primary-tint); }
 .backbar[hidden] { display: none; }
 
 /* ---------- glossaire (page) ---------- */
-.gl-nav { position: sticky; top: var(--head-h); z-index: 30; margin: 0 0 var(--sp-4); }
+.gl-nav { position: sticky; top: var(--barre-haut); z-index: 30; margin: 0 0 var(--sp-4); }
 .gl-nav a, .gl-nav .off { display: inline-grid; place-items: center; min-width: var(--tap); padding: 0 6px; text-decoration: none; font-size: var(--fs-sm); font-weight: 600; }
 .gl-nav .off { height: var(--tap); color: var(--ink-2); opacity: 0.3; cursor: default; }
 :is(#lx, .luxe) .gl-nav a.active { transform: translateY(var(--lx-course-petite)); color: var(--feuille); background: var(--lx-fond-email); box-shadow: var(--lx-ombre-onglet-choisi); }
@@ -173,8 +173,8 @@ a.cite:hover, a.cite:focus-visible { background: var(--primary-tint); }
 .card.no h4 { color: var(--brick-ink); }
 :is(#lx, .luxe) .card.ok { border-top: 4px solid var(--sage); }
 :is(#lx, .luxe) .card.no { border-top: 4px solid var(--brick); }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: var(--sp-4) 0 var(--sp-5); }
-@media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: var(--sp-4) 0 var(--sp-5); }
+@media (max-width: 560px) { .two { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- étapes / arbre décisionnel ---------- */
 .steps { list-style: none; padding: 0; margin: var(--sp-4) 0 var(--sp-5); counter-reset: s; max-width: var(--measure); }
@@ -204,8 +204,8 @@ a.cite:hover, a.cite:focus-visible { background: var(--primary-tint); }
 :is(#lx, .luxe) .steps .branch .yes { border-left: 3px solid var(--brick); }
 
 /* ---------- tranches d'âge ---------- */
-.agebar { position: sticky; top: var(--head-h); z-index: 30; margin: var(--sp-4) 0; }
-:is(#lx, .luxe) .agebar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px 6px 9px; }
+.agebar { position: sticky; top: var(--barre-haut); z-index: 30; margin: var(--sp-4) 0; }
+:is(#lx, .luxe) .agebar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 6px 6px 9px; }
 .agebar a { display: block; text-align: center; text-decoration: none; line-height: 1.2; min-height: var(--tap); }
 :is(#lx, .luxe) .agebar .lx-onglet { min-width: 0; padding: 6px 4px; border-top: 4px solid var(--c); color: var(--ink); }
 .agebar a b { display: block; font-family: var(--font-titre); font-size: 1rem; }
@@ -213,7 +213,7 @@ a.cite:hover, a.cite:focus-visible { background: var(--primary-tint); }
 :is(#lx, .luxe) .agebar a.lx-onglet.active { transform: translateY(var(--lx-course-petite)); background: var(--c); color: var(--feuille); box-shadow: var(--lx-ombre-onglet-choisi); }
 .agebar a.active span { color: inherit; }
 .agebar .a1 { --c: var(--a1); } .agebar .a2 { --c: var(--a2); } .agebar .a3 { --c: var(--a3); } .agebar .a4 { --c: var(--a4); }
-@media (max-width: 480px) { :is(#lx, .luxe) .agebar { grid-template-columns: repeat(2, 1fr); } .agebar a span { display: none; } }
+@media (max-width: 480px) { :is(#lx, .luxe) .agebar { grid-template-columns: repeat(2, minmax(0, 1fr)); } .agebar a span { display: none; } }
 .axis { height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3), var(--a4)); margin: var(--sp-3) 4px 4px; }
 .axis-l { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--ink-3); padding: 0 4px; margin-bottom: var(--sp-3); }
 .age { border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--r-md); padding: 8px 18px 16px; margin: var(--sp-4) 0 var(--sp-5); }
@@ -336,7 +336,7 @@ html[data-type="hub"] .main { padding-top: var(--sp-3); }
 :is(#lx, .luxe) .sort .opts button.ko { background: var(--brick-soft); box-shadow: inset 0 0 0 2px var(--brick), var(--lx-ombre-choix); color: var(--brick-ink); }
 .sort .why { display: none; margin-top: 8px; font-size: var(--fs-sm); border-top: 1px dashed var(--line); padding-top: 8px; }
 .sort .why.show { display: block; animation: rise var(--dur) var(--ease); }
-.segs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+.segs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
 .segs div { font-size: 0.72rem; color: var(--ink-3); }
 .segs i { display: block; height: 8px; border-radius: var(--lx-rayon-petit); background: var(--lx-fond-piste); box-shadow: var(--lx-ombre-piste); overflow: hidden; margin-top: 3px; }
 .segs i::after { content: ""; display: block; height: 100%; width: 0; border-radius: var(--lx-rayon-petit); background: var(--lx-fond-plein); box-shadow: var(--lx-ombre-plein); transition: width var(--dur-slow) var(--ease); }

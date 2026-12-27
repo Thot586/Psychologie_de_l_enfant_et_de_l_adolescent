@@ -75,7 +75,7 @@ for _r in REFS:
         REFS_BY_KEY.setdefault(_a, _r)
 
 # Feuilles du socle commun (vendor/socle, copie vérifiée à ne pas modifier), chargées avant celle du site.
-SOCLE_CSS = ['polices/polices.css', 'jetons.css', 'base.css', 'luxe.css', 'luxe-nuit.css']
+SOCLE_CSS = ['polices/polices.css', 'jetons.css', 'base.css', 'luxe.css', 'luxe-nuit.css', 'barre.css']
 CSS_ORDER = ['tokens.css', 'base.css', 'layout.css', 'components.css', 'figures.css', 'lecture.css', 'illustrations.css', 'print.css']
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'use', 'stop'}
 NO_GLOSS_TAGS = {'h1', 'h2', 'h3', 'h4', 'a', 'button', 'figure', 'svg', 'code', 'pre', 'script', 'style', 'summary', 'label', 'option', 'title', 'desc'}
@@ -773,11 +773,33 @@ def validate_body(page, body):
 
 
 # ------------------------------------------------------------------ coquille
+# Les liens de la barre fixe : les mêmes et à la même place sur toutes les pages.
+BARRE = [('comprendre/index.html', 'Comprendre'), ('harcelement-scolaire/index.html', 'Harcèlement'),
+         ('aide/index.html', "Trouver de l'aide"), ('glossaire.html', 'Glossaire')]
+# Le menu des pages qui ne sont pas dans un cours.
+MENU = [('index.html', 'Accueil')] + BARRE + [('references.html', 'Bibliographie'), (METHODE, 'Méthode et limites'),
+                                              (ETHIQUE, 'Éthique et confidentialité')]
+
+
+def site_links(page, liens):
+    """La page ouverte porte aria-current="page" ; le cours où l'on est, aria-current="true"."""
+    out = []
+    for target, label in liens:
+        cur = ''
+        if target == page['out']:
+            cur = ' aria-current="page"'
+        elif page['session'] and target == f'{page["session"]["slug"]}/index.html':
+            cur = ' aria-current="true"'
+        out.append(f'<li><a class="plain" href="{rel(page["out"], target)}"{cur}>{esc(label)}</a></li>')
+    return ''.join(out)
+
+
 def render_rail(page):
     sess = page['session']
     if not sess:
-        return ''
+        return f'<nav class="rail" id="rail" aria-label="Menu du site"><ul class="rail-site">{site_links(page, MENU)}</ul></nav>'
     out = [f'<nav class="rail" id="rail" aria-label="Sommaire du cours">',
+           f'<ul class="rail-site rail-site--cours" aria-label="Pages principales">{site_links(page, BARRE)}</ul>',
            f'<div class="rail-head"><a href="{rel(page["out"], sess["slug"] + "/index.html")}">{esc(sess["title"])}<small>{esc(sess["date_label"])}</small></a></div>',
            '<ol class="rail-steps">']
     for st in sess['steps']:
@@ -938,7 +960,8 @@ def wrap(page, content, refs_used, gloss_used):
         'canonical': S['base_url'] + '/' + ('' if page['out'] == 'index.html' else page['out']), 'site_title': esc(S['title']),
         'theme_light': S['theme_color_light'], 'theme_dark': S['theme_color_dark'], 'root': root, 'build_id': BUILD_ID, 'body_class': body_class,
     })
-    header = fill(read(SHELL / 'header.html'), {'root': root, 'site_title': esc(S['title']), 'site_short': esc(S['short_title']), 'brand_sub': esc(page['session']['short_title'] if page['session'] else 'Outils pédagogiques')})
+    header = fill(read(SHELL / 'header.html'), {'root': root, 'site_title': esc(S['title']), 'site_short': esc(S['short_title']), 'brand_sub': esc(page['session']['short_title'] if page['session'] else 'Outils pédagogiques'),
+                                             'menu_label': 'Ouvrir le sommaire' if page['session'] else 'Ouvrir le menu', 'barre_links': site_links(page, BARRE)})
     refs_json = json.dumps({k: {'apa': r['apa7'], 'url': r.get('url', ''), 'short': short_cite(r)} for k, r in refs_used.items()}, ensure_ascii=False)
     def gloss_source(g):
         src = dict(g.get('source') or {})
@@ -1251,7 +1274,7 @@ def main():
     # ces URL, sinon une première visite hors ligne les chercherait sous une adresse absente du cache.
     precache = ['./', 'index.html', 'hors-ligne.html', f'assets/css/styles.css?v={BUILD_ID}', f'assets/css/page-simple.css?v={BUILD_ID}', 'manifest.webmanifest', 'data/search-index.json', 'assets/icons/favicon.svg'] + \
                [f'assets/js/{p.name}?v={BUILD_ID}' for p in sorted((SRC / 'js').glob('*.js'))] + \
-               [f'vendor/socle/{n}?v={BUILD_ID}' for n in SOCLE_CSS] + [f'vendor/socle/polices/{p.name}' for p in sorted((ROOT / 'vendor' / 'socle' / 'polices').glob('*.woff2'))]
+               [f'vendor/socle/{n}?v={BUILD_ID}' for n in SOCLE_CSS + ['barre.js']] + [f'vendor/socle/polices/{p.name}' for p in sorted((ROOT / 'vendor' / 'socle' / 'polices').glob('*.woff2'))]
     precache += [o for o in generated_outs if o.endswith('index.html') or o in ('glossaire.html', 'references.html')]
     precache = list(dict.fromkeys(precache))  # Cache.addAll() refuse les doublons : dédoublonner en gardant l'ordre
     all_pages = [o for o in generated_outs if o not in precache] + list(renvois)

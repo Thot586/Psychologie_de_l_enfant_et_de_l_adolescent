@@ -3,15 +3,15 @@
    ========================================================================== */
 
 /* ---------- en-tête ---------- */
-/* La bande pétrole du socle (lx-bande--haut), fixée en haut de l'écran. */
+/* La bande pétrole du socle (lx-bande--haut), une rangée de 56 px. C'est la barre fixe du socle : barre.css la garde
+   en haut de l'écran, barre.js la mesure et la laisse défiler avec la page dans une fenêtre trop basse. */
 .top {
-  position: fixed; inset: 0 0 auto 0; height: var(--head-h); z-index: 60;
-  display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-3);
-  transition: transform var(--dur-slow) var(--ease);
+  min-height: max(56px, 3.5rem); display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-3);
+  container: barre / inline-size;
 }
-.top.is-hidden { transform: translateY(-100%); }
-:is(#lx, .luxe) .top.is-hidden { box-shadow: none; }
-:is(#lx, .luxe).no-rail :is(#menuBtn, #bbMenu) { display: none; }
+/* un fond plein sous le dégradé : la barre reste opaque sur le texte qui défile */
+:is(#lx, .luxe) .top.lx-bande { background-color: var(--lx-petrole-fonce); }
+:is(#lx, .luxe).no-rail #bbMenu { display: none; }
 .brand { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
 :is(#lx, .luxe) .top a.brand { text-decoration: none; color: var(--lx-encre-bande); }
 .brand .mark { font-size: 1.05rem; transition: transform var(--dur) var(--ease); }
@@ -19,6 +19,24 @@
 .brand:hover .mark { transform: rotate(-6deg); }
 .brand .t { font-family: var(--font-titre); font-weight: 600; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand .t small { display: block; font-family: var(--font-sans); font-weight: 400; font-size: 0.7rem; line-height: 1.1; color: inherit; }
+/* Les 4 liens de la barre : sur la rangée dès qu'ils y tiennent, sinon dans le menu. La page ouverte, ou le cours
+   où l'on est, porte un trait sous son nom. */
+.nav-liens { display: none; }
+.nav-liens ul { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; max-width: none; }
+.nav-liens li { margin: 0; }
+:is(#lx, .luxe) .top .nav-liens a {
+  display: flex; align-items: center; justify-content: center; min-height: var(--tap); min-width: var(--tap); padding: 3px 9px 0;
+  border-bottom: 3px solid transparent; color: var(--lx-encre-bande); font-size: 1rem; line-height: 1.2; white-space: nowrap; text-decoration: none;
+}
+:is(#lx, .luxe) .top .nav-liens a:hover { text-decoration: underline; }
+:is(#lx, .luxe) .top .nav-liens a[aria-current] { border-bottom-color: currentColor; font-weight: 700; }
+@container barre (min-width: 46rem) {
+  .nav-liens { display: block; margin-inline-start: var(--sp-2); }
+  :is(#lx, .luxe).no-rail #menuBtn { display: none; }
+}
+@container barre (min-width: 46rem) and (max-width: 61.99rem) {
+  .brand .t { display: none; }
+}
 .ibtn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 /* Les petites touches rondes ou carrées qui ne portent qu'un signe : 44 px de côté. */
 :is(#lx, .luxe) :is(.ibtn, .pop .x, .sheet .x, .backbar .x, .banner .x, .totop, .fig-zoom, .figview button) {
@@ -57,7 +75,7 @@
 @keyframes rise { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
 /* ---------- structure ---------- */
-.wrap { display: flex; padding-top: var(--head-h); min-height: 100vh; min-height: 100dvh; }
+.wrap { display: flex; min-height: calc(100vh - var(--barre-place)); min-height: calc(100dvh - var(--barre-place)); }
 .main { flex: 1; min-width: 0; padding: var(--sp-5) var(--sp-4) calc(var(--sp-10) + 56px); overflow-wrap: break-word; }
 .page { max-width: var(--measure); margin: 0 auto; }
 .page--wide { max-width: 900px; }
@@ -66,12 +84,21 @@
 
 /* ---------- rail / tiroir ---------- */
 .rail {
-  position: fixed; top: var(--head-h); bottom: 0; left: 0; width: min(var(--rail-w), 88vw); z-index: 55;
+  position: fixed; top: var(--barre-haut); bottom: 0; left: 0; width: min(var(--rail-w), 88vw); z-index: 55;
   background: var(--surface); border-right: 1px solid var(--line); overflow-y: auto; overscroll-behavior: contain;
   padding: var(--sp-3) var(--sp-3) var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-2);
   transform: translateX(-102%); transition: transform var(--dur-slow) var(--ease); visibility: hidden;
 }
 .rail.open { transform: none; box-shadow: var(--shadow-md); visibility: visible; }
+/* barre qui défile avec la page : le tiroir ouvert passe devant elle */
+:root[data-barre='libre'] .rail.open { z-index: calc(var(--barre-rang) + 1); }
+/* les pages du site, dans le tiroir */
+.rail-site { list-style: none; margin: 0; padding: 0; max-width: none; }
+.rail-site li { margin: 0; }
+.rail-site a { display: flex; align-items: center; min-height: var(--tap); padding: 4px 8px; border-radius: 8px; color: var(--ink); font-size: var(--fs-sm); line-height: 1.25; text-decoration: none; }
+.rail-site a:hover { background: var(--primary-tint); color: var(--primary-2); }
+.rail-site a[aria-current] { background: var(--primary-soft); color: var(--primary-2); font-weight: 700; text-decoration: underline; }
+.rail-site--cours { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 6px; padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line-2); }
 .rail-head { padding: var(--sp-2) var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--line-2); }
 .rail-head a { text-decoration: none; color: var(--ink); font-family: var(--font-titre); font-weight: 600; font-size: 1.02rem; line-height: 1.3; display: block; }
 .rail-head a:hover { color: var(--primary-2); }
@@ -115,14 +142,14 @@
 :is(#lx, .luxe) .mhead .kicker.lx-plaque { display: inline-block; margin-bottom: var(--sp-3); }
 
 /* ---------- pager ---------- */
-.pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); margin: var(--sp-8) auto 0; padding-top: var(--sp-5); border-top: 1px solid var(--line); max-width: var(--measure); }
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin: var(--sp-8) auto 0; padding-top: var(--sp-5); border-top: 1px solid var(--line); max-width: var(--measure); }
 .pager a { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--ink); padding: 12px 14px; min-height: var(--tap); min-width: 0; }
 .pager a:hover { color: var(--ink); }
 .pager a small { color: var(--ink-3); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
 .pager a .pt { font-family: var(--font-titre); font-weight: 600; line-height: 1.25; }
 .pager a.next { text-align: right; align-items: flex-end; grid-column: 2; }
 .pager a.prev { grid-column: 1; }
-@media (max-width: 480px) { .pager { grid-template-columns: 1fr; } .pager a.next, .pager a.prev { grid-column: auto; } }
+@media (max-width: 480px) { .pager { grid-template-columns: minmax(0, 1fr); } .pager a.next, .pager a.prev { grid-column: auto; } }
 
 /* ---------- pied de page ---------- */
 /* Le pied de page est la bande pétrole du bas (lx-bande--bas) : son texte est celui de la bande. */
@@ -137,7 +164,7 @@
 /* ---------- barre basse mobile ---------- */
 .bottombar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 58;
-  display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; align-items: stretch;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch;
   padding: 4px 2px env(safe-area-inset-bottom);
   transition: transform var(--dur-slow) var(--ease);
   max-width: 100%; overflow: hidden;
@@ -163,7 +190,7 @@
 .totop svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- réglages ---------- */
-.settings { position: fixed; top: calc(var(--head-h) + 10px); right: 10px; z-index: 65; width: min(320px, calc(100vw - 20px)); padding: var(--sp-3) var(--sp-4); display: none; }
+.settings { position: fixed; top: calc(var(--barre-place) + 10px); right: 10px; z-index: 65; width: min(320px, calc(100vw - 20px)); padding: var(--sp-3) var(--sp-4); display: none; }
 .settings.open { display: block; animation: rise var(--dur) var(--ease); }
 .settings h2 { font-size: 1rem; margin: 0 0 var(--sp-2); padding: 0; }
 .settings .row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) 0; border-top: 1px solid var(--line-2); font-size: var(--fs-sm); }
@@ -172,6 +199,13 @@
 :is(#lx, .luxe) .seg .lx-touche { min-width: var(--tap); min-height: var(--tap); margin: 0 1px 8px; padding: 4px 12px; }
 
 /* ---------- points de rupture ---------- */
+/* à partir de 960 px, le champ de recherche est dans la barre, à droite */
+@media (min-width: 960px) {
+  .top .spacer { display: none; }
+  .search { margin-inline-start: auto; }
+  /* les résultats gardent une largeur de lecture quand le champ se resserre */
+  .results { left: auto; width: max(100%, 26rem); }
+}
 @media (max-width: 640px) {
   .brand .t { display: none; }
   .search { max-width: none; }
@@ -188,15 +222,16 @@
   .search .clr { right: 2px; }
 }
 @media (min-width: 1024px) {
-  .rail { transform: none; box-shadow: none; visibility: visible; width: var(--rail-w); }
-  .scrim { display: none; }
-  :is(#lx, .luxe) #menuBtn { display: none; }
+  /* avec un sommaire de cours, le tiroir reste ouvert à gauche ; sans cours, il reste un menu */
+  body:not(.no-rail) .rail { transform: none; box-shadow: none; visibility: visible; width: var(--rail-w); }
+  body:not(.no-rail) .scrim { display: none; }
+  :is(#lx, .luxe):not(.no-rail) #menuBtn { display: none; }
+  .rail-site--cours { display: none; }
   .main { margin-left: var(--rail-w); padding: var(--sp-7) var(--sp-8) var(--sp-10); }
   .bottombar { display: none; }
   .totop { bottom: 24px; right: 24px; }
   .foot { padding-bottom: var(--sp-8); margin-left: var(--rail-w); }
   body.no-rail .main, body.no-rail .foot { margin-left: 0; }
-  body.no-rail .rail { display: none; }
 }
 @media (min-width: 1440px) {
   .page.has-margin { padding-right: calc(var(--aside-w) + 2.75rem); max-width: calc(var(--measure) + var(--aside-w) + 2.75rem); }

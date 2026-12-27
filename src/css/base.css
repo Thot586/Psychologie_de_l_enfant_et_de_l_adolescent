@@ -7,7 +7,6 @@ html {
   font-size: 100%;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--head-h) + 12px);
 }
 html[data-fs="s"] { font-size: 94%; }
 html[data-fs="l"] { font-size: 108%; }
@@ -27,7 +26,6 @@ body.luxe {
   overflow-x: hidden;
   transition: background-color var(--dur-slow) var(--ease), color var(--dur-slow) var(--ease);
 }
-[id] { scroll-margin-top: calc(var(--head-h) + 14px); }
 
 /* À l'écran, le socle donne aux titres Jost et l'encre ; la famille est redite ici pour l'impression. */
 h1, h2, h3, h4 {

@@ -1,18 +1,19 @@
-<header class="top lx-bande lx-bande--haut" id="top">
-  <button class="ibtn lx-touche lx-touche--sombre" id="menuBtn" type="button" aria-label="Ouvrir le sommaire" aria-controls="rail" aria-expanded="false">
+<header class="top lx-bande lx-bande--haut barre-fixe" id="top">
+  <button class="ibtn lx-touche lx-touche--sombre" id="menuBtn" type="button" aria-label="{{menu_label}}" aria-controls="rail" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
   <a class="brand plain" href="{{root}}index.html" aria-label="{{site_title}} : accueil">
     <span class="mark lx-medaillon" aria-hidden="true">Ψ</span>
     <span class="t">{{site_short}}<small>{{brand_sub}}</small></span>
   </a>
+  <nav class="nav-liens" aria-label="Pages principales"><ul>{{barre_links}}</ul></nav>
   <div class="spacer"></div>
   <button class="ibtn lx-touche lx-touche--sombre" id="searchBtn" type="button" aria-label="Rechercher dans le site" aria-controls="search" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
   </button>
   <div class="search" id="search" role="search">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input class="lx-champ" type="search" id="q" placeholder="Rechercher dans le site…" aria-label="Rechercher dans le site" autocomplete="off" data-index="{{root}}data/search-index.json" data-root="{{root}}">
+    <input class="lx-champ" type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher dans le site" autocomplete="off" data-index="{{root}}data/search-index.json" data-root="{{root}}">
     <button class="clr" id="qclr" type="button" aria-label="Effacer la recherche">×</button>
     <div class="results lx-carte" id="results" role="listbox" aria-label="Résultats de recherche"></div>
   </div>

@@ -269,9 +269,9 @@ if (resume) {
 }
 
 /* ---------- barre basse masquée au défilement ; retour en haut ; TOC active ---------- */
-/* L'en-tête reste en haut de l'écran. Il ne se retire que dans une fenêtre très basse,
-   où il prendrait plus d'un sixième de la hauteur (téléphone couché). */
-const top = $('#top');
+/* L'en-tête est la barre fixe du socle : vendor/socle/barre.js, chargé avant ce module, la suit. */
+/* Ce qui reste collé en haut de l'écran, mesuré par barre.js (0 quand la barre défile avec la page). */
+const hautBarre = () => Math.round(parseFloat(root.style.getPropertyValue('--barre-haut')) || 0);
 const bottombar = $('#bottombar');
 const totop = $('#totop');
 let lastY = window.scrollY;
@@ -281,15 +281,9 @@ window.addEventListener('scroll', () => {
   ticking = true;
   requestAnimationFrame(() => {
     const y = window.scrollY;
-    const mobile = window.innerWidth < 1024;
-    const tropHaut = top && top.offsetHeight > window.innerHeight / 6;
-    if (mobile && Math.abs(y - lastY) > 12) {
-      const down = y > lastY && y > 80;
-      top && top.classList.toggle('is-hidden', tropHaut && down && !$('.results.open') && !$('.search.open'));
-      bottombar && !$('.banner.show') && bottombar.classList.toggle('is-hidden', down);
+    if (window.innerWidth < 1024 && Math.abs(y - lastY) > 12) {
+      bottombar && !$('.banner.show') && bottombar.classList.toggle('is-hidden', y > lastY && y > 80);
       lastY = y;
-    } else if (!mobile) {
-      top && top.classList.remove('is-hidden');
     }
     totop && totop.classList.toggle('show', y > 700);
     ticking = false;
@@ -306,7 +300,7 @@ if (tocLinks.length && 'IntersectionObserver' in window) {
   let active = null;
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { active && active.classList.remove('active'); active = map.get(en.target.id); active && active.classList.add('active'); } });
-  }, { rootMargin: '-56px 0px -70% 0px', threshold: 0 });
+  }, { rootMargin: `-${hautBarre()}px 0px -70% 0px`, threshold: 0 });
   heads.forEach((h) => io.observe(h));
 }
 
@@ -362,7 +356,7 @@ if (glnav && 'IntersectionObserver' in window) {
   const links = new Map($$('a', glnav).map((a) => [a.getAttribute('href').slice(1), a]));
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { $$('a.active', glnav).forEach((a) => a.classList.remove('active')); const l = links.get(en.target.id); if (l) { l.classList.add('active'); glnav.scrollTo({ left: l.offsetLeft - glnav.clientWidth / 2 }); } } });
-  }, { rootMargin: '-56px 0px -80% 0px' });
+  }, { rootMargin: `-${hautBarre()}px 0px -80% 0px` });
   letters.forEach((h) => io.observe(h));
 }
 
@@ -398,7 +392,7 @@ function setSearch(open) {
   if (!searchBox || !searchBtn) return;
   searchBox.classList.toggle('open', open);
   searchBtn.setAttribute('aria-expanded', String(open));
-  if (open) { top && top.classList.remove('is-hidden'); closeSettings(); $('#q').focus(); }
+  if (open) { closeSettings(); $('#q').focus(); }
   else { const r = $('#results'); r && r.classList.remove('open'); }
 }
 const searchOpen = () => !!searchBox && searchBox.classList.contains('open');
