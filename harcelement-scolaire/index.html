@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-build="2026-12-27.1348" data-page="index" data-session="harcelement-scolaire" data-type="session-index">
+<html lang="fr" data-build="2026-12-27.2323" data-page="index" data-session="harcelement-scolaire" data-type="session-index">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,26 +21,26 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../vendor/socle/polices/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../vendor/socle/polices/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../vendor/socle/polices/polices.css?v=2026-12-27.1348">
-<link rel="stylesheet" href="../vendor/socle/jetons.css?v=2026-12-27.1348">
-<link rel="stylesheet" href="../vendor/socle/base.css?v=2026-12-27.1348">
-<link rel="stylesheet" href="../vendor/socle/luxe.css?v=2026-12-27.1348">
-<link rel="stylesheet" href="../vendor/socle/luxe-nuit.css?v=2026-12-27.1348">
-<link rel="stylesheet" href="../vendor/socle/barre.css?v=2026-12-27.1348">
-<link rel="stylesheet" href="../vendor/socle/naviguer.css?v=2026-12-27.1348">
-<link rel="stylesheet" href="../assets/css/styles.css?v=2026-12-27.1348">
-<script src="../assets/js/boot.js?v=2026-12-27.1348"></script>
-<script type="module" src="../vendor/socle/barre.js?v=2026-12-27.1348"></script>
-<script type="module" src="../vendor/socle/naviguer.js?v=2026-12-27.1348"></script>
-<!-- généré par scripts/build.py (2026-12-27.1348) : ne pas éditer, modifier src/ et data/ puis relancer le build -->
+<link rel="stylesheet" href="../vendor/socle/polices/polices.css?v=2026-12-27.2323">
+<link rel="stylesheet" href="../vendor/socle/jetons.css?v=2026-12-27.2323">
+<link rel="stylesheet" href="../vendor/socle/base.css?v=2026-12-27.2323">
+<link rel="stylesheet" href="../vendor/socle/luxe.css?v=2026-12-27.2323">
+<link rel="stylesheet" href="../vendor/socle/luxe-nuit.css?v=2026-12-27.2323">
+<link rel="stylesheet" href="../vendor/socle/barre.css?v=2026-12-27.2323">
+<link rel="stylesheet" href="../vendor/socle/naviguer.css?v=2026-12-27.2323">
+<link rel="stylesheet" href="../assets/css/styles.css?v=2026-12-27.2323">
+<script src="../assets/js/boot.js?v=2026-12-27.2323"></script>
+<script type="module" src="../vendor/socle/barre.js?v=2026-12-27.2323"></script>
+<script type="module" src="../vendor/socle/naviguer.js?v=2026-12-27.2323"></script>
+<!-- généré par scripts/build.py (2026-12-27.2323) : ne pas éditer, modifier src/ et data/ puis relancer le build -->
 </head>
 <body class="luxe page-session-index">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="top lx-bande lx-bande--haut barre-fixe" id="top">
   <a class="lx-touche lx-touche--sombre barre-accueil" href="../index.html"><span>Accueil</span></a>
   <a class="lx-touche lx-touche--sombre barre-retour" href="../index.html"><span>Retour</span></a>
-  <button class="ibtn lx-touche lx-touche--sombre" id="menuBtn" type="button" aria-label="Ouvrir le sommaire" aria-controls="rail" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  <button class="ibtn lx-touche lx-touche--sombre" id="menuBtn" type="button" aria-label="Plan du cours" aria-controls="rail" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Plan</span>
   </button>
   <p class="brand">
     <span class="mark lx-medaillon" aria-hidden="true">Ψ</span>
@@ -59,7 +59,7 @@
     </div>
     <div class="panneau lx-carte" id="panneau">
       <div class="fenetre-tete"><h2 id="searchTitle">Recherche</h2><button type="button" class="lx-touche lx-touche--petite fenetre-info" aria-expanded="false" aria-controls="searchDit"><span>Qu’est-ce que c’est ?</span></button><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" id="searchClose">Fermer</button></div>
-      <p class="fenetre-dit" id="searchDit" hidden>La recherche lit tout le site. Écrivez un mot, puis touchez un résultat.</p>
+      <p class="fenetre-dit" id="searchDit" hidden>Saisissez quelques mots, puis choisissez un résultat pour l’ouvrir.</p>
       <div class="results" id="results" role="listbox" aria-label="Résultats de recherche"></div>
     </div>
   </div>
@@ -96,9 +96,15 @@
 <div class="scrim" id="scrim" aria-hidden="true"></div>
 <div class="wrap">
 <nav class="rail" id="rail" aria-label="Sommaire du cours">
-<div class="fenetre-tete"><h2 id="railTitle">Sommaire</h2><button type="button" class="lx-touche lx-touche--petite fenetre-info" aria-expanded="false" aria-controls="railDit"><span>Qu’est-ce que c’est ?</span></button><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" id="railClose">Fermer</button></div><p class="fenetre-dit" id="railDit" hidden>Le sommaire mène aux modules du cours et aux pages du site. Touchez un nom pour l’ouvrir.</p>
+<div class="fenetre-tete"><h2 id="railTitle">Sommaire</h2><button type="button" class="lx-touche lx-touche--petite fenetre-info" aria-expanded="false" aria-controls="railDit"><span>Qu’est-ce que c’est ?</span></button><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" id="railClose">Fermer</button></div><p class="fenetre-dit" id="railDit" hidden>Choisissez un passage de la page ou un autre module du cours.</p>
 <ul class="rail-site rail-site--cours" aria-label="Pages principales"><li><a class="plain" href="../comprendre/index.html">Comprendre</a></li><li><a class="plain" href="index.html" aria-current="page">Harcèlement</a></li><li><a class="plain" href="../aide/index.html">Trouver de l&#x27;aide</a></li><li><a class="plain" href="../glossaire.html">Glossaire</a></li></ul>
 <div class="rail-head"><a href="index.html">Comprendre et agir face au harcèlement scolaire<small>Publié le 5 septembre 2026</small></a></div>
+<div class="rail-toc" id="toc"><p class="toc-h">Dans cette page</p><ol>
+<li><a href="#portes-h">Par où commencer, selon votre situation</a></li>
+<li><a href="#etapes-h">Les étapes et les modules</a></li>
+<li><a href="#securite-h">Si un enfant est en danger maintenant</a></li>
+<li><a href="#qui-h">À qui s&#x27;adresse ce cours</a></li>
+</ol></div>
 <ol class="rail-steps">
 <li class="rail-step"><div class="step-title"><span class="step-key lx-medaillon">A</span><span>Reconnaître</span></div><ol>
 <li><a class="mod" href="harcelement-ou-conflit.html" data-page="harcelement-scolaire/harcelement-ou-conflit.html"><span class="n">1</span><span>Harcèlement ou conflit</span></a></li>
@@ -121,12 +127,6 @@
 <li><a class="mod" href="consolider.html" data-page="harcelement-scolaire/consolider.html"><span class="n">12</span><span>Consolider</span></a></li>
 </ol></li>
 </ol>
-<div class="rail-toc" id="toc"><p class="toc-h">Dans cette page</p><ol>
-<li><a href="#portes-h">Par où commencer, selon votre situation</a></li>
-<li><a href="#etapes-h">Les étapes et les modules</a></li>
-<li><a href="#securite-h">Si un enfant est en danger maintenant</a></li>
-<li><a href="#qui-h">À qui s&#x27;adresse ce cours</a></li>
-</ol></div>
 <div class="rail-foot"><div id="ptxt" aria-live="polite">Comprendre et agir face au harcèlement scolaire</div><div class="pbar lx-piste"><i class="lx-plein" id="pfill"></i></div><div id="pdone">0 module consulté</div>
 <div class="rail-links"><a href="index.html">Sommaire</a><a href="../index.html">Tous les cours</a><a href="../glossaire.html">Glossaire</a><a href="../references.html">Bibliographie</a><a href="../aide/methode-et-limites.html">Méthode et limites</a><a href="../aide/ethique-et-confidentialite.html">Éthique</a></div></div></nav><main id="main" class="main">
 <article class="page page--wide">
@@ -216,7 +216,7 @@
     <p class="lic">Contenu sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener license">CC BY-NC-SA 4.0</a> : partage et adaptation libres pour un usage non commercial, avec attribution et sous la même licence. Cet outil pédagogique ne remplace pas une consultation.</p>
     <nav class="pagenav" aria-label="Pages du site"><ul class="links"><li><a class="lx-touche lx-touche--sombre" href="../index.html">Accueil</a></li><li><a class="lx-touche lx-touche--sombre" href="../comprendre/index.html">Comprendre l&#x27;enfant</a></li><li><a class="lx-touche lx-touche--sombre" href="index.html" aria-current="page">Harcèlement scolaire</a></li><li><a class="lx-touche lx-touche--sombre" href="../aide/index.html">Trouver de l&#x27;aide</a></li><li><a class="lx-touche lx-touche--sombre" href="../glossaire.html">Glossaire</a></li><li><a class="lx-touche lx-touche--sombre" href="../references.html">Bibliographie</a></li><li><a class="lx-touche lx-touche--sombre" href="../aide/methode-et-limites.html">Méthode et limites</a></li><li><a class="lx-touche lx-touche--sombre" href="../aide/ethique-et-confidentialite.html">Éthique et confidentialité</a></li></ul></nav>
     <p class="clear"><button type="button" class="lx-touche lx-touche--sombre" data-clear-data>Effacer mes données sur cet appareil</button> <span class="small">(progression, réglages, copie hors ligne)</span></p>
-    <p class="build">Version 2026-12-27.1348 · <a href="https://github.com/Thot586/Psychologie_de_l_enfant_et_de_l_adolescent" target="_blank" rel="noopener" class="plain">code source</a></p>
+    <p class="build">Version 2026-12-27.2323 · <a href="https://github.com/Thot586/Psychologie_de_l_enfant_et_de_l_adolescent" target="_blank" rel="noopener" class="plain">code source</a></p>
   </div>
 </footer>
 <nav class="bottombar lx-socle" id="bottombar" aria-label="Navigation rapide">
@@ -241,6 +241,6 @@
 <script type="application/json" id="refs-data">{"mada360_2026urgences": {"apa": "Mada360. (2026). <i>Annuaire des services essentiels à Antananarivo et Madagascar (2026) : santé, banques, ambassades, urgences<\/i>. Consulté le 5 septembre 2026, à l'adresse.", "url": "https://www.mada360.mg/guide/services-madagascar/", "short": "Mada360, 2026"}, "usdos2026madagascar": {"apa": "U.S. Department of State. (s. d.). <i>Madagascar travel advisory<\/i>. Consulté le 25 décembre 2026.", "url": "https://travel.state.gov/en/international-travel/travel-advisories/madagascar.html", "short": "U.S. Department of State, s. d."}}</script>
 <script type="application/json" id="gloss-data">{"etude-transversale": {"terme": "Étude transversale", "categorie": "méthode et statistiques", "court": "Enquête qui mesure une situation à un seul moment, comme une photographie, sans suivre les personnes dans le temps.", "long": "<p>Une étude transversale interroge un groupe de personnes une seule fois. Elle sert très bien à estimer une proportion (combien d'élèves déclarent avoir été harcelés au cours du dernier mois), et c'est le format de la plupart des grandes enquêtes scolaires. Elle est rapide et peu coûteuse.<\/p><p>Sa limite est décisive et souvent oubliée : elle ne dit pas ce qui est venu en premier. Si l'on observe le même jour que les élèves harcelés sont plus souvent tristes, on ne sait pas si le harcèlement a rendu ces élèves tristes, si des élèves déjà en difficulté sont davantage pris pour cible, ou si une troisième cause agit sur les deux. Une étude transversale décrit une association, jamais une cause.<\/p><p>Deux autres réserves valent d'être connues : ces enquêtes reposent sur ce que les élèves déclarent eux-mêmes, et elles ne touchent que les élèves présents le jour de la passation, ce qui exclut mécaniquement les plus absentéistes et les déscolarisés.<\/p>", "source": {"refId": "rtbey2025", "citation": "Rtbey et al., 2025"}, "liens": [{"label": "Wikipédia – Étude transversale", "url": "https://fr.wikipedia.org/wiki/%C3%89tude_transversale", "type": "wikipedia"}], "voirAussi": ["etude-longitudinale", "etude-de-cohorte-prospective", "echantillon-representatif", "gshs-global-school-based-student-health-survey"]}, "protection-de-l-enfance": {"terme": "Protection de l'enfance", "categorie": "droit et dispositifs", "court": "Ensemble de droits et de devoirs visant à préserver l'intérêt de l'enfant et à répondre à ses besoins physiques, intellectuels, sociaux et affectifs.", "long": "<p>La protection de l'enfance ne se limite pas aux situations extrêmes : elle couvre tout enfant en danger ou en risque de l'être. Son cadre international est la Convention relative aux droits de l'enfant (Nations Unies, 1989), dont l'article 19 engage les États à protéger l'enfant contre toute forme de violence physique ou mentale, y compris lorsqu'elle est le fait d'adultes qui en ont la charge.<\/p><p>Deux principes en découlent pour la vie quotidienne d'une école ou d'une association : l'intérêt supérieur de l'enfant guide les décisions qui le concernent, et l'enfant a le droit d'exprimer son avis et d'être entendu.<\/p><p>À Madagascar, ce cadre se traduit par des dispositifs concrets : les Réseaux de Protection de l'Enfant au niveau local, les Centres Vonjy pour les enfants victimes de violences sexuelles, et la Ligne Verte 147 pour signaler et demander conseil.<\/p>", "source": {"refId": "un1989", "citation": "Nations Unies, 1989"}, "liens": [{"label": "Wikipédia (fr) : Protection de l'enfance", "url": "https://fr.wikipedia.org/wiki/Protection_de_l%27enfance", "type": "wikipedia"}], "voirAussi": ["reseau-de-protection-de-l-enfant-rpe", "centre-vonjy", "numero-vert", "devoilement-revelation"]}}</script>
 <script type="application/json" id="ev-data" data-methode="../aide/methode-et-limites.html">{}</script>
-<script type="module" src="../assets/js/app.js?v=2026-12-27.1348"></script>
+<script type="module" src="../assets/js/app.js?v=2026-12-27.2323"></script>
 </body>
 </html>

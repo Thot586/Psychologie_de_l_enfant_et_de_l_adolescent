@@ -45,7 +45,7 @@
 
 /* une phrase à dire telle quelle, sur sa ligne, dans une liste ou une carte */
 .dit { display: block; margin: 4px 0 2px; padding: 4px 12px; border-left: 3px solid var(--primary); background: var(--primary-tint); border-radius: 0 var(--r-sm) var(--r-sm) 0; color: var(--ink); font-weight: 600; }
-.ages { display: grid; gap: var(--sp-3); margin: var(--sp-3) 0 var(--sp-4); }
+.ages { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: var(--sp-3); margin: var(--sp-3) 0 var(--sp-4); }
 .ages .card h3, .ages .card h4 { margin: 0 0 4px; font: 700 var(--fs-base)/1.35 var(--font-sans); }
 
 /* ---------- deux niveaux : Approfondir ---------- */
@@ -349,11 +349,9 @@ details { border: 0; }
 .flash-anchor { animation: anchorflash 2s var(--ease); }
 @keyframes anchorflash { 0%, 55% { background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); } 100% { background: transparent; box-shadow: none; } }
 
-/* ---------- rendu différé, réservé aux entrées du glossaire ----------
-   Les sections de module en sont exclues : le saut vers une ancre (#section, « Revoir la section »
-   du quiz, « Utilisé dans » du glossaire) atterrissait plusieurs milliers de pixels à côté, la hauteur
-   réelle des sections n'étant connue qu'après leur rendu. app.js corrige la même dérive pour le glossaire. */
+/* Un lien direct vers un terme utilise les hauteurs réelles dès l'arrivée. */
 .gl-entry { content-visibility: auto; contain-intrinsic-size: auto 240px; }
+.page:has(:is(.gl-letter, .gl-entry):target) .gl-entry { content-visibility: visible; }
 
 .gl-entry .also a, .gl-entry .used a, .reflist .cited a { display: inline-block; padding: 3px 0; }  /* cibles tactiles ≥ 24 px */
 

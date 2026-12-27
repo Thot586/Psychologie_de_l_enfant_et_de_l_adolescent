@@ -6,7 +6,6 @@
 html {
   font-size: 100%;
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
 }
 html[data-fs="s"] { font-size: 94%; }
 html[data-fs="l"] { font-size: 108%; }
@@ -64,7 +63,7 @@ a.plain::after, .reflist a::after, .brand::after { display: none; }
 
 :focus { outline: none; }
 /* Le contour du clavier est celui du socle (pétrole, 3 px). Un élément ajouté par la page y a droit aussi. */
-.tip a:focus-visible, .tw:focus-visible { outline: var(--focus) solid var(--focus-c); outline-offset: var(--focus-ecart); }
+.tip a:focus-visible, .tw:focus-visible, h2[tabindex="-1"]:focus-visible { outline: var(--focus) solid var(--focus-c); outline-offset: var(--focus-ecart); }
 /* L'attribut « hidden » l'emporte sur l'affichage que donnent les classes du socle. */
 :is(#lx, .luxe) [hidden] { display: none !important; }
 ::selection { background: var(--accent-soft); color: var(--ink); }

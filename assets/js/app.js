@@ -158,28 +158,6 @@ async function clearAllData() {
 }
 $$('#clearData, [data-clear-data]').forEach((b) => b.addEventListener('click', () => { if (confirm('Effacer la progression, les réglages et la copie hors ligne enregistrés sur cet appareil ?')) clearAllData(); }));
 
-/* ---------- saut vers une ancre : recaler après le rendu ----------
-   Les entrées de glossaire sont rendues à la demande (content-visibility) : leur hauteur réelle
-   n'est connue qu'une fois peintes, et la cible peut avoir glissé. On repositionne à la frame
-   suivante, puis une fois de plus, sans toucher au défilement si le lecteur a déjà bougé. */
-function settleHash() {
-  const id = decodeURIComponent(location.hash.slice(1));
-  if (!id) return;
-  const el = document.getElementById(id);
-  if (!el) return;
-  let y = -1;
-  const place = () => {
-    if (y >= 0 && Math.abs(window.scrollY - y) > 4) return;   // le lecteur a repris la main
-    el.scrollIntoView();
-    y = window.scrollY;
-  };
-  requestAnimationFrame(() => requestAnimationFrame(place));
-  setTimeout(place, 250);
-  setTimeout(place, 700);
-}
-window.addEventListener('hashchange', settleHash);
-if (location.hash) { settleHash(); window.addEventListener('load', settleHash); }
-
 /* ---------- tiroir (rail) ---------- */
 const rail = $('#rail');
 const scrim = $('#scrim');
@@ -194,8 +172,12 @@ function openRail(touche) {
   rail.classList.add('open'); scrim && scrim.classList.add('open');
   menuBtn && menuBtn.setAttribute('aria-expanded', 'true');
   finRail = quandOnFerme(() => closeRail());
-  const cur = $('a.mod.cur', rail) || $('a', rail);
-  cur && cur.focus({ preventScroll: true });
+  const cur = $('.rail-toc [aria-current]', rail) || $('.rail-toc a', rail) || $('a.mod.cur', rail) || $('a', rail);
+  if (cur) {
+    cur.focus({ preventScroll: true });
+    rail.scrollTop += Math.min(0, cur.getBoundingClientRect().top - rail.getBoundingClientRect().top)
+      + Math.max(0, cur.getBoundingClientRect().bottom - rail.getBoundingClientRect().bottom);
+  }
 }
 /* garder : un lien du tiroir a été suivi, le curseur part avec lui */
 function closeRail(garder) {
@@ -209,7 +191,16 @@ function closeRail(garder) {
 [menuBtn, $('#bbMenu')].forEach((b) => b && b.addEventListener('click', () => (railOuvert() ? closeRail() : openRail(b))));
 if (rail) {
   $('#railClose') && $('#railClose').addEventListener('click', () => closeRail());
-  rail.addEventListener('click', (e) => { if (e.target.closest('a[href]')) closeRail(true); });
+  rail.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const lien = e.target.closest('a[href]');
+    if (!lien) return;
+    closeRail(true);
+    if (lien.getAttribute('href').startsWith('#')) {
+      const titre = document.getElementById(lien.hash.slice(1));
+      if (titre) { titre.tabIndex = -1; titre.focus({ preventScroll: true }); }
+    }
+  });
 }
 scrim && scrim.addEventListener('click', () => { closeRail(); document.dispatchEvent(new CustomEvent('pea:scrim')); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeRail(); closeSettings(); } });
@@ -326,14 +317,22 @@ if (tocLinks.length && 'IntersectionObserver' in window) {
   const heads = Array.from(map.keys()).map((id) => document.getElementById(id)).filter(Boolean);
   let active = null;
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) { active && active.classList.remove('active'); active = map.get(en.target.id); active && active.classList.add('active'); } });
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      active?.classList.remove('active');
+      active?.removeAttribute('aria-current');
+      active = map.get(en.target.id);
+      active.classList.add('active');
+      active.setAttribute('aria-current', 'location');
+    });
   }, { rootMargin: `-${hautBarre()}px 0px -70% 0px`, threshold: 0 });
   heads.forEach((h) => io.observe(h));
 }
 
 /* ---------- surlignage de l'ancre visée ---------- */
 function flashHash() {
-  const id = decodeURIComponent(location.hash.slice(1));
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
   if (!id) return;
   const el = document.getElementById(id);
   if (!el) return;
@@ -383,7 +382,7 @@ const barre = $('#top');
 const themeRang = $('#themeRang');
 function rangerTheme() {
   if (!barre || !themeRang || !themeBtn) return;
-  const serre = barre.clientWidth < 18.5 * parseFloat(getComputedStyle(root).fontSize);
+  const serre = barre.clientWidth < 26 * parseFloat(getComputedStyle(root).fontSize);
   if (serre === barre.classList.contains('top--serre')) return;
   barre.classList.toggle('top--serre', serre);
   themeRang.hidden = !serre;
