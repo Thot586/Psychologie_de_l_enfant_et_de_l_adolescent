@@ -250,8 +250,9 @@ html[data-type="hub"] .main { padding-top: var(--sp-3); }
 .session-card { display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 20px 18px 16px; position: relative; overflow: hidden; transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease); }
 .session-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3), var(--a4)); }
 .session-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--primary); color: var(--ink); }
-.session-card .vignette { display: flex; justify-content: center; height: clamp(4.5rem, 13vh, 9rem); margin-bottom: var(--sp-2); }
-.session-card .vignette svg { width: 100%; height: 100%; }
+/* la vignette peinte, entière en 16:9 : sa hauteur est bornée pour que les cartes tiennent à l'écran, et une carte étroite la réduit */
+.session-card .vignette { --haut: clamp(4.5rem, 13vh, 9rem); align-self: center; width: min(100%, var(--haut) * 16 / 9); aspect-ratio: 16 / 9; margin-bottom: var(--sp-2); }
+.session-card .vignette img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: var(--r-lg, 12px); }
 .session-card h2 { margin: 0 0 8px; padding: 0; border: 0; font-size: var(--fs-md); line-height: 1.25; }
 .session-card p { color: var(--ink-2); margin: 0 0 var(--sp-3); }
 .session-card .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; margin-top: auto; font-size: var(--fs-sm); color: var(--ink-3); }
