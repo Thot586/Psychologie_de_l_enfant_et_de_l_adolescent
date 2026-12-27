@@ -1,5 +1,5 @@
-/* généré par scripts/build.py 2026-12-27.0637 : modifier src/css/ */
-:root { --build: "2026-12-27.0637"; }
+/* généré par scripts/build.py 2026-12-27.0727 : modifier src/css/ */
+:root { --build: "2026-12-27.0727"; }
 /* ==========================================================================
    Jetons du site
    Les couleurs, les polices et les arrondis viennent du socle commun (vendor/socle/jetons.css et luxe-nuit.css) :
@@ -254,6 +254,10 @@ th:first-child, td:first-child { font-weight: 600; }
    ========================================================================== */
 
 /* ---------- en-tête ---------- */
+/* Le trait de laiton de la barre déborde de 5 px sous elle (--lx-ombre-bande-haut). Un panneau latéral commence sous
+   le trait (--sous-barre) ; ce qui a un bord et reste collé garde en plus de l'air (--barre-ecart). */
+:root { --barre-trait: 5px; --sous-barre: calc(var(--barre-haut) + var(--barre-trait)); }
+:root[data-barre='libre'] { --barre-trait: 0px; }
 /* La bande pétrole du socle (lx-bande--haut), une rangée de 56 px. C'est la barre fixe du socle : barre.css la garde
    en haut de l'écran, barre.js la mesure et la laisse défiler avec la page dans une fenêtre trop basse. */
 .top {
@@ -330,12 +334,12 @@ th:first-child, td:first-child { font-weight: 600; }
 .main { flex: 1; min-width: 0; padding: var(--sp-5) var(--sp-4) calc(var(--sp-10) + 56px); overflow-wrap: break-word; }
 .page { max-width: var(--measure); margin: 0 auto; }
 .page--wide { max-width: 900px; }
-.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 50; opacity: 0; pointer-events: none; transition: opacity var(--dur-slow) var(--ease); }
+.scrim { position: fixed; inset: var(--sous-barre) 0 0; background: var(--scrim); z-index: 50; opacity: 0; pointer-events: none; transition: opacity var(--dur-slow) var(--ease); }
 .scrim.open { opacity: 1; pointer-events: auto; }
 
 /* ---------- rail / tiroir ---------- */
 .rail {
-  position: fixed; top: var(--barre-haut); bottom: 0; left: 0; width: min(var(--rail-w), 88vw); z-index: 55;
+  position: fixed; top: var(--sous-barre); bottom: 0; left: 0; width: min(var(--rail-w), 88vw); z-index: 55;
   background: var(--surface); border-right: 1px solid var(--line); overflow-y: auto; overscroll-behavior: contain;
   padding: var(--sp-3) var(--sp-3) var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-2);
   transform: translateX(-102%); transition: transform var(--dur-slow) var(--ease); visibility: hidden;
@@ -382,7 +386,7 @@ th:first-child, td:first-child { font-weight: 600; }
 .mhead-haut { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--sp-3); margin-bottom: var(--sp-2); }
 .retour a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); min-width: var(--tap); color: var(--ink-2); font-size: var(--fs-sm); text-decoration: none; }
 .retour a:hover { color: var(--primary-2); text-decoration: underline; }
-:is(#lx, .luxe) .mhead-haut .kicker { margin: 0; }
+:is(#lx, .luxe) .mhead .mhead-haut .kicker.lx-plaque { margin: 0; }
 .lead--bas { display: none; }
 .mhead { margin-bottom: var(--sp-5); }
 .mhead .kicker { font-size: var(--fs-xs); color: var(--ink-3); margin: 0 0 var(--sp-2); letter-spacing: 0.02em; font-weight: 600; text-transform: uppercase; }
@@ -438,7 +442,7 @@ th:first-child, td:first-child { font-weight: 600; }
 .totop svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- réglages ---------- */
-.settings { position: fixed; top: calc(var(--barre-place) + 10px); right: 10px; z-index: 65; width: min(320px, calc(100vw - 20px)); padding: var(--sp-3) var(--sp-4); display: none; }
+.settings { position: fixed; top: calc(var(--barre-place) + var(--barre-ecart)); right: 10px; z-index: 65; width: min(320px, calc(100vw - 20px)); padding: var(--sp-3) var(--sp-4); display: none; }
 .settings.open { display: block; animation: rise var(--dur) var(--ease); }
 .settings h2 { font-size: 1rem; margin: 0 0 var(--sp-2); padding: 0; }
 .settings .row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) 0; border-top: 1px solid var(--line-2); font-size: var(--fs-sm); }
@@ -619,13 +623,16 @@ a.cite:hover, a.cite:focus-visible { background: var(--primary-tint); }
 .sheet .x { font-size: 1.3rem; }
 .sheet .src { font-size: var(--fs-xs); color: var(--ink-2); margin-top: var(--sp-3); padding-top: var(--sp-2); border-top: 1px dashed var(--line); }
 @media (min-width: 1024px) {
-  .sheet { left: auto; right: 0; top: var(--barre-haut); bottom: 0; width: min(440px, 40vw); max-height: none; transform: translateX(100%); }
+  .sheet { left: auto; right: 0; top: var(--sous-barre); bottom: 0; width: min(440px, 40vw); max-height: none; transform: translateX(100%); }
   :is(#lx, .luxe) .sheet { border-radius: 0; }
   .sheet .grip { display: none; }
 }
 
+/* Entre la barre et ce qui reste collé dessous, le fond de la page : aucune ligne de texte ne passe dans l'intervalle. */
+.backbar::before, .gl-nav::before, .agebar::before { content: ""; position: absolute; left: -2px; right: -2px; bottom: calc(100% + 1px); height: var(--barre-ecart); background: var(--paper); pointer-events: none; }
+
 /* retour à la lecture (page glossaire / bibliographie) */
-.backbar { position: sticky; top: var(--barre-haut); z-index: calc(var(--barre-rang) - 1); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--r-md); padding: 8px 12px; margin: 0 0 var(--sp-4); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-sm); }
+.backbar { position: sticky; top: calc(var(--barre-haut) + var(--barre-ecart)); z-index: calc(var(--barre-rang) - 1); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--r-md); padding: 8px 12px; margin: 0 0 var(--sp-4); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-sm); }
 .backbar a { font-weight: 700; text-decoration: none; color: var(--accent-ink); display: inline-flex; align-items: center; gap: 6px; }
 .backbar a:hover { text-decoration: underline; }
 :is(#lx, .luxe) .backbar { background: var(--accent-soft); }
@@ -633,7 +640,7 @@ a.cite:hover, a.cite:focus-visible { background: var(--primary-tint); }
 .backbar[hidden] { display: none; }
 
 /* ---------- glossaire (page) ---------- */
-.gl-nav { position: sticky; top: var(--barre-haut); z-index: calc(var(--barre-rang) - 2); margin: 0 0 var(--sp-4); }
+.gl-nav { position: sticky; top: calc(var(--barre-haut) + var(--barre-ecart)); z-index: calc(var(--barre-rang) - 2); margin: 0 0 var(--sp-4); }
 .gl-nav a, .gl-nav .off { display: inline-grid; place-items: center; min-width: var(--tap); padding: 0 6px; text-decoration: none; font-size: var(--fs-sm); font-weight: 600; }
 .gl-nav .off { height: var(--tap); color: var(--ink-2); opacity: 0.3; cursor: default; }
 :is(#lx, .luxe) .gl-nav a.active { transform: translateY(var(--lx-course-petite)); color: var(--feuille); background: var(--lx-fond-email); box-shadow: var(--lx-ombre-onglet-choisi); }
@@ -695,7 +702,7 @@ a.cite:hover, a.cite:focus-visible { background: var(--primary-tint); }
 :is(#lx, .luxe) .steps .branch .yes { border-left: 3px solid var(--brick); }
 
 /* ---------- tranches d'âge ---------- */
-.agebar { position: sticky; top: var(--barre-haut); z-index: calc(var(--barre-rang) - 2); margin: var(--sp-4) 0; }
+.agebar { position: sticky; top: calc(var(--barre-haut) + var(--barre-ecart)); z-index: calc(var(--barre-rang) - 2); margin: var(--sp-4) 0; }
 :is(#lx, .luxe) .agebar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 6px 6px 9px; }
 .agebar a { display: block; text-align: center; text-decoration: none; line-height: 1.2; min-height: var(--tap); }
 :is(#lx, .luxe) .agebar .lx-onglet { min-width: 0; padding: 6px 4px; border-top: 4px solid var(--c); color: var(--ink); }
@@ -867,7 +874,7 @@ details { border: 0; }
    fonctionner ; tables.js aligne cette barre sur le tableau et suit son défilement. */
 .thead-float {
   position: fixed; z-index: calc(var(--barre-rang) - 1); overflow: hidden; pointer-events: none;
-  border-bottom: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  border-block: 1px solid var(--line); box-shadow: 0 calc(-1 * var(--barre-ecart)) 0 var(--paper), var(--shadow-sm);
   background: var(--surface);
 }
 .thead-float table { border-collapse: collapse; margin: 0; min-width: 0; }
@@ -1233,7 +1240,7 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
   :is(#lx, .luxe) #searchBtn { display: none; }
   .search .ico { top: 12px; }
   .search .clr { width: var(--tap); height: var(--tap); top: 0; right: 0; }
-  .results { top: 50px; }
+  .results { top: calc(50px + var(--barre-ecart)); }
   .results .r { min-height: var(--tap); }
   .results .r .sec { font-size: var(--fs-xs); }
   .results .r .sn, .results .empty { font-size: var(--fs-sm); }
@@ -1251,7 +1258,7 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
   .foot .build { font-size: var(--fs-xs); }
   .foot .build a { display: inline-flex; align-items: center; min-height: var(--tap); }
   :is(#lx, .luxe) .bottombar .lx-touche { font-size: max(16px, min(1rem, 4.6vw)); }
-  .settings { max-height: calc(100dvh - var(--barre-place) - 12px); overflow-y: auto; width: min(360px, calc(100vw - 20px)); }
+  .settings { max-height: calc(100dvh - var(--barre-place) - 2 * var(--barre-ecart)); overflow-y: auto; width: min(360px, calc(100vw - 20px)); }
   .settings h2 { font-size: var(--fs-base); }
   .settings .row { flex-wrap: wrap; }
   /* le socle compte en rem : avec « A− », une touche garde 44 px et son texte 16 px */
@@ -1282,14 +1289,14 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
   .sheet .sf a, .backbar a { display: inline-flex; align-items: center; min-height: var(--tap); }
   .gl-nav a, .gl-nav .off { min-width: var(--tap); height: var(--tap); }
   /* sous la barre du site, une seconde bande reste collée : une ancre s'arrête aussi sous elle */
-  .gl-letter, .gl-entry { scroll-margin-top: 4.5rem; }
+  .gl-letter, .gl-entry { scroll-margin-top: 5.25rem; }
   /* au-delà du téléphone, les 26 lettres prennent 2 rangées */
-  @media (min-width: 641px) { .gl-letter, .gl-entry { scroll-margin-top: 7.5rem; } }
-  .age { scroll-margin-top: 5.5rem; }
-  body:has(.backbar:not([hidden])) .reflist li { scroll-margin-top: 4.5rem; }
+  @media (min-width: 641px) { .gl-letter, .gl-entry { scroll-margin-top: 8.25rem; } }
+  .age { scroll-margin-top: 6.25rem; }
+  body:has(.backbar:not([hidden])) .reflist li { scroll-margin-top: 5.25rem; }
   /* avec le retour à la lecture, lui seul reste collé : les lettres se placent dessous et défilent */
   body:has(.backbar:not([hidden])) .gl-nav { position: static; }
-  body:has(.backbar:not([hidden])) :is(.gl-letter, .gl-entry) { scroll-margin-top: 4.5rem; }
+  body:has(.backbar:not([hidden])) :is(.gl-letter, .gl-entry) { scroll-margin-top: 5.25rem; }
   .gl-entry h3 { font-size: var(--fs-md); }
   .two > * { min-width: 0; overflow-wrap: break-word; }
   .gl-entry .ext a { display: inline-flex; align-items: center; min-height: var(--tap); max-width: 100%; overflow-wrap: anywhere; }
@@ -1343,7 +1350,7 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
   /* la recherche devient un bouton loupe qui ouvre le champ sous l'en-tête */
   :is(#lx, .luxe) #searchBtn { display: inline-flex; }
   .top .spacer { display: block; flex: 1 1 auto; }
-  .top .search { display: none; position: absolute; top: 100%; left: 0; right: 0; max-width: none; padding: 8px 12px; background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); }
+  .top .search { display: none; position: absolute; top: calc(100% + var(--barre-trait)); left: 0; right: 0; max-width: none; padding: 8px 12px; background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); }
   .top .search.open { display: block; }
   .top .search .ico { left: 24px; top: 20px; }
   .top .search .clr { top: 8px; right: 12px; }
@@ -1453,9 +1460,14 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
   html:is([data-type="module"], [data-type="page"]) .retenir li { margin: 2px 0; line-height: 1.45; }
 }
 @media screen and (max-width: 640px) {
-  html:is([data-type="module"], [data-type="page"]) .main { padding-top: 8px; }
+  html:is([data-type="module"], [data-type="page"]) .main { padding-top: var(--barre-ecart); }
   html:is([data-type="module"], [data-type="page"]) .mhead { margin-bottom: 8px; }
   html:is([data-type="module"], [data-type="page"]) .mhead-haut { margin-bottom: 4px; column-gap: 10px; }
+  /* le retour et l'étiquette restent sur la même rangée, au même milieu : le retour prend 2 lignes si la place manque */
+  html[data-type="module"] .mhead-haut { column-gap: 8px; }
+  html[data-type="module"] .mhead-haut .retour { flex: 1 1 0; min-width: min-content; max-width: max-content; }
+  html[data-type="module"] .mhead-haut .retour a { font-size: max(16px, 1rem); line-height: 1.2; }
+  :is(#lx, .luxe) .mhead .mhead-haut .kicker.lx-plaque { padding-inline: 8px; }
   html:is([data-type="module"], [data-type="page"]) .mhead h1 { font-size: 1.5rem; line-height: 1.2; }
   html:is([data-type="module"], [data-type="page"]) .mhead .lead { margin-top: 4px; font-size: var(--fs-sm); line-height: 1.4; }
   html:is([data-type="module"], [data-type="page"]) .lead--haut { display: none; }
@@ -1465,6 +1477,11 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
   html:is([data-type="module"], [data-type="page"]) .retenir ol { padding-left: 1.2rem; }
   html:is([data-type="module"], [data-type="page"]) .retenir li { margin: 4px 0; line-height: 1.4; }
   html:is([data-type="module"], [data-type="page"]) .retenir--long li { font-size: var(--fs-sm); line-height: 1.35; }
+  /* « Sécurité d'abord » en tête de page : mêmes mots, moins de place, pour que ses 2 paragraphes commencent à l'écran */
+  html:is([data-type="module"], [data-type="page"]) .safety--tete { margin-block: 8px; padding: 8px 10px; }
+  html:is([data-type="module"], [data-type="page"]) .safety--tete .bt { margin-bottom: 2px; }
+  html:is([data-type="module"], [data-type="page"]) .safety--tete p { margin-block: 8px 0; font-size: var(--fs-sm); line-height: 1.45; }
+  html:is([data-type="module"], [data-type="page"]) .mhead + .small { margin-block: 0 8px; line-height: 1.4; }
 }
 
 

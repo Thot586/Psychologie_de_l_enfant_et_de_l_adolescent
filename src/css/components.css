@@ -128,13 +128,16 @@ a.cite:hover, a.cite:focus-visible { background: var(--primary-tint); }
 .sheet .x { font-size: 1.3rem; }
 .sheet .src { font-size: var(--fs-xs); color: var(--ink-2); margin-top: var(--sp-3); padding-top: var(--sp-2); border-top: 1px dashed var(--line); }
 @media (min-width: 1024px) {
-  .sheet { left: auto; right: 0; top: var(--barre-haut); bottom: 0; width: min(440px, 40vw); max-height: none; transform: translateX(100%); }
+  .sheet { left: auto; right: 0; top: var(--sous-barre); bottom: 0; width: min(440px, 40vw); max-height: none; transform: translateX(100%); }
   :is(#lx, .luxe) .sheet { border-radius: 0; }
   .sheet .grip { display: none; }
 }
 
+/* Entre la barre et ce qui reste collé dessous, le fond de la page : aucune ligne de texte ne passe dans l'intervalle. */
+.backbar::before, .gl-nav::before, .agebar::before { content: ""; position: absolute; left: -2px; right: -2px; bottom: calc(100% + 1px); height: var(--barre-ecart); background: var(--paper); pointer-events: none; }
+
 /* retour à la lecture (page glossaire / bibliographie) */
-.backbar { position: sticky; top: var(--barre-haut); z-index: calc(var(--barre-rang) - 1); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--r-md); padding: 8px 12px; margin: 0 0 var(--sp-4); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-sm); }
+.backbar { position: sticky; top: calc(var(--barre-haut) + var(--barre-ecart)); z-index: calc(var(--barre-rang) - 1); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--r-md); padding: 8px 12px; margin: 0 0 var(--sp-4); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-sm); }
 .backbar a { font-weight: 700; text-decoration: none; color: var(--accent-ink); display: inline-flex; align-items: center; gap: 6px; }
 .backbar a:hover { text-decoration: underline; }
 :is(#lx, .luxe) .backbar { background: var(--accent-soft); }
@@ -142,7 +145,7 @@ a.cite:hover, a.cite:focus-visible { background: var(--primary-tint); }
 .backbar[hidden] { display: none; }
 
 /* ---------- glossaire (page) ---------- */
-.gl-nav { position: sticky; top: var(--barre-haut); z-index: calc(var(--barre-rang) - 2); margin: 0 0 var(--sp-4); }
+.gl-nav { position: sticky; top: calc(var(--barre-haut) + var(--barre-ecart)); z-index: calc(var(--barre-rang) - 2); margin: 0 0 var(--sp-4); }
 .gl-nav a, .gl-nav .off { display: inline-grid; place-items: center; min-width: var(--tap); padding: 0 6px; text-decoration: none; font-size: var(--fs-sm); font-weight: 600; }
 .gl-nav .off { height: var(--tap); color: var(--ink-2); opacity: 0.3; cursor: default; }
 :is(#lx, .luxe) .gl-nav a.active { transform: translateY(var(--lx-course-petite)); color: var(--feuille); background: var(--lx-fond-email); box-shadow: var(--lx-ombre-onglet-choisi); }
@@ -204,7 +207,7 @@ a.cite:hover, a.cite:focus-visible { background: var(--primary-tint); }
 :is(#lx, .luxe) .steps .branch .yes { border-left: 3px solid var(--brick); }
 
 /* ---------- tranches d'âge ---------- */
-.agebar { position: sticky; top: var(--barre-haut); z-index: calc(var(--barre-rang) - 2); margin: var(--sp-4) 0; }
+.agebar { position: sticky; top: calc(var(--barre-haut) + var(--barre-ecart)); z-index: calc(var(--barre-rang) - 2); margin: var(--sp-4) 0; }
 :is(#lx, .luxe) .agebar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 6px 6px 9px; }
 .agebar a { display: block; text-align: center; text-decoration: none; line-height: 1.2; min-height: var(--tap); }
 :is(#lx, .luxe) .agebar .lx-onglet { min-width: 0; padding: 6px 4px; border-top: 4px solid var(--c); color: var(--ink); }
@@ -376,7 +379,7 @@ details { border: 0; }
    fonctionner ; tables.js aligne cette barre sur le tableau et suit son défilement. */
 .thead-float {
   position: fixed; z-index: calc(var(--barre-rang) - 1); overflow: hidden; pointer-events: none;
-  border-bottom: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  border-block: 1px solid var(--line); box-shadow: 0 calc(-1 * var(--barre-ecart)) 0 var(--paper), var(--shadow-sm);
   background: var(--surface);
 }
 .thead-float table { border-collapse: collapse; margin: 0; min-width: 0; }

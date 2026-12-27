@@ -867,13 +867,18 @@ def intro_au_telephone(content):
     l'ordre lu et l'ordre du clavier restent celui de l'écran."""
     intro = re.search(r'<p class="lead">(.*?)</p>', content, re.S)
     debut = content.find('<div class="box retenir')
-    # une mise en garde entre l'en-tête et l'encadré reste après l'introduction : rien ne bouge alors
-    if (not intro or debut < intro.end() or content[intro.end():debut].strip() != '</header>'
-            or len(strip_tags(intro.group(1))) <= INTRO_COURTE):
+    if not intro or debut < intro.end():
+        return content
+    # « Sécurité d'abord » avant l'encadré : il reste en tête, serré au téléphone, et l'introduction passe après,
+    # quelle que soit sa longueur. La phrase qui prévient du sujet reste avant.
+    entre = content[intro.end():debut]
+    securite = 'class="box safety' in entre
+    if not securite and (entre.strip() != '</header>' or len(strip_tags(intro.group(1))) <= INTRO_COURTE):
         return content
     fin = content.index('</div>', debut) + len('</div>')
     assert '<div' not in content[debut + 4:fin], 'encadré « Ce que je retiens » avec un bloc imbriqué'
-    return (content[:intro.start()] + f'<p class="lead lead--haut">{intro.group(1)}</p>' + content[intro.end():fin]
+    return (content[:intro.start()] + f'<p class="lead lead--haut">{intro.group(1)}</p>'
+            + content[intro.end():fin].replace('class="box safety', 'class="box safety safety--tete')
             + f'<p class="lead lead--bas">{intro.group(1)}</p>' + content[fin:])
 
 

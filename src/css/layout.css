@@ -3,6 +3,10 @@
    ========================================================================== */
 
 /* ---------- en-tête ---------- */
+/* Le trait de laiton de la barre déborde de 5 px sous elle (--lx-ombre-bande-haut). Un panneau latéral commence sous
+   le trait (--sous-barre) ; ce qui a un bord et reste collé garde en plus de l'air (--barre-ecart). */
+:root { --barre-trait: 5px; --sous-barre: calc(var(--barre-haut) + var(--barre-trait)); }
+:root[data-barre='libre'] { --barre-trait: 0px; }
 /* La bande pétrole du socle (lx-bande--haut), une rangée de 56 px. C'est la barre fixe du socle : barre.css la garde
    en haut de l'écran, barre.js la mesure et la laisse défiler avec la page dans une fenêtre trop basse. */
 .top {
@@ -79,12 +83,12 @@
 .main { flex: 1; min-width: 0; padding: var(--sp-5) var(--sp-4) calc(var(--sp-10) + 56px); overflow-wrap: break-word; }
 .page { max-width: var(--measure); margin: 0 auto; }
 .page--wide { max-width: 900px; }
-.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 50; opacity: 0; pointer-events: none; transition: opacity var(--dur-slow) var(--ease); }
+.scrim { position: fixed; inset: var(--sous-barre) 0 0; background: var(--scrim); z-index: 50; opacity: 0; pointer-events: none; transition: opacity var(--dur-slow) var(--ease); }
 .scrim.open { opacity: 1; pointer-events: auto; }
 
 /* ---------- rail / tiroir ---------- */
 .rail {
-  position: fixed; top: var(--barre-haut); bottom: 0; left: 0; width: min(var(--rail-w), 88vw); z-index: 55;
+  position: fixed; top: var(--sous-barre); bottom: 0; left: 0; width: min(var(--rail-w), 88vw); z-index: 55;
   background: var(--surface); border-right: 1px solid var(--line); overflow-y: auto; overscroll-behavior: contain;
   padding: var(--sp-3) var(--sp-3) var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-2);
   transform: translateX(-102%); transition: transform var(--dur-slow) var(--ease); visibility: hidden;
@@ -131,7 +135,7 @@
 .mhead-haut { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--sp-3); margin-bottom: var(--sp-2); }
 .retour a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); min-width: var(--tap); color: var(--ink-2); font-size: var(--fs-sm); text-decoration: none; }
 .retour a:hover { color: var(--primary-2); text-decoration: underline; }
-:is(#lx, .luxe) .mhead-haut .kicker { margin: 0; }
+:is(#lx, .luxe) .mhead .mhead-haut .kicker.lx-plaque { margin: 0; }
 .lead--bas { display: none; }
 .mhead { margin-bottom: var(--sp-5); }
 .mhead .kicker { font-size: var(--fs-xs); color: var(--ink-3); margin: 0 0 var(--sp-2); letter-spacing: 0.02em; font-weight: 600; text-transform: uppercase; }
@@ -187,7 +191,7 @@
 .totop svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- réglages ---------- */
-.settings { position: fixed; top: calc(var(--barre-place) + 10px); right: 10px; z-index: 65; width: min(320px, calc(100vw - 20px)); padding: var(--sp-3) var(--sp-4); display: none; }
+.settings { position: fixed; top: calc(var(--barre-place) + var(--barre-ecart)); right: 10px; z-index: 65; width: min(320px, calc(100vw - 20px)); padding: var(--sp-3) var(--sp-4); display: none; }
 .settings.open { display: block; animation: rise var(--dur) var(--ease); }
 .settings h2 { font-size: 1rem; margin: 0 0 var(--sp-2); padding: 0; }
 .settings .row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) 0; border-top: 1px solid var(--line-2); font-size: var(--fs-sm); }

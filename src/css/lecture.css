@@ -25,7 +25,7 @@
   :is(#lx, .luxe) #searchBtn { display: none; }
   .search .ico { top: 12px; }
   .search .clr { width: var(--tap); height: var(--tap); top: 0; right: 0; }
-  .results { top: 50px; }
+  .results { top: calc(50px + var(--barre-ecart)); }
   .results .r { min-height: var(--tap); }
   .results .r .sec { font-size: var(--fs-xs); }
   .results .r .sn, .results .empty { font-size: var(--fs-sm); }
@@ -43,7 +43,7 @@
   .foot .build { font-size: var(--fs-xs); }
   .foot .build a { display: inline-flex; align-items: center; min-height: var(--tap); }
   :is(#lx, .luxe) .bottombar .lx-touche { font-size: max(16px, min(1rem, 4.6vw)); }
-  .settings { max-height: calc(100dvh - var(--barre-place) - 12px); overflow-y: auto; width: min(360px, calc(100vw - 20px)); }
+  .settings { max-height: calc(100dvh - var(--barre-place) - 2 * var(--barre-ecart)); overflow-y: auto; width: min(360px, calc(100vw - 20px)); }
   .settings h2 { font-size: var(--fs-base); }
   .settings .row { flex-wrap: wrap; }
   /* le socle compte en rem : avec « A− », une touche garde 44 px et son texte 16 px */
@@ -74,14 +74,14 @@
   .sheet .sf a, .backbar a { display: inline-flex; align-items: center; min-height: var(--tap); }
   .gl-nav a, .gl-nav .off { min-width: var(--tap); height: var(--tap); }
   /* sous la barre du site, une seconde bande reste collée : une ancre s'arrête aussi sous elle */
-  .gl-letter, .gl-entry { scroll-margin-top: 4.5rem; }
+  .gl-letter, .gl-entry { scroll-margin-top: 5.25rem; }
   /* au-delà du téléphone, les 26 lettres prennent 2 rangées */
-  @media (min-width: 641px) { .gl-letter, .gl-entry { scroll-margin-top: 7.5rem; } }
-  .age { scroll-margin-top: 5.5rem; }
-  body:has(.backbar:not([hidden])) .reflist li { scroll-margin-top: 4.5rem; }
+  @media (min-width: 641px) { .gl-letter, .gl-entry { scroll-margin-top: 8.25rem; } }
+  .age { scroll-margin-top: 6.25rem; }
+  body:has(.backbar:not([hidden])) .reflist li { scroll-margin-top: 5.25rem; }
   /* avec le retour à la lecture, lui seul reste collé : les lettres se placent dessous et défilent */
   body:has(.backbar:not([hidden])) .gl-nav { position: static; }
-  body:has(.backbar:not([hidden])) :is(.gl-letter, .gl-entry) { scroll-margin-top: 4.5rem; }
+  body:has(.backbar:not([hidden])) :is(.gl-letter, .gl-entry) { scroll-margin-top: 5.25rem; }
   .gl-entry h3 { font-size: var(--fs-md); }
   .two > * { min-width: 0; overflow-wrap: break-word; }
   .gl-entry .ext a { display: inline-flex; align-items: center; min-height: var(--tap); max-width: 100%; overflow-wrap: anywhere; }
@@ -135,7 +135,7 @@
   /* la recherche devient un bouton loupe qui ouvre le champ sous l'en-tête */
   :is(#lx, .luxe) #searchBtn { display: inline-flex; }
   .top .spacer { display: block; flex: 1 1 auto; }
-  .top .search { display: none; position: absolute; top: 100%; left: 0; right: 0; max-width: none; padding: 8px 12px; background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); }
+  .top .search { display: none; position: absolute; top: calc(100% + var(--barre-trait)); left: 0; right: 0; max-width: none; padding: 8px 12px; background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); }
   .top .search.open { display: block; }
   .top .search .ico { left: 24px; top: 20px; }
   .top .search .clr { top: 8px; right: 12px; }
@@ -245,9 +245,14 @@
   html:is([data-type="module"], [data-type="page"]) .retenir li { margin: 2px 0; line-height: 1.45; }
 }
 @media screen and (max-width: 640px) {
-  html:is([data-type="module"], [data-type="page"]) .main { padding-top: 8px; }
+  html:is([data-type="module"], [data-type="page"]) .main { padding-top: var(--barre-ecart); }
   html:is([data-type="module"], [data-type="page"]) .mhead { margin-bottom: 8px; }
   html:is([data-type="module"], [data-type="page"]) .mhead-haut { margin-bottom: 4px; column-gap: 10px; }
+  /* le retour et l'étiquette restent sur la même rangée, au même milieu : le retour prend 2 lignes si la place manque */
+  html[data-type="module"] .mhead-haut { column-gap: 8px; }
+  html[data-type="module"] .mhead-haut .retour { flex: 1 1 0; min-width: min-content; max-width: max-content; }
+  html[data-type="module"] .mhead-haut .retour a { font-size: max(16px, 1rem); line-height: 1.2; }
+  :is(#lx, .luxe) .mhead .mhead-haut .kicker.lx-plaque { padding-inline: 8px; }
   html:is([data-type="module"], [data-type="page"]) .mhead h1 { font-size: 1.5rem; line-height: 1.2; }
   html:is([data-type="module"], [data-type="page"]) .mhead .lead { margin-top: 4px; font-size: var(--fs-sm); line-height: 1.4; }
   html:is([data-type="module"], [data-type="page"]) .lead--haut { display: none; }
@@ -257,4 +262,9 @@
   html:is([data-type="module"], [data-type="page"]) .retenir ol { padding-left: 1.2rem; }
   html:is([data-type="module"], [data-type="page"]) .retenir li { margin: 4px 0; line-height: 1.4; }
   html:is([data-type="module"], [data-type="page"]) .retenir--long li { font-size: var(--fs-sm); line-height: 1.35; }
+  /* « Sécurité d'abord » en tête de page : mêmes mots, moins de place, pour que ses 2 paragraphes commencent à l'écran */
+  html:is([data-type="module"], [data-type="page"]) .safety--tete { margin-block: 8px; padding: 8px 10px; }
+  html:is([data-type="module"], [data-type="page"]) .safety--tete .bt { margin-bottom: 2px; }
+  html:is([data-type="module"], [data-type="page"]) .safety--tete p { margin-block: 8px 0; font-size: var(--fs-sm); line-height: 1.45; }
+  html:is([data-type="module"], [data-type="page"]) .mhead + .small { margin-block: 0 8px; line-height: 1.4; }
 }
