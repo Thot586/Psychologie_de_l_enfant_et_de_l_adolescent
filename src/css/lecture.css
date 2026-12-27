@@ -123,7 +123,7 @@
 @media screen and (max-width: 1023.98px) {
   :is(#lx, .luxe) .totop { display: none; }
   .bottombar { display: flex; }
-  /* en-tête masqué au défilement : les barres collantes montent à sa place */
+  /* en-tête retiré dans une fenêtre très basse : les barres collantes montent à sa place */
   body:has(> .top.is-hidden) :is(.gl-nav, .agebar, .backbar) { top: 0; }
 }
 
@@ -145,7 +145,7 @@
   .pagenav { margin: var(--sp-3) 0 var(--sp-4); }
   .hero { padding: var(--sp-3) 0 0; }
   .session-card { padding: 16px 14px 14px; }
-  .session-card .vignette { height: 6rem; }
+  .session-card .vignette { --haut: 6rem; }
   .doors, .grid2 { gap: 8px; }
 
   :is(#lx, .luxe) .gl-nav { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
@@ -158,4 +158,48 @@
 }
 @media screen and (max-width: 340px) {
   html { font-size: 100%; }
+}
+
+/* ---------- accueil : les cartes en rangées dès que 3 colonnes ne tiennent plus ----------
+   L'essentiel (le titre et les 3 cours) tient sur un écran : les espaces et le titre suivent la hauteur visible
+   (svh), la largeur suit la place disponible (cqi). Les seuils sont en rem : un texte agrandi les déplace avec lui. */
+@media screen {
+  html[data-type="hub"] .page { container: accueil / inline-size; }
+
+  @container accueil (max-width: 40.49rem) {
+    html[data-type="hub"] .hero { padding: clamp(0px, 0.6svh, 8px) 0 0; }
+    html[data-type="hub"] .hero .kicker { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    html[data-type="hub"] .hero h1 { margin: 0; font-size: clamp(1.375rem, min(7.4cqi, 5.2svh), 2.4rem); line-height: 1.15; text-wrap: balance; }
+    html[data-type="hub"] .hero .lead { margin: clamp(4px, 0.8svh, 10px) 0 0; font-size: 1rem; line-height: 1.4; letter-spacing: -0.01em; }
+    html[data-type="hub"] .courses { grid-template-columns: minmax(0, 1fr); gap: clamp(6px, 1.2svh, 14px); margin-top: clamp(8px, 1.4svh, 16px); }
+
+    html[data-type="hub"] .session-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 12px; min-height: var(--tap); padding: clamp(9px, 1.4svh, 16px) 10px clamp(6px, 1.1svh, 14px); }
+    html[data-type="hub"] .session-card .vignette { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: min(31cqi, 26svh); margin: 0; }
+    html[data-type="hub"] .session-card h2 { grid-column: 2; align-self: end; margin: 0; font-size: max(18px, 1.125rem); line-height: 1.2; }
+    html[data-type="hub"] .session-card p { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    html[data-type="hub"] .session-card .meta { grid-column: 2; align-self: start; margin-top: 4px; font-size: 1rem; line-height: 1.3; }
+    html[data-type="hub"] .session-card .go-mot { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+
+  /* texte très agrandi : la vignette passe au-dessus, le titre garde toute la largeur */
+  @container accueil (max-width: 17rem) {
+    html[data-type="hub"] .session-card { grid-template-columns: minmax(0, 1fr); }
+    html[data-type="hub"] .session-card .vignette { grid-row: auto; justify-self: center; width: min(100%, 12rem); margin-bottom: 6px; }
+    html[data-type="hub"] .session-card h2, html[data-type="hub"] .session-card .meta { grid-column: 1; }
+  }
+}
+
+/* écran bas et assez large (téléphone à l'horizontale) : 3 colonnes serrées, sans la phrase de description */
+@media screen and (max-height: 31rem) and (min-width: 36rem) {
+  html[data-type="hub"] .hero { padding: 0; }
+  html[data-type="hub"] .hero .kicker { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html[data-type="hub"] .hero h1 { margin: 0; font-size: clamp(1.25rem, 6svh, 2.4rem); line-height: 1.15; text-wrap: balance; }
+  html[data-type="hub"] .hero .lead { margin: 4px 0 0; font-size: 1rem; line-height: 1.35; }
+  html[data-type="hub"] .courses { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  html[data-type="hub"] .session-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; min-height: var(--tap); padding: 9px 8px 6px; }
+  html[data-type="hub"] .session-card .vignette { grid-column: 1; grid-row: auto; justify-self: center; width: min(100%, 22svh); margin: 0 0 4px; }
+  html[data-type="hub"] .session-card h2 { grid-column: 1; align-self: start; margin: 0; font-size: max(18px, 1.125rem); line-height: 1.2; }
+  html[data-type="hub"] .session-card p { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html[data-type="hub"] .session-card .meta { grid-column: 1; align-self: end; margin-top: 4px; font-size: 1rem; line-height: 1.3; }
+  html[data-type="hub"] .session-card .go-mot { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }

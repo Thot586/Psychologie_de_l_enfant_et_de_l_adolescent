@@ -1,8 +1,33 @@
 {
   "ecouter-cote-a-cote": {
     "titre": "Écouter côte à côte",
-    "alt": "Un parent et un enfant étendent le linge. L'enfant parle en donnant une pince. Le parent tient un drap d'une main, se penche vers l'enfant et prend la pince de l'autre main. Il écoute, la bouche fermée. Tous les deux regardent la pince.",
+    "alt": "Un parent et un enfant étendent le linge. L'enfant, un torchon sur le bras, parle en donnant une pince. Le parent tient une serviette sur le fil, se penche vers l'enfant et tend l'autre main, ouverte. Il écoute, la bouche fermée. Tous les deux regardent la pince.",
     "note": "Beaucoup d'enfants se confient plus volontiers côte à côte qu'assis en face d'un adulte qui attend une réponse.",
     "source": "Dessin fait pour ce site"
+  },
+  "adulte-refuge": {
+    "titre": "Un adulte fiable, tout près",
+    "alt": "Dehors, il pleut. Un enfant et un adulte sont assis sur un banc, à l'abri sous un toit. L'adulte se penche et tend une main ouverte. L'enfant, triste, y pose sa main. L'adulte ne la serre pas.",
+    "note": "Un seul adulte fiable peut changer beaucoup.",
+    "source": "Dessin fait pour ce site"
+  },
+  "temoins-vers-la-cible": {
+    "titre": "Les témoins vont vers l'enfant seul",
+    "alt": "Dans la cour de l'école, un enfant triste est assis sur un muret. Un camarade s'est assis à côté de lui et lui tend un biscuit. Une autre camarade arrive et lui fait signe de la main.",
+    "note": "Un harcèlement s'affaiblit quand son public se retire ou bascule.",
+    "source": "Dessin fait pour ce site"
+  },
+  "grandir-quatre-ages": {
+    "titre": "Le même enfant grandit",
+    "alt": "Le même enfant à quatre âges, du plus petit au plus grand. À 7 ans, il tient un ballon. À 11 ans, il montre un cahier ouvert. À 13 ans, il porte un sac sur l'épaule et regarde ailleurs, rêveur. À 16 ans, il dépasse les autres d'une tête. Au mur, une toise garde la trace de ses quatre tailles.",
+    "note": "Chaque enfant suit la même grande séquence, mais à son rythme.",
+    "source": "Dessin fait pour ce site"
+  },
+  "nuit-telephone": {
+    "titre": "La nuit, le téléphone se recharge hors de la chambre",
+    "alt": "À gauche, un lit, avec un réveil et une lampe de chevet, sans téléphone. À droite, ailleurs dans la maison, deux téléphones se rechargent sur une petite table, branchés à la même prise.",
+    "note": "Un seul lieu de recharge, hors des chambres, pour tous les téléphones de la maison, adultes compris.",
+    "source": "Pièces faites pour ce site",
+    "hauteur": 500
   }
 }

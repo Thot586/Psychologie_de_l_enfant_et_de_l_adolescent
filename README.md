@@ -43,7 +43,7 @@ aide/                          cours « Trouver de l'aide » : sommaire, modules
 glossaire.html  references.html   pages partagées (générées)
 assets/css  assets/js  assets/icons
 vendor/socle                   copie vérifiée du socle visuel commun (polices, jetons, pièces en relief), jamais modifiée à la main
-assets/img                     images peintes à la gouache, faites par `illustrations/` du dépôt fenohasina-village
+assets/img                     images peintes (scènes à la gouache, pièces 3D, vignettes), textes dans data/images.json
 data/                          glossaire, références, figures, schémas, quiz, interactifs, index de recherche
 src/site.json                  manifeste : cours (clé « sessions »), étapes, pages, redirections
 src/shell/                     coquille commune (head, en-tête, navigation, pied)
@@ -57,7 +57,7 @@ manifest.webmanifest  sw.js    application web installable, hors ligne
 ### Ajouter ou déplacer un cours
 
 1. Dans `src/site.json`, ajouter une entrée à `sessions` : `slug` (nom du dossier), `title`, `short_title`,
-   `card` (la phrase de la carte d'accueil), `vignette` (nom d'un SVG de `src/figures`, facultatif), `steps`
+   `card` (la phrase de la carte d'accueil), `vignette` (nom d'une image 640 × 360 de `assets/img`, facultatif), `steps`
    (les étapes et leurs modules, dans l'ordre) et `pages`.
 2. Écrire les corps dans `src/body/<slug>/`, et un quiz `data/quiz/<page>.json` par module. Un nom de module
    est unique sur tout le site.

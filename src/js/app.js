@@ -268,7 +268,9 @@ if (resume) {
   }
 }
 
-/* ---------- en-tête et barre basse masqués au défilement ; retour en haut ; TOC active ---------- */
+/* ---------- barre basse masquée au défilement ; retour en haut ; TOC active ---------- */
+/* L'en-tête reste en haut de l'écran. Il ne se retire que dans une fenêtre très basse,
+   où il prendrait plus d'un sixième de la hauteur (téléphone couché). */
 const top = $('#top');
 const bottombar = $('#bottombar');
 const totop = $('#totop');
@@ -280,9 +282,10 @@ window.addEventListener('scroll', () => {
   requestAnimationFrame(() => {
     const y = window.scrollY;
     const mobile = window.innerWidth < 1024;
+    const tropHaut = top && top.offsetHeight > window.innerHeight / 6;
     if (mobile && Math.abs(y - lastY) > 12) {
       const down = y > lastY && y > 80;
-      top && top.classList.toggle('is-hidden', down && !$('.results.open') && !$('.search.open'));
+      top && top.classList.toggle('is-hidden', tropHaut && down && !$('.results.open') && !$('.search.open'));
       bottombar && !$('.banner.show') && bottombar.classList.toggle('is-hidden', down);
       lastY = y;
     } else if (!mobile) {

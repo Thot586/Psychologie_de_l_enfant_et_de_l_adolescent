@@ -1,5 +1,5 @@
-/* généré par scripts/build.py 2026-12-26.2138 : modifier src/css/ */
-:root { --build: "2026-12-26.2138"; }
+/* généré par scripts/build.py 2026-12-27.0156 : modifier src/css/ */
+:root { --build: "2026-12-27.0156"; }
 /* ==========================================================================
    Jetons du site
    Les couleurs, les polices et les arrondis viennent du socle commun (vendor/socle/jetons.css et luxe-nuit.css) :
@@ -719,8 +719,9 @@ html[data-type="hub"] .main { padding-top: var(--sp-3); }
 .session-card { display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 20px 18px 16px; position: relative; overflow: hidden; }
 .session-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3), var(--a4)); }
 .session-card:hover { color: var(--ink); }
-.session-card .vignette { display: flex; justify-content: center; height: clamp(4.5rem, 13vh, 9rem); margin-bottom: var(--sp-2); }
-.session-card .vignette svg { width: 100%; height: 100%; }
+/* la vignette peinte, entière en 16:9 : sa hauteur est bornée pour que les cartes tiennent à l'écran, et une carte étroite la réduit */
+.session-card .vignette { --haut: clamp(4.5rem, 13vh, 9rem); align-self: center; width: min(100%, var(--haut) * 16 / 9); aspect-ratio: 16 / 9; margin-bottom: var(--sp-2); }
+.session-card .vignette img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: var(--r-lg, 12px); }
 .session-card h2 { margin: 0 0 8px; padding: 0; border: 0; font-size: var(--fs-md); line-height: 1.25; }
 .session-card p { color: var(--ink-2); margin: 0 0 var(--sp-3); }
 .session-card .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; margin-top: auto; font-size: var(--fs-sm); color: var(--ink-3); }
@@ -1300,7 +1301,7 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
 @media screen and (max-width: 1023.98px) {
   :is(#lx, .luxe) .totop { display: none; }
   .bottombar { display: flex; }
-  /* en-tête masqué au défilement : les barres collantes montent à sa place */
+  /* en-tête retiré dans une fenêtre très basse : les barres collantes montent à sa place */
   body:has(> .top.is-hidden) :is(.gl-nav, .agebar, .backbar) { top: 0; }
 }
 
@@ -1322,7 +1323,7 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
   .pagenav { margin: var(--sp-3) 0 var(--sp-4); }
   .hero { padding: var(--sp-3) 0 0; }
   .session-card { padding: 16px 14px 14px; }
-  .session-card .vignette { height: 6rem; }
+  .session-card .vignette { --haut: 6rem; }
   .doors, .grid2 { gap: 8px; }
 
   :is(#lx, .luxe) .gl-nav { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
@@ -1337,19 +1338,58 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
   html { font-size: 100%; }
 }
 
+/* ---------- accueil : les cartes en rangées dès que 3 colonnes ne tiennent plus ----------
+   L'essentiel (le titre et les 3 cours) tient sur un écran : les espaces et le titre suivent la hauteur visible
+   (svh), la largeur suit la place disponible (cqi). Les seuils sont en rem : un texte agrandi les déplace avec lui. */
+@media screen {
+  html[data-type="hub"] .page { container: accueil / inline-size; }
+
+  @container accueil (max-width: 40.49rem) {
+    html[data-type="hub"] .hero { padding: clamp(0px, 0.6svh, 8px) 0 0; }
+    html[data-type="hub"] .hero .kicker { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    html[data-type="hub"] .hero h1 { margin: 0; font-size: clamp(1.375rem, min(7.4cqi, 5.2svh), 2.4rem); line-height: 1.15; text-wrap: balance; }
+    html[data-type="hub"] .hero .lead { margin: clamp(4px, 0.8svh, 10px) 0 0; font-size: 1rem; line-height: 1.4; letter-spacing: -0.01em; }
+    html[data-type="hub"] .courses { grid-template-columns: minmax(0, 1fr); gap: clamp(6px, 1.2svh, 14px); margin-top: clamp(8px, 1.4svh, 16px); }
+
+    html[data-type="hub"] .session-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 12px; min-height: var(--tap); padding: clamp(9px, 1.4svh, 16px) 10px clamp(6px, 1.1svh, 14px); }
+    html[data-type="hub"] .session-card .vignette { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: min(31cqi, 26svh); margin: 0; }
+    html[data-type="hub"] .session-card h2 { grid-column: 2; align-self: end; margin: 0; font-size: max(18px, 1.125rem); line-height: 1.2; }
+    html[data-type="hub"] .session-card p { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    html[data-type="hub"] .session-card .meta { grid-column: 2; align-self: start; margin-top: 4px; font-size: 1rem; line-height: 1.3; }
+    html[data-type="hub"] .session-card .go-mot { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+
+  /* texte très agrandi : la vignette passe au-dessus, le titre garde toute la largeur */
+  @container accueil (max-width: 17rem) {
+    html[data-type="hub"] .session-card { grid-template-columns: minmax(0, 1fr); }
+    html[data-type="hub"] .session-card .vignette { grid-row: auto; justify-self: center; width: min(100%, 12rem); margin-bottom: 6px; }
+    html[data-type="hub"] .session-card h2, html[data-type="hub"] .session-card .meta { grid-column: 1; }
+  }
+}
+
+/* écran bas et assez large (téléphone à l'horizontale) : 3 colonnes serrées, sans la phrase de description */
+@media screen and (max-height: 31rem) and (min-width: 36rem) {
+  html[data-type="hub"] .hero { padding: 0; }
+  html[data-type="hub"] .hero .kicker { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html[data-type="hub"] .hero h1 { margin: 0; font-size: clamp(1.25rem, 6svh, 2.4rem); line-height: 1.15; text-wrap: balance; }
+  html[data-type="hub"] .hero .lead { margin: 4px 0 0; font-size: 1rem; line-height: 1.35; }
+  html[data-type="hub"] .courses { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  html[data-type="hub"] .session-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; min-height: var(--tap); padding: 9px 8px 6px; }
+  html[data-type="hub"] .session-card .vignette { grid-column: 1; grid-row: auto; justify-self: center; width: min(100%, 22svh); margin: 0 0 4px; }
+  html[data-type="hub"] .session-card h2 { grid-column: 1; align-self: start; margin: 0; font-size: max(18px, 1.125rem); line-height: 1.2; }
+  html[data-type="hub"] .session-card p { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html[data-type="hub"] .session-card .meta { grid-column: 1; align-self: end; margin-top: 4px; font-size: 1rem; line-height: 1.3; }
+  html[data-type="hub"] .session-card .go-mot { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
 
 /* ==========================================================================
-   Illustrations au feutre (scripts/illustrations.py) : encre, papier, aplats pastel.
+   L’iceberg au feutre (scripts/illustrations.py) : encre, papier, aplats pastel.
    Le papier est la couleur de la boîte de figure, pour que les pièces se masquent entre elles.
    ========================================================================== */
 :root {
   --il-encre: #141818;
   --il-papier: var(--surface);
-  --il-ciel: #B6D3F0;    /* l'enfant dont on parle */
-  --il-sauge: #C1DECB;   /* l'adulte ou le camarade qui aide */
-  --il-gris: #E4DFD3;    /* décor, objets, personne à distance */
-  --il-peche: #F6D2C2;   /* bois, petits objets chauds */
-  --il-nuit: #A9BBE0;
   --il-eau: #C6DDF5;
   --il-fond: #DCEAFA;    /* glace sous l'eau */
   --il-glace: #F4F8FD;
@@ -1358,31 +1398,23 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --il-encre: #E4E9EE; --il-ciel: #2F4D72; --il-sauge: #2E5442; --il-gris: #3B3F4A; --il-peche: #6B3D2C;
-    --il-nuit: #25365E; --il-eau: #1B3050; --il-fond: #2B4568; --il-glace: #4A6185; --il-ombre: #364C70;
+    --il-encre: #E4E9EE; --il-eau: #1B3050; --il-fond: #2B4568; --il-glace: #4A6185; --il-ombre: #364C70;
   }
 }
 
 :root[data-theme="dark"] {
-  --il-encre: #E4E9EE; --il-ciel: #2F4D72; --il-sauge: #2E5442; --il-gris: #3B3F4A; --il-peche: #6B3D2C;
-  --il-nuit: #25365E; --il-eau: #1B3050; --il-fond: #2B4568; --il-glace: #4A6185; --il-ombre: #364C70;
+  --il-encre: #E4E9EE; --il-eau: #1B3050; --il-fond: #2B4568; --il-glace: #4A6185; --il-ombre: #364C70;
 }
 
 @media print {
   :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
-    --il-encre: #141818; --il-papier: #FFFFFF; --il-ciel: #B6D3F0; --il-sauge: #C1DECB; --il-gris: #E4DFD3; --il-peche: #F6D2C2;
-    --il-nuit: #A9BBE0; --il-eau: #C6DDF5; --il-fond: #DCEAFA; --il-glace: #F4F8FD; --il-ombre: #D9E5F3;
+    --il-encre: #141818; --il-papier: #FFFFFF; --il-eau: #C6DDF5; --il-fond: #DCEAFA; --il-glace: #F4F8FD; --il-ombre: #D9E5F3;
   }
   .illu { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 .illu .il-e { fill: var(--il-encre); }
 .illu .il-pa { fill: var(--il-papier); }
-.illu .il-ciel { fill: var(--il-ciel); }
-.illu .il-sauge { fill: var(--il-sauge); }
-.illu .il-gris { fill: var(--il-gris); }
-.illu .il-peche { fill: var(--il-peche); }
-.illu .il-nuit { fill: var(--il-nuit); }
 .illu .il-eau { fill: var(--il-eau); }
 .illu .il-fond { fill: var(--il-fond); }
 .illu .il-glace { fill: var(--il-glace); }
@@ -1399,7 +1431,7 @@ figure.fig .fig-box > svg.illu.illu { min-width: 0; max-width: 440px; max-height
 }
 
 /* dessins en hauteur : plus étroits sur grand écran, pour tenir dans la fenêtre */
-figure.fig[id^="fig-iceberg"] .fig-box > svg.illu.illu, figure.fig[id^="fig-arreter"] .fig-box > svg.illu.illu { max-width: 356px; }
+figure.fig[id^="fig-iceberg"] .fig-box > svg.illu.illu { max-width: 356px; }
 
 
 /* ==========================================================================
