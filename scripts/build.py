@@ -825,31 +825,56 @@ def render_rail(page):
     return '\n'.join(out)
 
 
-def render_crumb(page):
+def render_retour(page):
+    """Une seule ligne vers le niveau au-dessus. Sur ordinateur, le sommaire de gauche la remplace."""
     if page['type'] == 'hub':
         return ''
-    items = [(rel(page['out'], 'index.html'), 'Accueil')]
     sess = page['session']
-    if sess:
-        if page['type'] == 'session-index':
-            items.append((None, sess['short_title']))
-        else:
-            items.append((rel(page['out'], f'{sess["slug"]}/index.html'), sess['short_title']))
-            if page['type'] == 'module':
-                st = sess['_step_of'].get(page['slug'])
-                if st:
-                    items.append((rel(page['out'], f'{sess["slug"]}/index.html') + f'#etape-{st["key"].lower()}', f'Étape {st["key"]} · {st["title"]}'))
-                items.append((None, f'Module {page["num"]}'))
-            else:
-                items.append((None, page['title']))
+    if sess and page['type'] != 'session-index':
+        cible, nom = f'{sess["slug"]}/index.html', sess['short_title']
     else:
-        items.append((None, page['title']))
-    parts = []
-    for i, (href, label) in enumerate(items):
-        if i:
-            parts.append('<span class="sep" aria-hidden="true">›</span>')
-        parts.append(f'<a href="{href}">{esc(label)}</a>' if href else f'<span aria-current="page">{esc(label)}</span>')
-    return '<nav class="crumb" aria-label="Fil d\'Ariane">' + ''.join(parts) + '</nav>'
+        cible, nom = 'index.html', 'Accueil'
+    return (f'<nav class="retour" aria-label="Retour"><a class="plain" href="{rel(page["out"], cible)}">'
+            f'<span aria-hidden="true">‹</span> {esc(nom)}</a></nav>')
+
+
+def poser_retour(content, retour):
+    """Le retour et l'étiquette de la page partagent la première ligne du titre."""
+    if not retour:
+        return content
+    tete = re.compile(r'<header class="mhead">\s*(<p class="kicker[^"]*">.*?</p>)?', re.S)
+    if not tete.search(content):
+        return retour + content
+    return tete.sub(lambda m: f'<header class="mhead"><div class="mhead-haut">{retour}{m.group(1) or ""}</div>', content, count=1)
+
+
+# Au-delà, l'introduction dépasse 4 lignes sur un téléphone : elle passe alors après « Ce que je retiens ».
+INTRO_COURTE = 155
+# Au-delà, les 2 premiers points ne tiennent pas sur un téléphone à 19 px : l'encadré passe à 17 px.
+POINTS_LONGS = 700
+
+
+def serrer_points(content):
+    box = re.search(r'<div class="box retenir[^"]*">(.*?)</div>', content, re.S)
+    points = re.findall(r'<li[^>]*>(.*?)</li>', box.group(1), re.S)[:2] if box else []
+    if sum(len(strip_tags(p)) for p in points) <= POINTS_LONGS:
+        return content
+    return content.replace('<div class="box retenir', '<div class="box retenir retenir--long', 1)
+
+
+def intro_au_telephone(content):
+    """L'introduction longue est écrite aux deux places ; la feuille de styles n'en montre qu'une, si bien que
+    l'ordre lu et l'ordre du clavier restent celui de l'écran."""
+    intro = re.search(r'<p class="lead">(.*?)</p>', content, re.S)
+    debut = content.find('<div class="box retenir')
+    # une mise en garde entre l'en-tête et l'encadré reste après l'introduction : rien ne bouge alors
+    if (not intro or debut < intro.end() or content[intro.end():debut].strip() != '</header>'
+            or len(strip_tags(intro.group(1))) <= INTRO_COURTE):
+        return content
+    fin = content.index('</div>', debut) + len('</div>')
+    assert '<div' not in content[debut + 4:fin], 'encadré « Ce que je retiens » avec un bloc imbriqué'
+    return (content[:intro.start()] + f'<p class="lead lead--haut">{intro.group(1)}</p>' + content[intro.end():fin]
+            + f'<p class="lead lead--bas">{intro.group(1)}</p>' + content[fin:])
 
 
 def page_label(p):
@@ -951,7 +976,7 @@ def fix_heading_order(html_fragment):
 
 
 def wrap(page, content, refs_used, gloss_used):
-    content = habiller(fix_heading_order(content))
+    content = poser_retour(serrer_points(intro_au_telephone(habiller(fix_heading_order(content)))), render_retour(page))
     root = root_prefix(page['out'])
     body_class = f'luxe page-{page["type"]}' + ('' if page['session'] else ' no-rail') + (' has-margin' if page['type'] in ('module', 'page') else '')
     head = fill(read(SHELL / 'head.html'), {
@@ -982,7 +1007,7 @@ def wrap(page, content, refs_used, gloss_used):
         'methode_url': root + METHODE,
         'refs_json': refs_json.replace('</', '<\\/'), 'gloss_json': gloss_json.replace('</', '<\\/'),
     })
-    main = ['<main id="main" class="main">', render_crumb(page), f'<article class="page{" has-margin" if page["type"] in ("module", "page") else ""}{" page--wide" if page["type"] in ("glossaire", "references", "session-index", "hub") else ""}">', content, '</article>', render_pager(page), '</main>']
+    main = ['<main id="main" class="main">', f'<article class="page{" has-margin" if page["type"] in ("module", "page") else ""}{" page--wide" if page["type"] in ("glossaire", "references", "session-index", "hub") else ""}">', content, '</article>', render_pager(page), '</main>']
     return head + header + render_rail(page) + '\n'.join(main) + footer
 
 
@@ -1267,6 +1292,8 @@ def main():
     changed += write_if_changed(ROOT / '.nojekyll', '')
     # pages spéciales
     off = read(SHELL / 'offline.html')
+    liens = ''.join(f'<li><a href="{S["base_path"]}{t}">{esc(n)}</a></li>' for t, n in BARRE)
+    off = off.replace('{{barre_links}}', liens).replace('{{site_short}}', esc(S['short_title']))
     changed += write_if_changed(ROOT / 'hors-ligne.html', insecables(fill(off, {'build_id': BUILD_ID, 'title': 'Hors ligne', 'site_title': esc(S['title']), 'heading': 'Vous êtes hors ligne', 'text': 'Cette page n\'a pas encore été enregistrée sur votre appareil. Les pages déjà consultées restent disponibles ; reconnectez-vous pour ouvrir celle-ci, ou rendez tout le site disponible hors ligne depuis les réglages.', 'base_path': S['base_path'], 'author': esc(S['author'])})))
     changed += write_if_changed(ROOT / '404.html', insecables(fill(off, {'build_id': BUILD_ID, 'title': 'Page introuvable', 'site_title': esc(S['title']), 'heading': 'Page introuvable', 'text': 'L\'adresse demandée n\'existe pas ou a changé. Utilisez les liens ci-dessous ou la recherche du site.', 'base_path': S['base_path'], 'author': esc(S['author'])})))
     # service worker

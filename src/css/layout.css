@@ -90,8 +90,6 @@
   transform: translateX(-102%); transition: transform var(--dur-slow) var(--ease); visibility: hidden;
 }
 .rail.open { transform: none; box-shadow: var(--shadow-md); visibility: visible; }
-/* barre qui défile avec la page : le tiroir ouvert passe devant elle */
-:root[data-barre='libre'] .rail.open { z-index: calc(var(--barre-rang) + 1); }
 /* les pages du site, dans le tiroir */
 .rail-site { list-style: none; margin: 0; padding: 0; max-width: none; }
 .rail-site li { margin: 0; }
@@ -128,14 +126,13 @@
 .rail-links { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: var(--sp-2); }
 .rail-links a { font-size: 0.82rem; color: var(--ink-2); }
 
-/* ---------- fil d'Ariane ---------- */
-.crumb { font-size: var(--fs-xs); color: var(--ink-3); margin: 0 auto var(--sp-4); max-width: var(--measure); display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
-.crumb a { color: var(--ink-2); text-decoration: none; }
-.crumb a:hover { color: var(--primary-2); text-decoration: underline; }
-.crumb .sep { opacity: 0.5; }
-.crumb [aria-current] { color: var(--ink); font-weight: 600; }
 
 /* ---------- en-tête de page ---------- */
+.mhead-haut { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--sp-3); margin-bottom: var(--sp-2); }
+.retour a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); min-width: var(--tap); color: var(--ink-2); font-size: var(--fs-sm); text-decoration: none; }
+.retour a:hover { color: var(--primary-2); text-decoration: underline; }
+:is(#lx, .luxe) .mhead-haut .kicker { margin: 0; }
+.lead--bas { display: none; }
 .mhead { margin-bottom: var(--sp-5); }
 .mhead .kicker { font-size: var(--fs-xs); color: var(--ink-3); margin: 0 0 var(--sp-2); letter-spacing: 0.02em; font-weight: 600; text-transform: uppercase; }
 .mhead .lead { font-size: 1.12rem; color: var(--ink-2); margin: var(--sp-3) 0 0; line-height: 1.55; }
@@ -227,6 +224,7 @@
   body:not(.no-rail) .scrim { display: none; }
   :is(#lx, .luxe):not(.no-rail) #menuBtn { display: none; }
   .rail-site--cours { display: none; }
+  body:not(.no-rail) .retour { display: none; }
   .main { margin-left: var(--rail-w); padding: var(--sp-7) var(--sp-8) var(--sp-10); }
   .bottombar { display: none; }
   .totop { bottom: 24px; right: 24px; }

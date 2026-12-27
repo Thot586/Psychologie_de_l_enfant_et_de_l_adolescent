@@ -36,14 +36,6 @@
   --aside-w: 20rem;
   --tap: 44px;
 
-  /* la barre fixe (vendor/socle/barre.css et barre.js, socle 0.10.0) : les 5 jetons du jetons.css de cette version,
-     redits ici tant que la copie du socle reste en 0.7.0. Seul le rang change : la barre passe au-dessus du tiroir. */
-  --barre-haut: 3.5rem;     /* ce qui reste collé en haut de l'écran */
-  --barre-place: 0px;       /* ce que la barre prend en haut de la page */
-  --barre-retrait: 0px;
-  --barre-ecart: 0.75rem;   /* entre la barre et l'ancre ouverte */
-  --barre-rang: 60;
-
   /* ---- couleurs : les noms du site, pris dans le socle ---- */
   --paper: var(--lx-papier);
   --surface: var(--feuille);

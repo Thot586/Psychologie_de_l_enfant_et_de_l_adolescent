@@ -12,10 +12,16 @@
 <link rel="stylesheet" href="{{base_path}}vendor/socle/base.css?v={{build_id}}">
 <link rel="stylesheet" href="{{base_path}}vendor/socle/luxe.css?v={{build_id}}">
 <link rel="stylesheet" href="{{base_path}}vendor/socle/luxe-nuit.css?v={{build_id}}">
+<link rel="stylesheet" href="{{base_path}}vendor/socle/barre.css?v={{build_id}}">
 <link rel="stylesheet" href="{{base_path}}assets/css/page-simple.css?v={{build_id}}">
 <script src="{{base_path}}assets/js/boot.js?v={{build_id}}"></script>
+<script type="module" src="{{base_path}}vendor/socle/barre.js?v={{build_id}}"></script>
 </head>
 <body class="luxe">
+<header class="top lx-bande lx-bande--haut barre-fixe">
+  <a class="brand" href="{{base_path}}"><span class="lx-medaillon" aria-hidden="true">Ψ</span> {{site_short}}</a>
+  <nav aria-label="Pages principales"><ul>{{barre_links}}</ul></nav>
+</header>
 <main class="card lx-carte lx-carte--grande">
   <h1>{{heading}}</h1>
   <p>{{text}}</p>

@@ -42,8 +42,7 @@ harcelement-scolaire/          cours sur le harcèlement : sommaire et modules (
 aide/                          cours « Trouver de l'aide » : sommaire, modules, méthode et limites, éthique (générés)
 glossaire.html  references.html   pages partagées (générées)
 assets/css  assets/js  assets/icons
-vendor/socle                   copie vérifiée du socle visuel commun (polices, jetons, pièces en relief), jamais modifiée à la main ;
-                               barre.css et barre.js (barre fixe) viennent du socle 0.10.0, hors du manifeste 0.7.0
+vendor/socle                   copie vérifiée du socle visuel commun (polices, jetons, pièces en relief), jamais modifiée à la main
 assets/img                     images peintes (scènes à la gouache, pièces 3D, vignettes), textes dans data/images.json
 data/                          glossaire, références, figures, schémas, quiz, interactifs, index de recherche
 src/site.json                  manifeste : cours (clé « sessions »), étapes, pages, redirections

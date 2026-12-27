@@ -1,7 +1,21 @@
 /* Pages sans script : 404, hors ligne et anciennes adresses. La carte, les touches, les polices et les couleurs
    viennent du socle (vendor/socle), qui suit le thème de l'appareil ; ne reste ici que la mise en place. */
-body.luxe{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+body.luxe{margin:0;min-height:100vh;display:flex;flex-direction:column}
 .card{box-sizing:border-box;max-width:560px;padding:26px 28px}
+body.luxe>main{margin:auto;max-width:min(560px,calc(100% - 32px))}
+.top{margin-bottom:16px}
+body.luxe{padding-bottom:16px}
+/* la barre du site, sans ses outils : la marque partout, les 4 liens quand ils tiennent (la carte les redit dessous) */
+.top{display:flex;align-items:center;gap:16px;min-height:max(56px,3.5rem);padding:0 12px}
+:is(#lx,.luxe) .top.lx-bande{background-color:var(--lx-petrole-fonce)}
+:is(#lx,.luxe) .top a{display:inline-flex;align-items:center;min-height:44px;color:var(--lx-encre-bande);text-decoration:none;white-space:nowrap}
+:is(#lx,.luxe) .top a:hover{text-decoration:underline}
+.brand{gap:8px;font-weight:700}
+.top .lx-medaillon{width:36px;height:36px}
+.top nav{display:none}
+.top ul{display:flex;gap:18px;margin:0;padding:0;list-style:none}
+@media screen and (min-width:46rem){.top nav{display:block}}
+@media print{.top{display:none}}
 h1{font-size:1.6rem;margin:0 0 10px}
 p{margin:0 0 12px}
 .links{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:18px}
