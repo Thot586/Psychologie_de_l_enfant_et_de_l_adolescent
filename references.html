@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-build="2026-12-28.2114" data-page="references" data-session="" data-type="references">
+<html lang="fr" data-build="2026-12-28.2309" data-page="references" data-session="" data-type="references">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,18 +21,18 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="vendor/socle/polices/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/socle/polices/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vendor/socle/polices/polices.css?v=2026-12-28.2114">
-<link rel="stylesheet" href="vendor/socle/jetons.css?v=2026-12-28.2114">
-<link rel="stylesheet" href="vendor/socle/base.css?v=2026-12-28.2114">
-<link rel="stylesheet" href="vendor/socle/luxe.css?v=2026-12-28.2114">
-<link rel="stylesheet" href="vendor/socle/luxe-nuit.css?v=2026-12-28.2114">
-<link rel="stylesheet" href="vendor/socle/barre.css?v=2026-12-28.2114">
-<link rel="stylesheet" href="vendor/socle/naviguer.css?v=2026-12-28.2114">
-<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-28.2114">
-<script src="assets/js/boot.js?v=2026-12-28.2114"></script>
-<script type="module" src="vendor/socle/barre.js?v=2026-12-28.2114"></script>
-<script type="module" src="vendor/socle/naviguer.js?v=2026-12-28.2114"></script>
-<!-- généré par scripts/build.py (2026-12-28.2114) : ne pas éditer, modifier src/ et data/ puis relancer le build -->
+<link rel="stylesheet" href="vendor/socle/polices/polices.css?v=2026-12-28.2309">
+<link rel="stylesheet" href="vendor/socle/jetons.css?v=2026-12-28.2309">
+<link rel="stylesheet" href="vendor/socle/base.css?v=2026-12-28.2309">
+<link rel="stylesheet" href="vendor/socle/luxe.css?v=2026-12-28.2309">
+<link rel="stylesheet" href="vendor/socle/luxe-nuit.css?v=2026-12-28.2309">
+<link rel="stylesheet" href="vendor/socle/barre.css?v=2026-12-28.2309">
+<link rel="stylesheet" href="vendor/socle/naviguer.css?v=2026-12-28.2309">
+<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-28.2309">
+<script src="assets/js/boot.js?v=2026-12-28.2309"></script>
+<script type="module" src="vendor/socle/barre.js?v=2026-12-28.2309"></script>
+<script type="module" src="vendor/socle/naviguer.js?v=2026-12-28.2309"></script>
+<!-- généré par scripts/build.py (2026-12-28.2309) : ne pas éditer, modifier src/ et data/ puis relancer le build -->
 </head>
 <body class="luxe page-references no-rail">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -48,28 +48,30 @@
   </p>
   <nav class="nav-liens" aria-label="Pages principales"><ul><li><a class="plain" href="comprendre/index.html">Comprendre</a></li><li><a class="plain" href="harcelement-scolaire/index.html">Harcèlement</a></li><li><a class="plain" href="aide/index.html">Trouver de l&#x27;aide</a></li><li><a class="plain" href="glossaire.html">Glossaire</a></li></ul></nav>
   <div class="spacer"></div>
-  <button class="ibtn lx-touche lx-touche--sombre" id="searchBtn" type="button" aria-label="Rechercher dans le site" aria-controls="search" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-  </button>
-  <div class="search" id="search" role="search">
-    <div class="champ" id="champ">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input class="lx-champ" type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher dans le site" autocomplete="off" data-index="data/search-index.json" data-root="">
-      <button class="clr" id="qclr" type="button" aria-label="Effacer la recherche">×</button>
+  <div class="top-outils">
+    <button class="ibtn lx-touche lx-touche--sombre" id="searchBtn" type="button" aria-label="Rechercher dans le site" aria-controls="search" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <div class="search" id="search" role="search">
+      <div class="champ" id="champ">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="lx-champ" type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher dans le site" autocomplete="off" data-index="data/search-index.json" data-root="">
+        <button class="clr" id="qclr" type="button" aria-label="Effacer la recherche">×</button>
+      </div>
+      <div class="panneau lx-carte" id="panneau">
+        <div class="fenetre-tete"><h2 id="searchTitle">Recherche</h2><button type="button" class="lx-touche lx-touche--petite fenetre-info" aria-expanded="false" aria-controls="searchDit"><span>Qu’est-ce que c’est ?</span></button><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" id="searchClose">Fermer</button></div>
+        <p class="fenetre-dit" id="searchDit" hidden>Saisissez quelques mots, puis choisissez un résultat pour l’ouvrir.</p>
+        <div class="results" id="results" role="listbox" aria-label="Résultats de recherche"></div>
+      </div>
     </div>
-    <div class="panneau lx-carte" id="panneau">
-      <div class="fenetre-tete"><h2 id="searchTitle">Recherche</h2><button type="button" class="lx-touche lx-touche--petite fenetre-info" aria-expanded="false" aria-controls="searchDit"><span>Qu’est-ce que c’est ?</span></button><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" id="searchClose">Fermer</button></div>
-      <p class="fenetre-dit" id="searchDit" hidden>Saisissez quelques mots, puis choisissez un résultat pour l’ouvrir.</p>
-      <div class="results" id="results" role="listbox" aria-label="Résultats de recherche"></div>
-    </div>
+    <button class="ibtn lx-touche lx-touche--sombre" id="themeBtn" type="button" aria-label="Changer de thème" title="Thème clair ou sombre">
+      <svg class="theme-glyph theme-glyph-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="theme-glyph theme-glyph-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="ibtn lx-touche lx-touche--sombre" id="settingsBtn" type="button" aria-label="Réglages de lecture" aria-controls="settings" aria-expanded="false" title="Réglages">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="17" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></svg>
+    </button>
   </div>
-  <button class="ibtn lx-touche lx-touche--sombre" id="themeBtn" type="button" aria-label="Changer de thème" title="Thème clair ou sombre">
-    <svg class="theme-glyph theme-glyph-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-    <svg class="theme-glyph theme-glyph-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-  </button>
-  <button class="ibtn lx-touche lx-touche--sombre" id="settingsBtn" type="button" aria-label="Réglages de lecture" aria-controls="settings" aria-expanded="false" title="Réglages">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="17" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></svg>
-  </button>
 </header>
 <div class="settings lx-carte" id="settings" role="dialog" aria-labelledby="settingsTitle">
   <div class="fenetre-tete"><h2 id="settingsTitle">Réglages</h2><button type="button" class="lx-touche lx-touche--petite fenetre-info" aria-expanded="false" aria-controls="settingsDit"><span>Qu’est-ce que c’est ?</span></button><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" id="settingsClose">Fermer</button></div>
@@ -497,7 +499,7 @@
     <p class="lic">Contenu sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener license">CC BY-NC-SA 4.0</a> : partage et adaptation libres pour un usage non commercial, avec attribution et sous la même licence. Cet outil pédagogique ne remplace pas une consultation.</p>
     <nav class="pagenav" aria-label="Pages du site"><ul class="links"><li><a class="lx-touche lx-touche--sombre" href="index.html">Accueil</a></li><li><a class="lx-touche lx-touche--sombre" href="comprendre/index.html">Comprendre l&#x27;enfant</a></li><li><a class="lx-touche lx-touche--sombre" href="harcelement-scolaire/index.html">Harcèlement scolaire</a></li><li><a class="lx-touche lx-touche--sombre" href="aide/index.html">Trouver de l&#x27;aide</a></li><li><a class="lx-touche lx-touche--sombre" href="glossaire.html">Glossaire</a></li><li><a class="lx-touche lx-touche--sombre" href="references.html" aria-current="page">Bibliographie</a></li><li><a class="lx-touche lx-touche--sombre" href="aide/methode-et-limites.html">Méthode et limites</a></li><li><a class="lx-touche lx-touche--sombre" href="aide/ethique-et-confidentialite.html">Éthique et confidentialité</a></li></ul></nav>
     <p class="clear"><button type="button" class="lx-touche lx-touche--sombre" data-clear-data>Effacer mes données sur cet appareil</button> <span class="small">(progression, réglages, copie hors ligne)</span></p>
-    <p class="build">Version 2026-12-28.2114 · <a href="https://github.com/Thot586/Psychologie_de_l_enfant_et_de_l_adolescent" target="_blank" rel="noopener" class="plain">code source</a></p>
+    <p class="build">Version 2026-12-28.2309 · <a href="https://github.com/Thot586/Psychologie_de_l_enfant_et_de_l_adolescent" target="_blank" rel="noopener" class="plain">code source</a></p>
   </div>
 </footer>
 <nav class="bottombar lx-socle" id="bottombar" aria-label="Navigation rapide">
@@ -524,6 +526,6 @@
 <script type="application/json" id="refs-data">{}</script>
 <script type="application/json" id="gloss-data">{}</script>
 <script type="application/json" id="ev-data" data-methode="aide/methode-et-limites.html">{}</script>
-<script type="module" src="assets/js/app.js?v=2026-12-28.2114"></script>
+<script type="module" src="assets/js/app.js?v=2026-12-28.2309"></script>
 </body>
 </html>
