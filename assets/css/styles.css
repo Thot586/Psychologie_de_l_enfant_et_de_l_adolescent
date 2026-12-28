@@ -1,5 +1,5 @@
-/* généré par scripts/build.py 2026-12-27.2323 : modifier src/css/ */
-:root { --build: "2026-12-27.2323"; }
+/* généré par scripts/build.py 2026-12-28.0839 : modifier src/css/ */
+:root { --build: "2026-12-28.0839"; }
 /* ==========================================================================
    Jetons du site
    Les couleurs, les polices et les arrondis viennent du socle commun (vendor/socle/jetons.css et luxe-nuit.css) :
@@ -302,6 +302,8 @@ th:first-child, td:first-child { font-weight: 600; }
   :is(#lx, .luxe).no-rail .top #menuBtn { display: inline-flex; }
 }
 /* serrée (posé par app.js) : le thème est dans les réglages, les touches se rapprochent */
+/* Avant le chargement des scripts et en texte agrandi, les touches peuvent passer à la ligne. */
+.top { flex-wrap: wrap; }
 .top.top--serre { gap: 2px; padding: 0 4px; }
 :is(#lx, .luxe) .top--serre :is(.ibtn, .barre-accueil, .barre-retour) { margin-inline: 1px; }
 .settings .row[hidden] { display: none; }
@@ -522,6 +524,8 @@ th:first-child, td:first-child { font-weight: 600; }
    ========================================================================== */
 
 .chips { display: flex; flex-wrap: wrap; gap: 0 4px; margin: var(--sp-2) 0 var(--sp-4); padding: 0; list-style: none; }
+.chips > li { min-inline-size: 0; max-inline-size: 100%; }
+:is(#lx, .luxe) .chips .chip { max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
 
 /* ---------- encadrés ---------- */
 .box { border-radius: var(--r-md); padding: 14px 16px; margin: var(--sp-5) 0; max-width: var(--measure); }
@@ -547,6 +551,11 @@ th:first-child, td:first-child { font-weight: 600; }
 .objectifs { background: var(--surface); border: 1px solid var(--line); }
 .objectifs .bt { color: var(--ink-3); }
 .objectifs ul { padding-left: 1.3rem; }
+.plan-cours { margin-block: var(--sp-4); }
+.plan-cours ol { display: flex; flex-wrap: wrap; column-gap: var(--sp-4); padding-inline-start: 1.3rem; }
+.plan-cours :is(a, strong) { display: inline-flex; min-block-size: 44px; align-items: center; }
+.quiz .fb:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
 /* En creux : le filet de couleur dit la sorte d'encadré, avec son titre. */
 :is(#lx, .luxe) :is(.box, aside.deep) { color: var(--ink); }
 :is(#lx, .luxe) .note { color: var(--ink-2); }
@@ -1476,8 +1485,8 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
   :is(#lx, .luxe) .mhead .kicker.lx-plaque { margin-bottom: 4px; padding-inline: 8px; }
   html:is([data-type="module"], [data-type="page"]) .mhead h1 { font-size: 1.5rem; line-height: 1.2; }
   html:is([data-type="module"], [data-type="page"]) .mhead .lead { margin-top: 4px; font-size: var(--fs-sm); line-height: 1.4; }
-  html:is([data-type="module"], [data-type="page"]) .lead--haut { display: none; }
-  html:is([data-type="module"], [data-type="page"]) .lead--bas { display: block; color: var(--ink-2); }
+  html[data-type="page"] .lead--haut { display: none; }
+  html[data-type="page"] .lead--bas { display: block; color: var(--ink-2); }
   html:is([data-type="module"], [data-type="page"]) .retenir { margin-top: 8px; padding: 8px 10px; }
   html:is([data-type="module"], [data-type="page"]) .retenir .bt { margin-bottom: 2px; }
   html:is([data-type="module"], [data-type="page"]) .retenir ol { padding-left: 1.2rem; }

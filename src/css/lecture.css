@@ -250,8 +250,8 @@
   :is(#lx, .luxe) .mhead .kicker.lx-plaque { margin-bottom: 4px; padding-inline: 8px; }
   html:is([data-type="module"], [data-type="page"]) .mhead h1 { font-size: 1.5rem; line-height: 1.2; }
   html:is([data-type="module"], [data-type="page"]) .mhead .lead { margin-top: 4px; font-size: var(--fs-sm); line-height: 1.4; }
-  html:is([data-type="module"], [data-type="page"]) .lead--haut { display: none; }
-  html:is([data-type="module"], [data-type="page"]) .lead--bas { display: block; color: var(--ink-2); }
+  html[data-type="page"] .lead--haut { display: none; }
+  html[data-type="page"] .lead--bas { display: block; color: var(--ink-2); }
   html:is([data-type="module"], [data-type="page"]) .retenir { margin-top: 8px; padding: 8px 10px; }
   html:is([data-type="module"], [data-type="page"]) .retenir .bt { margin-bottom: 2px; }
   html:is([data-type="module"], [data-type="page"]) .retenir ol { padding-left: 1.2rem; }

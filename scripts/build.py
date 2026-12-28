@@ -367,7 +367,10 @@ def render_quiz(page):
     qs = q.get('questions', [])
     out = [f'<section class="quiz" id="quiz" aria-labelledby="quiz-h" data-quiz="{esc(page["slug"])}">',
            f'<h2 id="quiz-h">{esc(q.get("title", "Testez-vous"))}</h2>']
-    if q.get('intro'):
+    if page['type'] == 'module':
+        out.append('<p>Reprenez la situation du début. Formulez votre réponse avant de regarder les choix '
+                   'de la première question. Après votre choix, comparez votre raisonnement à la correction.</p>')
+    elif q.get('intro'):
         out.append(f'<p>{q["intro"]}</p>')
     out.append('<p class="qprog" id="qprog" aria-live="polite" hidden></p>')
     out.append('<noscript><style>.qz .fb{display:block}.qz .fb::before{content:"Réponse : ";font-weight:700}.qz .qo button .w{display:block}</style></noscript>')
@@ -380,7 +383,7 @@ def render_quiz(page):
             out.append(f'<li><button type="button" class="lx-choix" data-i="{j}"><span class="l" aria-hidden="true">{letters[j]}</span><span class="ot">{opt}{w}</span></button></li>')
         sec = it.get('section') or ''
         link = f' <a href="#{esc(sec)}" class="qsec">Revoir la section</a>' if sec else ''
-        out.append(f'</ul><div class="fb lx-creux">{it["x"]}{link}</div></div>')
+        out.append(f'</ul><div class="fb lx-creux" tabindex="-1">{it["x"]}{link}</div></div>')
     out.append('<div class="score lx-creux" id="score" aria-live="polite"></div>')
     out.append('<p class="wtools"><button type="button" class="lx-touche lx-touche--petite" data-quiz-reset hidden>Recommencer le quiz</button></p>')
     out.append('</section>')
@@ -506,10 +509,25 @@ def nombre(n, mot):
 def render_kicker(page):
     sess = page['session']
     if page['type'] == 'module':
-        texte = f'Étape {page["step"]} · Module {page["num"]}'
+        texte = f'{sess["_step_of"][page["slug"]]["title"]} · Chapitre {page["num"]} sur {len(sess["_modules"])}'
     else:
         texte = f'{sess["date_label"]} · {nombre(len(sess["_modules"]), "module")} en {nombre(len(sess["steps"]), "étape")}'
     return f'<p class="kicker lx-plaque">{esc(texte)}</p>'
+
+
+def render_plan_cours(page, label):
+    session = page['session']
+    sommaire = rel(page['out'], f'{session["slug"]}/index.html')
+    etapes = []
+    for etape in session['steps']:
+        titre = esc(etape['title'])
+        lien = f'{sommaire}#etape-{etape["key"].lower()}'
+        if etape['key'] == page['step']:
+            etapes.append(f'<li><strong aria-current="step">{titre}</strong></li>')
+        else:
+            etapes.append(f'<li><a href="{lien}">{titre}</a></li>')
+    return (f'<nav class="plan-cours" aria-label="{label}">'
+            f'<a href="{sommaire}">Plan du cours</a><ol>{"".join(etapes)}</ol></nav>')
 
 
 def render_quiz_steps(page):
@@ -522,6 +540,13 @@ def expand_markers(body, page):
     body = re.sub(r'<!--\s*include:\s*([\w-]+)\s*-->', lambda m: read(SHELL / 'partials' / f'{m.group(1)}.html').strip().replace('{{root}}', root_prefix(page['out'])), body)
     if page['session']:
         body = body.replace('<!-- kicker -->', render_kicker(page)).replace('<!-- quiz-steps -->', render_quiz_steps(page))
+    if page['type'] == 'module':
+        # Le plan en tête reste après le repère de sécurité et les objectifs.
+        objectifs = re.search(r'<div class="box objectifs">.*?</div>', body, re.S)
+        if objectifs:
+            position = objectifs.end()
+            body = body[:position] + '\n' + render_plan_cours(page, 'Étapes du cours') + body[position:]
+        body += '\n' + render_plan_cours(page, 'Étapes du cours après le quiz')
     body = expand_figures(body, page)
     body = re.sub(r'<!--\s*quiz\s*-->', lambda m: render_quiz(page), body)
     body = re.sub(r'<!--\s*wizard\s*-->', lambda m: render_wizard(page), body)
@@ -979,7 +1004,11 @@ def fix_heading_order(html_fragment):
 
 
 def wrap(page, content, refs_used, gloss_used):
-    content = serrer_points(intro_au_telephone(habiller(fix_heading_order(content))))
+    content = serrer_points(habiller(fix_heading_order(content)))
+    if page['type'] == 'page':
+        content = intro_au_telephone(content)
+    elif page['type'] == 'module':
+        content = content.replace('class="box safety lx-creux', 'class="box safety safety--tete lx-creux', 1)
     root = root_prefix(page['out'])
     body_class = f'luxe page-{page["type"]}' + ('' if page['session'] else ' no-rail') + (' has-margin' if page['type'] in ('module', 'page') else '')
     head = fill(read(SHELL / 'head.html'), {

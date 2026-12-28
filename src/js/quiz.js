@@ -18,7 +18,7 @@ function initQuiz(section) {
   if (!state || typeof state.answers !== 'object') state = { answers: {} };
   const total = cards.length;
 
-  function paint(justAnswered) {
+  function paint() {
     cards.forEach((c) => {
       const qi = c.dataset.q;
       const a = Number(c.dataset.a);
@@ -65,7 +65,6 @@ function initQuiz(section) {
       score.innerHTML = `<strong>Score : ${correct} sur ${total}.</strong> ${msg}${rate < 1 ? links.join(', ') + '.' : ''}`;
       score.classList.add('show');
       reset.hidden = false;
-      if (justAnswered) score.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     } else {
       score.classList.remove('show');
       reset.hidden = answered === 0;
@@ -77,21 +76,16 @@ function initQuiz(section) {
     $$('button', c).forEach((b) => b.addEventListener('click', () => {
       if (state.answers[c.dataset.q] !== undefined) return;
       state.answers[c.dataset.q] = Number(b.dataset.i);
-      const wasLast = Object.keys(state.answers).length === total;
-      paint(wasLast);
-      if (!wasLast) {
-        const fb = $('.fb', c);
-        fb && fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      }
+      paint();
+      $('.fb', c).focus();
     }));
   });
   reset.addEventListener('click', () => {
     state = { answers: {} };
-    paint(false);
-    cards[0].scrollIntoView({ block: 'start', behavior: 'smooth' });
-    $('button', cards[0]).focus({ preventScroll: true });
+    paint();
+    $('button', cards[0]).focus();
   });
-  paint(false);
+  paint();
 }
 
 /* résultats par étape (page Consolider) */
