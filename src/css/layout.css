@@ -5,7 +5,7 @@
 /* ---------- en-tête ---------- */
 /* Le trait de laiton de la barre déborde de 5 px sous elle (--lx-ombre-bande-haut). Un panneau latéral commence sous
    le trait (--sous-barre) ; ce qui a un bord et reste collé garde en plus de l'air (--barre-ecart). */
-:root { --barre-trait: 5px; --sous-barre: calc(var(--barre-haut) + var(--barre-trait)); }
+:root { --barre-filet: 5px; --barre-trait: var(--barre-filet); --sous-barre: calc(var(--barre-haut) + var(--barre-trait)); }
 :root[data-barre='libre'] { --barre-trait: 0px; }
 /* La bande pétrole du socle (lx-bande--haut), une rangée de 56 px. C'est la barre fixe du socle : barre.css la garde
    en haut de l'écran, barre.js la mesure et la laisse défiler avec la page dans une fenêtre trop basse. */
@@ -54,6 +54,7 @@
 /* serrée (posé par app.js) : le thème est dans les réglages, les touches se rapprochent */
 /* Avant le chargement des scripts et en texte agrandi, les touches peuvent passer à la ligne. */
 .top { flex-wrap: wrap; }
+.top-outils { display: flex; align-items: center; gap: inherit; margin-inline-start: auto; }
 .top.top--serre { gap: 2px; padding: 0 4px; }
 :is(#lx, .luxe) .top--serre :is(.ibtn, .barre-accueil, .barre-retour) { margin-inline: 1px; }
 .settings .row[hidden] { display: none; }
@@ -84,7 +85,14 @@
 .search .clr { position: absolute; right: 0; top: 0; border: 0; background: transparent; color: var(--ink-3); border-radius: var(--r-md); display: none; font-size: 1.2rem; line-height: 1; }
 .search.has .clr { display: block; }
 .search .clr:hover { background: var(--surface-2); color: var(--ink); }
-.panneau { --fenetre-fond: var(--surface); position: absolute; top: 46px; right: 0; width: max(100%, 26rem); max-height: min(70vh, 560px); overflow: auto; box-sizing: border-box; display: none; padding: 0 6px 6px; z-index: 70; color: var(--ink); }
+.panneau {
+  --fenetre-fond: var(--surface); position: absolute;
+  inset-block-start: calc(100% + var(--barre-filet) + var(--barre-ecart)); inset-inline-end: 0;
+  width: max(100%, min(26rem, 65vw));
+  max-height: min(70vh, 560px, calc(100dvh - var(--barre-place) - var(--barre-filet) - 2 * var(--barre-ecart)));
+  overflow: auto; overflow-wrap: anywhere; box-sizing: border-box; display: none;
+  padding: 0 6px 6px; z-index: 70; color: var(--ink);
+}
 :is(#lx, .luxe) .panneau.lx-carte { background: var(--surface); }
 .search:has(.results.open) .panneau { display: block; animation: rise var(--dur) var(--ease); }
 .panneau .fenetre-tete { padding-inline: 6px; }
@@ -225,10 +233,19 @@
 :is(#lx, .luxe) .seg .lx-touche { min-width: var(--tap); min-height: var(--tap); margin: 0 1px 8px; padding: 4px 12px; }
 
 /* ---------- points de rupture ---------- */
-/* à partir de 960 px, le champ de recherche est dans la barre, à droite */
+/* Le champ garde la largeur de son libellé et la place de son contour de focus. */
 @media (min-width: 960px) {
   .top .spacer { display: none; }
-  .search { margin-inline-start: auto; }
+  /* Le champ et les deux touches changent de rangée ensemble. */
+  .top-outils {
+    flex: 1 1 calc(12rem + 2 * (var(--tap) + var(--pas-2) + var(--sp-2)));
+    max-inline-size: calc(520px + 2 * (var(--tap) + var(--pas-2) + var(--sp-2)));
+  }
+  .search {
+    display: flex; flex-direction: column; justify-content: center; align-self: stretch;
+    flex-basis: 12rem; min-inline-size: 12rem;
+  }
+  .search .champ { margin-block: var(--barre-ecart); }
 }
 @media (max-width: 640px) {
   .top .brand { display: none; }

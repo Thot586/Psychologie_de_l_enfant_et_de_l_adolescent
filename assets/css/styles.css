@@ -1,5 +1,5 @@
-/* généré par scripts/build.py 2026-12-28.2114 : modifier src/css/ */
-:root { --build: "2026-12-28.2114"; }
+/* généré par scripts/build.py 2026-12-28.2309 : modifier src/css/ */
+:root { --build: "2026-12-28.2309"; }
 /* ==========================================================================
    Jetons du site
    Les couleurs, les polices et les arrondis viennent du socle commun (vendor/socle/jetons.css et luxe-nuit.css) :
@@ -255,7 +255,7 @@ th:first-child, td:first-child { font-weight: 600; }
 /* ---------- en-tête ---------- */
 /* Le trait de laiton de la barre déborde de 5 px sous elle (--lx-ombre-bande-haut). Un panneau latéral commence sous
    le trait (--sous-barre) ; ce qui a un bord et reste collé garde en plus de l'air (--barre-ecart). */
-:root { --barre-trait: 5px; --sous-barre: calc(var(--barre-haut) + var(--barre-trait)); }
+:root { --barre-filet: 5px; --barre-trait: var(--barre-filet); --sous-barre: calc(var(--barre-haut) + var(--barre-trait)); }
 :root[data-barre='libre'] { --barre-trait: 0px; }
 /* La bande pétrole du socle (lx-bande--haut), une rangée de 56 px. C'est la barre fixe du socle : barre.css la garde
    en haut de l'écran, barre.js la mesure et la laisse défiler avec la page dans une fenêtre trop basse. */
@@ -304,6 +304,7 @@ th:first-child, td:first-child { font-weight: 600; }
 /* serrée (posé par app.js) : le thème est dans les réglages, les touches se rapprochent */
 /* Avant le chargement des scripts et en texte agrandi, les touches peuvent passer à la ligne. */
 .top { flex-wrap: wrap; }
+.top-outils { display: flex; align-items: center; gap: inherit; margin-inline-start: auto; }
 .top.top--serre { gap: 2px; padding: 0 4px; }
 :is(#lx, .luxe) .top--serre :is(.ibtn, .barre-accueil, .barre-retour) { margin-inline: 1px; }
 .settings .row[hidden] { display: none; }
@@ -334,7 +335,14 @@ th:first-child, td:first-child { font-weight: 600; }
 .search .clr { position: absolute; right: 0; top: 0; border: 0; background: transparent; color: var(--ink-3); border-radius: var(--r-md); display: none; font-size: 1.2rem; line-height: 1; }
 .search.has .clr { display: block; }
 .search .clr:hover { background: var(--surface-2); color: var(--ink); }
-.panneau { --fenetre-fond: var(--surface); position: absolute; top: 46px; right: 0; width: max(100%, 26rem); max-height: min(70vh, 560px); overflow: auto; box-sizing: border-box; display: none; padding: 0 6px 6px; z-index: 70; color: var(--ink); }
+.panneau {
+  --fenetre-fond: var(--surface); position: absolute;
+  inset-block-start: calc(100% + var(--barre-filet) + var(--barre-ecart)); inset-inline-end: 0;
+  width: max(100%, min(26rem, 65vw));
+  max-height: min(70vh, 560px, calc(100dvh - var(--barre-place) - var(--barre-filet) - 2 * var(--barre-ecart)));
+  overflow: auto; overflow-wrap: anywhere; box-sizing: border-box; display: none;
+  padding: 0 6px 6px; z-index: 70; color: var(--ink);
+}
 :is(#lx, .luxe) .panneau.lx-carte { background: var(--surface); }
 .search:has(.results.open) .panneau { display: block; animation: rise var(--dur) var(--ease); }
 .panneau .fenetre-tete { padding-inline: 6px; }
@@ -475,10 +483,19 @@ th:first-child, td:first-child { font-weight: 600; }
 :is(#lx, .luxe) .seg .lx-touche { min-width: var(--tap); min-height: var(--tap); margin: 0 1px 8px; padding: 4px 12px; }
 
 /* ---------- points de rupture ---------- */
-/* à partir de 960 px, le champ de recherche est dans la barre, à droite */
+/* Le champ garde la largeur de son libellé et la place de son contour de focus. */
 @media (min-width: 960px) {
   .top .spacer { display: none; }
-  .search { margin-inline-start: auto; }
+  /* Le champ et les deux touches changent de rangée ensemble. */
+  .top-outils {
+    flex: 1 1 calc(12rem + 2 * (var(--tap) + var(--pas-2) + var(--sp-2)));
+    max-inline-size: calc(520px + 2 * (var(--tap) + var(--pas-2) + var(--sp-2)));
+  }
+  .search {
+    display: flex; flex-direction: column; justify-content: center; align-self: stretch;
+    flex-basis: 12rem; min-inline-size: 12rem;
+  }
+  .search .champ { margin-block: var(--barre-ecart); }
 }
 @media (max-width: 640px) {
   .top .brand { display: none; }
@@ -1266,7 +1283,6 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
   :is(#lx, .luxe) #searchBtn { display: none; }
   .search .ico { top: 12px; }
   .search .clr { width: var(--tap); height: var(--tap); top: 0; right: 0; }
-  .panneau { top: calc(50px + var(--barre-ecart)); }
   .results .r { min-height: var(--tap); }
   .results .r .sec { font-size: var(--fs-xs); }
   .results .r .sn, .results .empty { font-size: var(--fs-sm); }
@@ -1375,13 +1391,26 @@ svg.fh-ref-s { flex: none; width: 8px; height: 20px; }
 
 @media screen and (max-width: 959.98px) {
   /* la recherche devient un bouton loupe qui ouvre le champ sous l'en-tête */
+  :root[data-barre='libre'] .top { position: relative; }
   :is(#lx, .luxe) #searchBtn { display: inline-flex; }
   .top .spacer { display: block; flex: 1 1 auto; }
-  .top .search { display: none; position: absolute; top: calc(100% + var(--barre-trait)); left: 0; right: 0; max-width: none; background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); }
+  .top .search {
+    display: none; position: absolute;
+    inset-block-start: calc(100% + var(--barre-filet) + var(--barre-ecart));
+    inset-inline: var(--pas-3); max-width: none;
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-md);
+  }
   .top .search.open { display: block; }
   /* la tête, le champ et les résultats défilent ensemble ; la tête reste en haut */
-  :is(#lx, .luxe) .top .search .panneau.lx-carte { position: static; display: block; width: auto; max-height: calc(100dvh - var(--barre-haut) - 16px); padding: 0 12px 8px; border-radius: 0; box-shadow: none; animation: none; }
+  :is(#lx, .luxe) .top .search .panneau.lx-carte {
+    position: static; display: block; width: auto; max-height: calc(100dvh - var(--barre-place) - var(--barre-filet) - var(--barre-ecart) - var(--pas-2));
+    padding: 0 var(--pas-3) var(--pas-2); border-radius: inherit; box-shadow: none; animation: none;
+  }
   .panneau .fenetre-tete { padding-inline: 0; }
+}
+@media screen and (max-width: 959.98px) and (max-height: 20rem) {
+  .panneau .fenetre-tete { position: static; }
 }
 
 @media screen and (max-width: 640px) {

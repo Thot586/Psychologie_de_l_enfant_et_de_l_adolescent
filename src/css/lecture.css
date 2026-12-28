@@ -24,7 +24,6 @@
   :is(#lx, .luxe) #searchBtn { display: none; }
   .search .ico { top: 12px; }
   .search .clr { width: var(--tap); height: var(--tap); top: 0; right: 0; }
-  .panneau { top: calc(50px + var(--barre-ecart)); }
   .results .r { min-height: var(--tap); }
   .results .r .sec { font-size: var(--fs-xs); }
   .results .r .sn, .results .empty { font-size: var(--fs-sm); }
@@ -133,13 +132,26 @@
 
 @media screen and (max-width: 959.98px) {
   /* la recherche devient un bouton loupe qui ouvre le champ sous l'en-tête */
+  :root[data-barre='libre'] .top { position: relative; }
   :is(#lx, .luxe) #searchBtn { display: inline-flex; }
   .top .spacer { display: block; flex: 1 1 auto; }
-  .top .search { display: none; position: absolute; top: calc(100% + var(--barre-trait)); left: 0; right: 0; max-width: none; background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md); }
+  .top .search {
+    display: none; position: absolute;
+    inset-block-start: calc(100% + var(--barre-filet) + var(--barre-ecart));
+    inset-inline: var(--pas-3); max-width: none;
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-md);
+  }
   .top .search.open { display: block; }
   /* la tête, le champ et les résultats défilent ensemble ; la tête reste en haut */
-  :is(#lx, .luxe) .top .search .panneau.lx-carte { position: static; display: block; width: auto; max-height: calc(100dvh - var(--barre-haut) - 16px); padding: 0 12px 8px; border-radius: 0; box-shadow: none; animation: none; }
+  :is(#lx, .luxe) .top .search .panneau.lx-carte {
+    position: static; display: block; width: auto; max-height: calc(100dvh - var(--barre-place) - var(--barre-filet) - var(--barre-ecart) - var(--pas-2));
+    padding: 0 var(--pas-3) var(--pas-2); border-radius: inherit; box-shadow: none; animation: none;
+  }
   .panneau .fenetre-tete { padding-inline: 0; }
+}
+@media screen and (max-width: 959.98px) and (max-height: 20rem) {
+  .panneau .fenetre-tete { position: static; }
 }
 
 @media screen and (max-width: 640px) {
