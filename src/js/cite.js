@@ -39,7 +39,8 @@ function openSheet(key, el) {
   $('#sheetx').addEventListener('click', close);
   sheet.addEventListener('keydown', surTouche);
   document.addEventListener('pea:scrim', close);
-  setTimeout(() => sheet.focus(), 50);
+  body.scrollTop = 0;
+  sheet.focus({ preventScroll: true });
 }
 function openPop(el) {
   const key = el.dataset.ref;
@@ -70,6 +71,8 @@ document.addEventListener('click', (e) => {
   if (c && DATA[c.dataset.ref]) { e.preventDefault(); if (target === c) closePop(); else openPop(c); return; }
   if (pop && pop.classList.contains('open') && !e.target.closest('#pop')) closePop();
 });
-$('#popx') && $('#popx').addEventListener('click', () => { const t = target; closePop(); t && t.focus(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pop && pop.classList.contains('open')) { const t = target; closePop(); t && t.focus(); } });
+function revenirAuTexte() { const t = target; closePop(); t && t.focus({ preventScroll: true }); }
+$('#popx') && $('#popx').addEventListener('click', revenirAuTexte);
+$('#popbib') && $('#popbib').addEventListener('click', revenirAuTexte);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pop && pop.classList.contains('open')) revenirAuTexte(); });
 window.addEventListener('resize', closePop);

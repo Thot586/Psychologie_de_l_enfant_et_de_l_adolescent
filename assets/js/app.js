@@ -270,8 +270,20 @@ if (SESSION && TYPE === 'module') {
   if (!visited.has(out)) { visited.add(out); store.set(VISITED_KEY, Array.from(visited)); }
 }
 paintProgress();
+const RESUME_KEY = 'pea:reprendre';
+const readingUrl = () => location.pathname + location.search + location.hash;
+try {
+  const place = JSON.parse(sessionStorage.getItem(RESUME_KEY));
+  if (place?.url === readingUrl()) {
+    sessionStorage.removeItem(RESUME_KEY);
+    if (Number.isFinite(place.y)) {
+      document.fonts.ready.then(() => window.scrollTo({ top: place.y, behavior: 'instant' }));
+    }
+  }
+} catch { /* l’adresse de reprise reste utilisable sans stockage */ }
+
 if (TYPE === 'module' || TYPE === 'page' || TYPE === 'session-index') {
-  const save = () => store.set('last', { url: location.pathname + location.hash, title: document.title.split(' · ')[0], y: window.scrollY, at: Date.now() });
+  const save = () => store.set('last', { url: readingUrl(), title: document.title.split(' · ')[0], y: window.scrollY, at: Date.now() });
   window.addEventListener('pagehide', save);
   let t; window.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(save, 800); }, { passive: true });
 }
@@ -281,6 +293,10 @@ if (resume) {
   if (last && last.url) {
     const a = document.createElement('a');
     a.href = last.url; a.textContent = last.title || 'votre dernière page';
+    a.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !Number.isFinite(last.y)) return;
+      try { sessionStorage.setItem(RESUME_KEY, JSON.stringify(last)); } catch { /* suivre le lien */ }
+    });
     resume.hidden = false;
     resume.querySelector('span').replaceWith(a);
   }
