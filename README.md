@@ -91,6 +91,7 @@ ni section de références, ou si une redirection vise une page ou une ancre abs
 | `check_links.py` | vérifie les DOI auprès de Crossref et les URL par requête HTTP |
 | `serve.py` | sert le dépôt sous le sous-chemin de GitHub Pages, avec gzip et vrais 404 |
 | `extract_malgache.py` | page de relecture des 54 passages en malgache, avec leur contexte français |
+| `glossary_check.py` | Playwright Python et Chromium : ouverture au premier toucher sur réseau ralenti, retour, clavier, texte agrandi et mode hors ligne |
 | `pwa_offline_test.py`, `viewport_check.py` | Chrome headless indépendant : service worker hors ligne ; aucun défilement horizontal de 280 à 768 px et à 200 % de zoom texte |
 
 Les outils qui ont servi une fois à fabriquer le contenu (extraction des recherches, préparation des

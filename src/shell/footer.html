@@ -20,12 +20,14 @@
   <div id="popb"></div>
   <div class="pa"><a href="#" id="popsrc" target="_blank" rel="noopener">Ouvrir la source</a><a href="{{root}}references.html" id="popbib">Voir dans la bibliographie</a></div>
 </div>
-<div class="sheet lx-carte" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+<dialog class="sheet lx-carte" id="sheet" aria-labelledby="sheetTitle">
   <div class="grip" aria-hidden="true"></div>
-  <div class="sh fenetre-tete"><span class="kind" id="sheetKind">Glossaire</span><button class="lx-touche lx-touche--petite fenetre-fermer" id="sheetx" type="button">Fermer</button></div>
-  <div class="sb" id="sheetBody"><h2 id="sheetTitle"></h2></div>
-  <div class="sf" id="sheetFoot"></div>
-</div>
+  <div class="sh fenetre-tete"><span class="kind">Glossaire</span><button class="lx-touche lx-touche--petite fenetre-fermer" id="sheetx" type="button">Fermer</button></div>
+  <div class="sheet-content">
+    <div class="sb" id="sheetBody"><h2 id="sheetTitle" tabindex="-1"></h2></div>
+    <div class="sf" id="sheetFoot"></div>
+  </div>
+</dialog>
 <div class="banner lx-carte" id="banner" role="status" aria-live="polite"></div>
 <script type="application/json" id="refs-data">{{refs_json}}</script>
 <script type="application/json" id="gloss-data">{{gloss_json}}</script>
