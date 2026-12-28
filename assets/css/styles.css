@@ -1,5 +1,5 @@
-/* généré par scripts/build.py 2026-12-28.0819 : modifier src/css/ */
-:root { --build: "2026-12-28.0819"; }
+/* généré par scripts/build.py 2026-12-28.0837 : modifier src/css/ */
+:root { --build: "2026-12-28.0837"; }
 /* ==========================================================================
    Jetons du site
    Les couleurs, les polices et les arrondis viennent du socle commun (vendor/socle/jetons.css et luxe-nuit.css) :
@@ -302,6 +302,8 @@ th:first-child, td:first-child { font-weight: 600; }
   :is(#lx, .luxe).no-rail .top #menuBtn { display: inline-flex; }
 }
 /* serrée (posé par app.js) : le thème est dans les réglages, les touches se rapprochent */
+/* Avant le chargement des scripts et en texte agrandi, les touches peuvent passer à la ligne. */
+.top { flex-wrap: wrap; }
 .top.top--serre { gap: 2px; padding: 0 4px; }
 :is(#lx, .luxe) .top--serre :is(.ibtn, .barre-accueil, .barre-retour) { margin-inline: 1px; }
 .settings .row[hidden] { display: none; }
