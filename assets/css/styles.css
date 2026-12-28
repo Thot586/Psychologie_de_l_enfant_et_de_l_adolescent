@@ -1,5 +1,5 @@
-/* généré par scripts/build.py 2026-12-28.0837 : modifier src/css/ */
-:root { --build: "2026-12-28.0837"; }
+/* généré par scripts/build.py 2026-12-28.0839 : modifier src/css/ */
+:root { --build: "2026-12-28.0839"; }
 /* ==========================================================================
    Jetons du site
    Les couleurs, les polices et les arrondis viennent du socle commun (vendor/socle/jetons.css et luxe-nuit.css) :
@@ -524,6 +524,8 @@ th:first-child, td:first-child { font-weight: 600; }
    ========================================================================== */
 
 .chips { display: flex; flex-wrap: wrap; gap: 0 4px; margin: var(--sp-2) 0 var(--sp-4); padding: 0; list-style: none; }
+.chips > li { min-inline-size: 0; max-inline-size: 100%; }
+:is(#lx, .luxe) .chips .chip { max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
 
 /* ---------- encadrés ---------- */
 .box { border-radius: var(--r-md); padding: 14px 16px; margin: var(--sp-5) 0; max-width: var(--measure); }

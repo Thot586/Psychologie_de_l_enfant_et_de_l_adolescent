@@ -6,6 +6,8 @@
    ========================================================================== */
 
 .chips { display: flex; flex-wrap: wrap; gap: 0 4px; margin: var(--sp-2) 0 var(--sp-4); padding: 0; list-style: none; }
+.chips > li { min-inline-size: 0; max-inline-size: 100%; }
+:is(#lx, .luxe) .chips .chip { max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
 
 /* ---------- encadrés ---------- */
 .box { border-radius: var(--r-md); padding: 14px 16px; margin: var(--sp-5) 0; max-width: var(--measure); }
