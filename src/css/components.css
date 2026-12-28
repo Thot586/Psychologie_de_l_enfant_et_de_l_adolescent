@@ -31,6 +31,11 @@
 .objectifs { background: var(--surface); border: 1px solid var(--line); }
 .objectifs .bt { color: var(--ink-3); }
 .objectifs ul { padding-left: 1.3rem; }
+.plan-cours { margin-block: var(--sp-4); }
+.plan-cours ol { display: flex; flex-wrap: wrap; column-gap: var(--sp-4); padding-inline-start: 1.3rem; }
+.plan-cours :is(a, strong) { display: inline-flex; min-block-size: 44px; align-items: center; }
+.quiz .fb:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
 /* En creux : le filet de couleur dit la sorte d'encadré, avec son titre. */
 :is(#lx, .luxe) :is(.box, aside.deep) { color: var(--ink); }
 :is(#lx, .luxe) .note { color: var(--ink-2); }
