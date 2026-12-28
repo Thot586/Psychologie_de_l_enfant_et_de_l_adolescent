@@ -15,7 +15,7 @@ self.addEventListener('install', (event) => {
   // ressources à des pages neuves. Le contenu n'a aucun état à préserver, la bascule est sans risque.
   self.skipWaiting();
   event.waitUntil(
-    caches.open(SHELL).then((c) => c.addAll(PRECACHE.map(abs)))
+    caches.open(SHELL).then((c) => c.addAll(PRECACHE.map((p) => new Request(abs(p), { cache: 'reload' }))))
   );
 });
 
