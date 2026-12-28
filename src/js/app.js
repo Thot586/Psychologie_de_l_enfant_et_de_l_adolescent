@@ -202,7 +202,7 @@ if (rail) {
     }
   });
 }
-scrim && scrim.addEventListener('click', () => { closeRail(); document.dispatchEvent(new CustomEvent('pea:scrim')); });
+scrim && scrim.addEventListener('click', () => closeRail());
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeRail(); closeSettings(); } });
 
 /* ---------- reprise : la progression d'avant les 3 cours, reportée sous les nouveaux noms ----------
@@ -384,7 +384,7 @@ if (reflist) {
 
 /* ---------- chargement conditionnel ---------- */
 const imp = (name) => import(`./${name}.js${V ? '?v=' + V : ''}`).catch((e) => console.warn('module ' + name, e));
-if ($('a.term') || $('#gloss-data')) imp('glossary');
+if ($('a.term')) imp('glossary');
 if ($('a.cite')) imp('cite');
 if ($('.qz')) imp('quiz');
 if ($('.tw table thead')) imp('tables');
