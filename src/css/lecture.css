@@ -2,6 +2,24 @@
    Lecture à l'écran : texte lu à 19 px, rien sous 16 px, cibles de 44 px.
    Tout est limité à l'écran : l'impression garde ses tailles.
    ========================================================================== */
+/* Trait plein pour un lien, pointillé pour les définitions. Les citations, même
+   en fin de ligne, restent dans le texte. Les plans et les cartes restent distincts. */
+@media screen {
+  .page a[href]:is(:not([class]), .cite, .figref, .qsec):not(:where(nav *, .gl-nav *, .toc-step *, .lx-bande *)) {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline solid;
+    text-decoration-thickness: max(2px, 0.12em);
+    text-underline-offset: 0.17em;
+    overflow-wrap: anywhere;
+  }
+  .page a:is(.cite, .figref) { border-bottom: 0; }
+  .page a[href]:is(:not([class]), .cite, .figref, .qsec):not(:where(nav *, .gl-nav *, .toc-step *, .lx-bande *)):is(:hover, :focus-visible) {
+    background-color: var(--primary-tint);
+    text-decoration-thickness: 0.17em;
+  }
+}
+
 @media screen {
   :root {
     --fs-base: 1.1875rem;               /* 19 px */
