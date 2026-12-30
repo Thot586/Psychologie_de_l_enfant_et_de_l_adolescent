@@ -260,7 +260,7 @@ th:first-child, td:first-child { font-weight: 600; }
 /* La bande pétrole du socle (lx-bande--haut), une rangée de 56 px. C'est la barre fixe du socle : barre.css la garde
    en haut de l'écran, barre.js la mesure et la laisse défiler avec la page dans une fenêtre trop basse. */
 .top {
-  min-height: max(56px, 3.5rem); display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-3);
+  min-height: calc(max(56px, 3.5rem) + 2px); display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-3) 2px;
   container: barre / inline-size;
 }
 /* un fond plein sous le dégradé : la barre reste opaque sur le texte qui défile */
@@ -305,7 +305,7 @@ th:first-child, td:first-child { font-weight: 600; }
 /* Avant le chargement des scripts et en texte agrandi, les touches peuvent passer à la ligne. */
 .top { flex-wrap: wrap; }
 .top-outils { display: flex; align-items: center; gap: inherit; margin-inline-start: auto; }
-.top.top--serre { gap: 2px; padding: 0 4px; }
+.top.top--serre { gap: 2px; padding-inline: 4px; }
 :is(#lx, .luxe) .top--serre :is(.ibtn, .barre-accueil, .barre-retour) { margin-inline: 1px; }
 .settings .row[hidden] { display: none; }
 .ibtn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -504,7 +504,7 @@ th:first-child, td:first-child { font-weight: 600; }
 }
 @media (max-width: 340px) {
   html { font-size: 94%; }
-  .top { padding: 0 4px; gap: 2px; }
+  .top { padding-inline: 4px; gap: 2px; }
   :is(#lx, .luxe) .top :is(.ibtn, .barre-accueil, .barre-retour) { margin-inline: 1px; }
   .top .ibtn { flex: none; }
   .top .spacer { display: none; }
