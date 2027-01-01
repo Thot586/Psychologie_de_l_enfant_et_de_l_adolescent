@@ -119,7 +119,7 @@
   {
    "q": "Vous finalisez l'affiche des contacts d'un quartier. Un bénévole veut y mettre le 3018 lu dans une brochure française, et le numéro d'une association locale trouvé sur une page Facebook. Que gardez-vous ?",
    "o": [
-    "Les deux : sur une affiche, mieux vaut un numéro de trop qu'une case vide, et les familles feront le tri elles-mêmes.",
+    "Les deux. Les familles choisiront elles-mêmes le numéro qui leur convient.",
     "Le 3018 seul : c'est le seul des deux dont la source soit écrite, datée et facilement vérifiable en ligne.",
     "Le numéro local seul : une page Facebook active est une source suffisante, et un numéro étranger n'aide personne ici.",
     "Ni l'un ni l'autre comme numéro à appeler : on garde les fiches du 3018 comme documentation et on écrit « à confirmer » à côté du contact local."

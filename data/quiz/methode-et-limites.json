@@ -62,7 +62,7 @@
   {
    "q": "Une directrice vous accueille en disant : « Chez nous, aucun cas de harcèlement signalé depuis trois ans. » Quelle lecture faites-vous de ce registre vide, et qu'annoncez-vous pour la suite ?",
    "o": [
-    "L'établissement est probablement épargné : mieux vaut porter l'action vers d'autres écoles.",
+    "L’établissement est probablement épargné. L’action devrait viser les autres écoles.",
     "Le climat y est meilleur qu'ailleurs : il suffit de maintenir la discipline actuelle.",
     "Le chiffre national de 27,2 % est sans doute surestimé pour ce type d'établissement.",
     "Les enfants ne savent pas à qui parler : une action réussie fera monter les signalements."
